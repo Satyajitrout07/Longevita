@@ -1,12 +1,11 @@
 import React from 'react';
-import { Bell, Sun, Moon, ArrowLeftRight, Stethoscope, Menu } from 'lucide-react';
+import { Bell, Sun, Moon, ArrowLeftRight, Menu } from 'lucide-react';
 import { useHealthData } from '../../context/HealthContext';
 
 export default function AdminTopHeader({ 
   onToggleMobileMenu, 
   isDark, 
   toggleDarkMode,
-  onSwitchToDoctor,
   onSwitchToMember 
 }) {
   const { adminUser } = useHealthData();
@@ -28,18 +27,6 @@ export default function AdminTopHeader({
       {/* Right Controls matching Image 2 */}
       <div className="flex items-center gap-3 sm:gap-4 ml-auto">
         
-        {/* Switch to Doctor */}
-        {onSwitchToDoctor && (
-          <button
-            type="button"
-            onClick={onSwitchToDoctor}
-            className="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold text-teal-700 dark:text-teal-300 bg-teal-50 dark:bg-teal-950/80 border border-teal-200/80 dark:border-teal-800 hover:bg-teal-100 transition-all cursor-pointer"
-          >
-            <Stethoscope className="w-3.5 h-3.5" />
-            <span>Doctor View</span>
-          </button>
-        )}
-
         {/* Switch to Member */}
         {onSwitchToMember && (
           <button

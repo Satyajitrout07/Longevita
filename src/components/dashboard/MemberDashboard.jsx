@@ -30,7 +30,6 @@ export default function MemberDashboard({
   isDark, 
   toggleDarkMode, 
   onNavigateHome,
-  onSwitchToDoctor,
   onSwitchToAdmin,
   initialTab = 'dashboard',
   onNavigateProfile,
@@ -76,7 +75,6 @@ export default function MemberDashboard({
         isMobileOpen={isMobileMenuOpen}
         onCloseMobile={() => setIsMobileMenuOpen(false)}
         onNavigateHome={onNavigateHome}
-        onSwitchToDoctor={onSwitchToDoctor}
         onSwitchToAdmin={onSwitchToAdmin}
       />
 
@@ -91,7 +89,6 @@ export default function MemberDashboard({
           isDark={isDark}
           toggleDarkMode={toggleDarkMode}
           onNavigateHome={onNavigateHome}
-          onSwitchToDoctor={onSwitchToDoctor}
           onSwitchToAdmin={onSwitchToAdmin}
           onNavigateProfile={onNavigateProfile}
           onNavigateLogin={onNavigateLogin}

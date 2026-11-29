@@ -14,7 +14,6 @@ export default function AdminPortal({
   isDark, 
   toggleDarkMode, 
   onNavigateHome, 
-  onSwitchToDoctor,
   onSwitchToMember 
 }) {
   const [activeTab, setActiveTab] = useState('overview'); // 'overview', 'members', 'clinicians', 'appointments', 'subscriptions', 'payments', 'reports', 'settings'
@@ -31,7 +30,6 @@ export default function AdminPortal({
         isMobileOpen={isMobileMenuOpen}
         onCloseMobile={() => setIsMobileMenuOpen(false)}
         onSwitchToMember={onSwitchToMember}
-        onSwitchToDoctor={onSwitchToDoctor}
         onNavigateHome={onNavigateHome}
       />
 
@@ -43,7 +41,6 @@ export default function AdminPortal({
           onToggleMobileMenu={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           isDark={isDark}
           toggleDarkMode={toggleDarkMode}
-          onSwitchToDoctor={onSwitchToDoctor}
           onSwitchToMember={onSwitchToMember}
         />
 

@@ -88,9 +88,7 @@ export default function AuthPage({
       const role = String(user?.role || 'MEMBER').toUpperCase();
 
       window.setTimeout(() => {
-        if (role === 'DOCTOR') {
-          onNavigate('doctor');
-        } else if (
+        if (
           role === 'ADMIN' ||
           role === 'CLINIC_ADMIN' ||
           role === 'SUPER_ADMIN'

@@ -21,7 +21,6 @@ export default function AdminSidebar({
   isMobileOpen, 
   onCloseMobile, 
   onSwitchToMember,
-  onSwitchToDoctor,
   onNavigateHome 
 }) {
   const { adminStats } = useHealthData();
@@ -120,17 +119,6 @@ export default function AdminSidebar({
         <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-3 pb-1">
           Switch Workspace
         </div>
-
-        {onSwitchToDoctor && (
-          <button
-            type="button"
-            onClick={onSwitchToDoctor}
-            className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-[12.5px] font-semibold text-teal-700 dark:text-teal-300 bg-teal-50 dark:bg-teal-950/50 hover:bg-teal-100 dark:hover:bg-teal-900/60 transition-all cursor-pointer"
-          >
-            <Stethoscope className="w-3.5 h-3.5 text-teal-600" />
-            <span>Doctor Portal (Dr. Rao)</span>
-          </button>
-        )}
 
         {onSwitchToMember && (
           <button

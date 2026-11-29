@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Search, Bell, Menu, Sun, Moon, LogOut, ChevronDown, Check, Stethoscope, ShieldAlert, UserRound, Settings } from 'lucide-react';
+import { Search, Bell, Menu, Sun, Moon, LogOut, ChevronDown, Check, ShieldAlert, UserRound, Settings } from 'lucide-react';
 import { useHealthData } from '../../context/HealthContext';
 import { useAuth } from '../../context/AuthContext';
 
@@ -10,7 +10,6 @@ export default function TopHeader({
   isDark, 
   toggleDarkMode, 
   onNavigateHome,
-  onSwitchToDoctor,
   onSwitchToAdmin,
   onNavigateProfile,
   onNavigateLogin,
@@ -55,18 +54,6 @@ export default function TopHeader({
       {/* Right: Actions, Notifications, Profile */}
       <div className="flex items-center gap-3 sm:gap-4 ml-4">
         
-        {/* Switch to Doctor View Button */}
-        {onSwitchToDoctor && (
-          <button
-            type="button"
-            onClick={onSwitchToDoctor}
-            className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-bold text-blue-800 dark:text-blue-200 bg-blue-50 dark:bg-blue-950/80 border border-blue-200 dark:border-blue-800 hover:bg-blue-100 dark:hover:bg-blue-900 transition-colors cursor-pointer"
-          >
-            <Stethoscope className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
-            <span>Doctor Portal</span>
-          </button>
-        )}
-
         {/* Switch to Admin Dashboard Button */}
         {onSwitchToAdmin && (
           <button
@@ -179,17 +166,6 @@ export default function TopHeader({
                   <Settings className="w-3.5 h-3.5" />
                   <span>Account Settings</span>
                 </button>
-
-                {onSwitchToDoctor && (
-                  <button
-                    type="button"
-                    onClick={() => { setProfileDropdownOpen(false); onSwitchToDoctor(); }}
-                    className="w-full flex items-center gap-2 px-3 py-2 text-xs font-semibold text-blue-700 dark:text-blue-300 rounded-xl hover:bg-blue-50 dark:hover:bg-blue-950/60"
-                  >
-                    <Stethoscope className="w-3.5 h-3.5 text-blue-600" />
-                    <span>Doctor Portal</span>
-                  </button>
-                )}
 
                 {onSwitchToAdmin && (
                   <button

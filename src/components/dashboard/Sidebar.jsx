@@ -10,7 +10,6 @@ import {
   Settings, 
   X, 
   LogOut,
-  Stethoscope,
   ShieldAlert
 } from 'lucide-react';
 import { useHealthData } from '../../context/HealthContext';
@@ -21,7 +20,6 @@ export default function Sidebar({
   isMobileOpen, 
   onCloseMobile, 
   onNavigateHome,
-  onSwitchToDoctor,
   onSwitchToAdmin 
 }) {
   const { unreadMessagesCount } = useHealthData();
@@ -105,17 +103,6 @@ export default function Sidebar({
 
       {/* Bottom Actions */}
       <div className="pt-4 border-t border-slate-100 dark:border-slate-800 px-2 space-y-1.5">
-        {onSwitchToDoctor && (
-          <button
-            type="button"
-            onClick={onSwitchToDoctor}
-            className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-[12.5px] font-bold text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 hover:bg-blue-100 border border-blue-200/80 dark:border-blue-800/80 transition-all cursor-pointer"
-          >
-            <Stethoscope className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-            <span>Doctor Portal</span>
-          </button>
-        )}
-
         {onSwitchToAdmin && (
           <button
             type="button"

@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import HowItWorks from './components/HowItWorks';
+import About from './components/About';
+import HealthTestingSection from './components/HealthTestingSection';
 import AuthPage from './components/AuthPage';
 import CompleteProfilePage from './components/CompleteProfilePage';
 import MemberDashboard from './components/dashboard/MemberDashboard';
-import DoctorPortal from './components/doctor/DoctorPortal';
 import AdminPortal from './components/admin/AdminPortal';
 import { HealthDataProvider } from './context/HealthContext';
 import { useAuth } from './context/AuthContext';
@@ -15,7 +17,6 @@ const getViewFromLocation = () => {
   if (pathname === '/profile') return 'profile';
   if (pathname === '/complete-profile' || hash === '#complete-profile' || hash === '#complete_profile') return 'complete-profile';
   if (hash === '#admin' || hash === '#admin-dashboard') return 'admin';
-  if (hash === '#doctor' || hash === '#doctor-portal') return 'doctor';
   if (hash === '#dashboard') return 'dashboard';
   if (hash === '#login') return 'login';
   if (hash === '#signup' || hash === '#get-started') return 'signup';
@@ -80,8 +81,6 @@ export default function App() {
       window.location.hash = '#complete-profile';
     } else if (view === 'admin') {
       window.location.hash = '#admin';
-    } else if (view === 'doctor') {
-      window.location.hash = '#doctor';
     } else if (view === 'dashboard') {
       window.location.hash = '#dashboard';
     } else if (view === 'login') {
@@ -103,16 +102,7 @@ export default function App() {
           isDark={isDark}
           toggleDarkMode={toggleDarkMode}
           onNavigateHome={() => navigate('landing')}
-          onSwitchToDoctor={() => navigate('doctor')}
           onSwitchToMember={() => navigate('dashboard')}
-        />
-      ) : currentView === 'doctor' ? (
-        <DoctorPortal
-          isDark={isDark}
-          toggleDarkMode={toggleDarkMode}
-          onNavigateHome={() => navigate('landing')}
-          onSwitchToMember={() => navigate('dashboard')}
-          onSwitchToAdmin={() => navigate('admin')}
         />
       ) : (currentView === 'dashboard' || currentView === 'profile') && user ? (
         <MemberDashboard 
@@ -121,7 +111,6 @@ export default function App() {
           isDark={isDark} 
           toggleDarkMode={toggleDarkMode} 
           onNavigateHome={() => navigate('landing')}
-          onSwitchToDoctor={() => navigate('doctor')}
           onSwitchToAdmin={() => navigate('admin')}
           onNavigateProfile={() => navigate('profile')}
           onNavigateDashboard={() => navigate('dashboard')}
@@ -164,6 +153,9 @@ export default function App() {
             />
             <main>
               <Hero onNavigate={navigate} />
+              <HowItWorks onNavigate={navigate} />
+              <About onNavigate={navigate} />
+              <HealthTestingSection onNavigate={navigate} />
             </main>
           </div>
 
@@ -178,13 +170,6 @@ export default function App() {
                   className="font-bold text-teal-600 dark:text-teal-400 hover:underline cursor-pointer"
                 >
                   Member Dashboard
-                </button>
-                <button 
-                  type="button"
-                  onClick={() => navigate('doctor')} 
-                  className="font-bold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
-                >
-                  Doctor Portal (Dr. Rao)
                 </button>
                 <button 
                   type="button"
