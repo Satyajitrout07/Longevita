@@ -8,6 +8,7 @@ import AuthPage from './components/AuthPage';
 import CompleteProfilePage from './components/CompleteProfilePage';
 import MemberDashboard from './components/dashboard/MemberDashboard';
 import AdminPortal from './components/admin/AdminPortal';
+import PaymentPage from './components/PaymentPage';
 import { HealthDataProvider } from './context/HealthContext';
 import { useAuth } from './context/AuthContext';
 
@@ -18,6 +19,7 @@ const getViewFromLocation = () => {
   if (pathname === '/complete-profile' || hash === '#complete-profile' || hash === '#complete_profile') return 'complete-profile';
   if (hash === '#admin' || hash === '#admin-dashboard') return 'admin';
   if (hash === '#dashboard') return 'dashboard';
+  if (hash === '#payment') return 'payment';
   if (hash === '#login') return 'login';
   if (hash === '#signup' || hash === '#get-started') return 'signup';
   return 'landing';
@@ -81,6 +83,8 @@ export default function App() {
       window.location.hash = '#complete-profile';
     } else if (view === 'admin') {
       window.location.hash = '#admin';
+    } else if (view === 'payment') {
+      window.location.hash = '#payment';
     } else if (view === 'dashboard') {
       window.location.hash = '#dashboard';
     } else if (view === 'login') {
@@ -97,6 +101,8 @@ export default function App() {
     <HealthDataProvider>
       {currentView === 'profile' && authLoading ? (
         <div className="min-h-screen flex items-center justify-center bg-[#F8FAFC] dark:bg-[#07131D] text-slate-500 dark:text-slate-400">Loading your account...</div>
+) : currentView === 'payment' ? (
+        <PaymentPage onNavigateDashboard={() => navigate('dashboard')} onNavigateHome={() => navigate('landing')} />
       ) : currentView === 'admin' ? (
         <AdminPortal
           isDark={isDark}
@@ -105,16 +111,17 @@ export default function App() {
           onSwitchToMember={() => navigate('dashboard')}
         />
       ) : (currentView === 'dashboard' || currentView === 'profile') && user ? (
-        <MemberDashboard 
+        <MemberDashboard
           key={currentView}
           initialTab={currentView === 'profile' ? 'profile' : 'dashboard'}
-          isDark={isDark} 
-          toggleDarkMode={toggleDarkMode} 
+          isDark={isDark}
+          toggleDarkMode={toggleDarkMode}
           onNavigateHome={() => navigate('landing')}
           onSwitchToAdmin={() => navigate('admin')}
           onNavigateProfile={() => navigate('profile')}
           onNavigateDashboard={() => navigate('dashboard')}
           onNavigateLogin={() => navigate('login')}
+          onNavigatePayment={() => navigate('payment')}
         />
       ) : currentView === 'complete-profile' ? (
         <CompleteProfilePage
@@ -123,9 +130,9 @@ export default function App() {
           toggleDarkMode={toggleDarkMode}
         />
       ) : currentView === 'signup' || currentView === 'login' || (currentView === 'profile' && !user) ? (
-        <AuthPage 
-          key={currentView === 'profile' ? 'login' : currentView} 
-          initialMode={currentView === 'profile' ? 'login' : currentView} 
+        <AuthPage
+          key={currentView === 'profile' ? 'login' : currentView}
+          initialMode={currentView === 'profile' ? 'login' : currentView}
           onNavigate={(targetView) => {
             const isJustRegistered = sessionStorage.getItem('longevita_just_registered') === 'true';
             if ((currentView === 'signup' && targetView === 'dashboard') || (isJustRegistered && targetView === 'dashboard')) {
@@ -133,23 +140,23 @@ export default function App() {
             } else {
               navigate(targetView);
             }
-          }} 
+          }}
           isDark={isDark}
           toggleDarkMode={toggleDarkMode}
         />
       ) : (
         <div className="relative min-h-screen bg-white dark:bg-[#07131D] text-slate-800 dark:text-slate-100 flex flex-col justify-between selection:bg-teal-100 selection:text-teal-900 dark:selection:bg-teal-900/60 dark:selection:text-teal-100 transition-colors duration-300">
           {/* Top subtle organic ambient glow */}
-          <div 
+          <div
             className="absolute top-0 right-1/4 w-[700px] h-[400px] bg-gradient-to-b from-[#E6FAF7]/60 dark:from-teal-950/30 via-[#F0FDF4]/30 dark:via-emerald-950/20 to-transparent rounded-full blur-3xl pointer-events-none -z-10"
             aria-hidden="true"
           />
 
           <div>
-            <Navbar 
-              onNavigate={navigate} 
-              isDark={isDark} 
-              toggleDarkMode={toggleDarkMode} 
+            <Navbar
+              onNavigate={navigate}
+              isDark={isDark}
+              toggleDarkMode={toggleDarkMode}
             />
             <main>
               <Hero onNavigate={navigate} />
@@ -164,37 +171,37 @@ export default function App() {
             <div className="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-2">
               <p>© {new Date().getFullYear()} Longevita Health Inc. All rights reserved.</p>
               <div className="flex items-center gap-6 text-slate-500 dark:text-slate-400 flex-wrap justify-center">
-                <button 
+                <button
                   type="button"
-                  onClick={() => navigate('dashboard')} 
+                  onClick={() => navigate('dashboard')}
                   className="font-bold text-teal-600 dark:text-teal-400 hover:underline cursor-pointer"
                 >
                   Member Dashboard
                 </button>
-                <button 
+                <button
                   type="button"
-                  onClick={() => navigate('admin')} 
+                  onClick={() => navigate('admin')}
                   className="font-bold text-purple-600 dark:text-purple-400 hover:underline cursor-pointer"
                 >
                   Admin Dashboard (Overview)
                 </button>
-                <button 
+                <button
                   type="button"
-                  onClick={() => navigate('complete-profile')} 
+                  onClick={() => navigate('complete-profile')}
                   className="font-medium text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer"
                 >
                   Complete Profile
                 </button>
-                <button 
+                <button
                   type="button"
-                  onClick={() => navigate('login')} 
+                  onClick={() => navigate('login')}
                   className="hover:text-slate-800 dark:hover:text-slate-200 transition-colors cursor-pointer"
                 >
                   Sign In
                 </button>
-                <button 
+                <button
                   type="button"
-                  onClick={() => navigate('signup')} 
+                  onClick={() => navigate('signup')}
                   className="hover:text-slate-800 dark:hover:text-slate-200 transition-colors cursor-pointer"
                 >
                   Create Account
