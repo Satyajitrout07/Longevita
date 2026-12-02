@@ -8,17 +8,17 @@ import BookAppointmentModal from './BookAppointmentModal';
 import LogMarkerModal from './LogMarkerModal';
 import MyProfileView from './MyProfileView';
 import { useHealthData } from '../../context/HealthContext';
-import { 
-  Calendar, 
-  Clock, 
-  User, 
-  FileText, 
-  Download, 
-  Upload, 
-  Send, 
-  CheckCircle, 
-  AlertCircle, 
-  Award, 
+import {
+  Calendar,
+  Clock,
+  User,
+  FileText,
+  Download,
+  Upload,
+  Send,
+  CheckCircle,
+  AlertCircle,
+  Award,
   Plus,
   Trash2,
   TrendingUp,
@@ -26,15 +26,16 @@ import {
   Activity
 } from 'lucide-react';
 
-export default function MemberDashboard({ 
-  isDark, 
-  toggleDarkMode, 
+export default function MemberDashboard({
+  isDark,
+  toggleDarkMode,
   onNavigateHome,
   onSwitchToAdmin,
   initialTab = 'dashboard',
   onNavigateProfile,
   onNavigateDashboard,
   onNavigateLogin,
+  onNavigatePayment,
 }) {
   const [activeTab, setActiveTab] = useState(initialTab);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -43,14 +44,14 @@ export default function MemberDashboard({
   const [searchQuery, setSearchQuery] = useState('');
   const [chatInput, setChatInput] = useState('');
 
-  const { 
-    member, 
-    healthMarkers, 
-    appointments, 
-    cancelAppointment, 
-    labReports, 
-    addLabReport, 
-    careTeamMessages, 
+  const {
+    member,
+    healthMarkers,
+    appointments,
+    cancelAppointment,
+    labReports,
+    addLabReport,
+    careTeamMessages,
     sendCareMessage,
     markMessagesRead
   } = useHealthData();
@@ -64,11 +65,12 @@ export default function MemberDashboard({
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#07131D] text-slate-800 dark:text-slate-100 flex flex-col lg:flex-row font-sans selection:bg-teal-100 selection:text-teal-900 transition-colors duration-300">
-      
+
       {/* 1. Sidebar */}
       <Sidebar
         activeTab={activeTab}
         onSelectTab={(tab) => {
+          if (tab === 'payment') { onNavigatePayment?.(); return; }
           setActiveTab(tab);
           if (tab === 'messages') markMessagesRead();
         }}
@@ -80,7 +82,7 @@ export default function MemberDashboard({
 
       {/* 2. Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
-        
+
         {/* Top Header */}
         <TopHeader
           onToggleMobileMenu={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
@@ -149,8 +151,8 @@ export default function MemberDashboard({
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {appointments.map((appt) => (
-                    <div 
-                      key={appt.id} 
+                    <div
+                      key={appt.id}
                       className="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-100 dark:border-slate-700 shadow-xs space-y-4"
                     >
                       <div className="flex items-start justify-between">
@@ -230,8 +232,8 @@ export default function MemberDashboard({
                         </div>
                       )}
                       <div className={`max-w-md p-4 rounded-2xl text-xs sm:text-sm leading-relaxed ${
-                        isMe 
-                          ? 'bg-[#0A1C2A] text-white rounded-br-xs' 
+                        isMe
+                          ? 'bg-[#0A1C2A] text-white rounded-br-xs'
                           : 'bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 text-slate-800 dark:text-slate-100 rounded-bl-xs shadow-xs'
                       }`}>
                         <div className="flex items-center justify-between gap-4 mb-1">
@@ -267,7 +269,7 @@ export default function MemberDashboard({
           {activeTab === 'settings' && (
             <div className="p-6 sm:p-8 lg:p-10 max-w-4xl mx-auto space-y-6">
               <h1 className="text-2xl font-bold text-[#0A1C2A] dark:text-white">Account & Preferences</h1>
-              
+
               <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700 p-6 space-y-6 shadow-xs">
                 <div>
                   <h3 className="text-base font-bold text-slate-900 dark:text-white mb-4">Member Profile</h3>

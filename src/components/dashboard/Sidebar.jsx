@@ -1,26 +1,27 @@
 import React from 'react';
-import { 
-  Home, 
-  FileText, 
-  FileSpreadsheet, 
-  Calendar, 
-  ShieldCheck, 
-  TrendingUp, 
-  MessageSquare, 
-  Settings, 
-  X, 
+import {
+  Home,
+  FileText,
+  FileSpreadsheet,
+  Calendar,
+  ShieldCheck,
+  TrendingUp,
+  MessageSquare,
+  Settings,
+  X,
   LogOut,
-  ShieldAlert
+  ShieldAlert,
+  CreditCard
 } from 'lucide-react';
 import { useHealthData } from '../../context/HealthContext';
 
-export default function Sidebar({ 
-  activeTab, 
-  onSelectTab, 
-  isMobileOpen, 
-  onCloseMobile, 
+export default function Sidebar({
+  activeTab,
+  onSelectTab,
+  isMobileOpen,
+  onCloseMobile,
   onNavigateHome,
-  onSwitchToAdmin 
+  onSwitchToAdmin
 }) {
   const { unreadMessagesCount } = useHealthData();
 
@@ -30,6 +31,7 @@ export default function Sidebar({
     { id: 'reports', label: 'Lab Reports', icon: FileSpreadsheet },
     { id: 'appointments', label: 'Appointments', icon: Calendar },
     { id: 'plan', label: 'My Plan', icon: ShieldCheck },
+    { id: 'payment', label: 'Payments', icon: CreditCard },
     { id: 'insights', label: 'Insights', icon: TrendingUp },
     { id: 'messages', label: 'Messages', icon: MessageSquare, badge: unreadMessagesCount },
     { id: 'settings', label: 'Settings', icon: Settings },
@@ -40,7 +42,7 @@ export default function Sidebar({
       <div>
         {/* Logo and Brand */}
         <div className="flex items-center justify-between px-3 mb-8">
-          <div 
+          <div
             onClick={onNavigateHome}
             className="flex items-center gap-2.5 cursor-pointer group"
           >
@@ -134,9 +136,9 @@ export default function Sidebar({
 
       {isMobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
-          <div 
-            className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs animate-fadeIn" 
-            onClick={onCloseMobile} 
+          <div
+            className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs animate-fadeIn"
+            onClick={onCloseMobile}
           />
           <div className="relative w-72 h-full z-10 animate-slideRight">
             {sidebarContent}
