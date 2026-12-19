@@ -66,7 +66,7 @@ export function ScheduleTestVisual({ isActive }) {
   const dates = [12, 13, 14, 15, 16, 17, 18];
 
   return (
-    <div className="relative h-[176px] w-full rounded-2xl bg-gradient-to-b from-[#0E2436]/90 to-[#071622]/90 border border-white/[0.08] overflow-hidden p-3.5 flex items-center justify-center">
+    <div className="relative h-[176px] w-full rounded-2xl bg-gradient-to-b from-[#E8F7F4] to-[#F4FFFC] dark:from-[#0E2436]/90 dark:to-[#071622]/90 border border-[#16B8A6]/20 dark:border-white/[0.08] overflow-hidden p-3.5 flex items-center justify-center">
       <AmbientParticles isActive={isActive} />
 
       {/* Soft teal ambient aura */}
@@ -82,20 +82,20 @@ export function ScheduleTestVisual({ isActive }) {
         aria-hidden="true"
         animate={prefersReducedMotion ? undefined : { y: [-3, 3, -3] }}
         transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute top-2.5 left-3 z-20 flex items-center gap-1.5 px-2 py-1 rounded-xl bg-[#0F293D]/90 border border-[#16B8A6]/35 shadow-lg backdrop-blur-md"
+        className="absolute top-2.5 left-3 z-20 flex items-center gap-1.5 px-2 py-1 rounded-xl bg-white/90 dark:bg-[#0F293D]/90 border border-[#16B8A6]/35 shadow-lg backdrop-blur-md"
       >
         <TestTube2 className="w-3.5 h-3.5 text-[#5EEAD4]" />
-        <span className="text-[10px] font-medium text-teal-100">Panel</span>
+        <span className="text-[10px] font-medium text-teal-800 dark:text-teal-100">Panel</span>
       </motion.div>
 
       <motion.div
         aria-hidden="true"
         animate={prefersReducedMotion ? undefined : { y: [3, -4, 3] }}
         transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut', delay: 0.4 }}
-        className="absolute bottom-2.5 right-3 z-20 flex items-center gap-1.5 px-2 py-1 rounded-xl bg-[#0F293D]/90 border border-emerald-400/30 shadow-lg backdrop-blur-md"
+        className="absolute bottom-2.5 right-3 z-20 flex items-center gap-1.5 px-2 py-1 rounded-xl bg-white/90 dark:bg-[#0F293D]/90 border border-emerald-400/30 shadow-lg backdrop-blur-md"
       >
         <HeartPulse className="w-3.5 h-3.5 text-[#6EE7B7]" />
-        <span className="text-[10px] font-medium text-emerald-100">Home / Lab</span>
+        <span className="text-[10px] font-medium text-emerald-800 dark:text-emerald-100">Home / Lab</span>
       </motion.div>
 
       {/* Layered 3D glass calendar */}
@@ -111,12 +111,12 @@ export function ScheduleTestVisual({ isActive }) {
         }
         transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
         style={{ transformStyle: 'preserve-3d' }}
-        className="relative z-10 w-[84%] max-w-[232px] rounded-xl bg-[#0C2133]/90 border border-[#16B8A6]/30 p-3 shadow-[0_14px_30px_-10px_rgba(0,0,0,0.75)] backdrop-blur-md"
+        className="relative z-10 w-[84%] max-w-[232px] rounded-xl bg-white/92 dark:bg-[#0C2133]/90 border border-[#16B8A6]/30 p-3 shadow-[0_14px_30px_-10px_rgba(0,0,0,0.75)] backdrop-blur-md"
       >
         <div className="flex items-center justify-between mb-2.5">
           <div className="flex items-center gap-1.5">
             <CalendarCheck2 className="w-3.5 h-3.5 text-[#16B8A6]" />
-            <span className="text-[11px] font-semibold text-white tracking-tight">
+            <span className="text-[11px] font-semibold text-[#0A1C2A] dark:text-white tracking-tight">
               Select Test Window
             </span>
           </div>
@@ -147,7 +147,7 @@ export function ScheduleTestVisual({ isActive }) {
                 className={`relative py-1 rounded-md text-[10px] font-semibold transition-all duration-300 ${
                   selected
                     ? 'bg-[#16B8A6] text-[#06131D] shadow-[0_0_14px_rgba(22,184,166,0.75)]'
-                    : 'bg-white/[0.04] text-slate-300'
+                    : 'bg-slate-100 dark:bg-white/[0.04] text-slate-600 dark:text-slate-300'
                 }`}
               >
                 {date}
@@ -156,8 +156,8 @@ export function ScheduleTestVisual({ isActive }) {
           })}
         </div>
 
-        <div className="mt-2.5 flex items-center justify-between pt-2 border-t border-white/[0.07]">
-          <span className="text-[9.5px] text-slate-300 flex items-center gap-1">
+        <div className="mt-2.5 flex items-center justify-between pt-2 border-t border-slate-200/80 dark:border-white/[0.07]">
+          <span className="text-[9.5px] text-slate-600 dark:text-slate-300 flex items-center gap-1">
             <ShieldCheck className="w-3 h-3 text-[#16B8A6]" />
             Profile tailored
           </span>
@@ -182,7 +182,7 @@ export function InsightsDashboardVisual({ isActive }) {
   const ringCircumference = 2 * Math.PI * 18;
 
   return (
-    <div className="relative h-[176px] w-full rounded-2xl bg-gradient-to-b from-[#0E2436]/90 to-[#071622]/90 border border-white/[0.08] overflow-hidden p-3.5 flex items-center justify-center">
+    <div className="relative h-[176px] w-full rounded-2xl bg-gradient-to-b from-[#E8F7F4] to-[#F4FFFC] dark:from-[#0E2436]/90 dark:to-[#071622]/90 border border-[#16B8A6]/20 dark:border-white/[0.08] overflow-hidden p-3.5 flex items-center justify-center">
       <div
         aria-hidden="true"
         className={`absolute -top-6 right-4 w-32 h-32 rounded-full blur-2xl transition-opacity duration-500 ${
@@ -195,10 +195,10 @@ export function InsightsDashboardVisual({ isActive }) {
         aria-hidden="true"
         animate={prefersReducedMotion ? undefined : { y: [-2, 3, -2] }}
         transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute top-2.5 right-3 z-20 flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#0F293D]/90 border border-[#16B8A6]/35 shadow-lg backdrop-blur-md"
+        className="absolute top-2.5 right-3 z-20 flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-white/90 dark:bg-[#0F293D]/90 border border-[#16B8A6]/35 shadow-lg backdrop-blur-md"
       >
         <FileBarChart2 className="w-3.5 h-3.5 text-[#5EEAD4]" />
-        <span className="text-[10px] font-medium text-teal-100">Summary Ready</span>
+        <span className="text-[10px] font-medium text-teal-800 dark:text-teal-100">Summary Ready</span>
       </motion.div>
 
       {/* Main layered dashboard card */}
@@ -212,7 +212,7 @@ export function InsightsDashboardVisual({ isActive }) {
               }
         }
         transition={{ duration: 0.35 }}
-        className="relative z-10 w-[88%] max-w-[244px] rounded-xl bg-[#0B2031]/90 border border-[#16B8A6]/25 p-3 shadow-[0_14px_30px_-10px_rgba(0,0,0,0.75)] backdrop-blur-md"
+        className="relative z-10 w-[88%] max-w-[244px] rounded-xl bg-white/92 dark:bg-[#0B2031]/90 border border-[#16B8A6]/25 p-3 shadow-[0_14px_30px_-10px_rgba(0,0,0,0.75)] backdrop-blur-md"
       >
         <div className="flex items-center gap-3 mb-2.5">
           {/* Smoothly animated SVG ring */}
@@ -222,7 +222,7 @@ export function InsightsDashboardVisual({ isActive }) {
                 cx="22"
                 cy="22"
                 r="18"
-                stroke="rgba(255,255,255,0.08)"
+                className="stroke-slate-200 dark:stroke-white/10"
                 strokeWidth="3.5"
                 fill="none"
               />
@@ -251,10 +251,10 @@ export function InsightsDashboardVisual({ isActive }) {
           </div>
 
           <div className="min-w-0">
-            <div className="text-[11px] font-semibold text-white truncate">
+            <div className="text-[11px] font-semibold text-[#0A1C2A] dark:text-white truncate">
               Biomarker Overview
             </div>
-            <div className="text-[9.5px] text-slate-300 leading-snug">
+            <div className="text-[9.5px] text-slate-600 dark:text-slate-300 leading-snug">
               Visual breakdown & clinician notes
             </div>
           </div>
@@ -264,10 +264,10 @@ export function InsightsDashboardVisual({ isActive }) {
           {pillars.map((item, idx) => (
             <div key={item.label} className="space-y-1">
               <div className="flex items-center justify-between text-[9.5px]">
-                <span className="text-slate-300 font-medium">{item.label}</span>
+                <span className="text-slate-600 dark:text-slate-300 font-medium">{item.label}</span>
                 <span className="text-[#5EEAD4] font-medium">Reviewed</span>
               </div>
-              <div className="h-1.5 w-full rounded-full bg-white/[0.07] overflow-hidden">
+              <div className="h-1.5 w-full rounded-full bg-slate-200 dark:bg-white/[0.07] overflow-hidden">
                 <motion.div
                   initial={{ scaleX: prefersReducedMotion ? 1 : 0 }}
                   whileInView={{ scaleX: 1 }}
@@ -304,7 +304,7 @@ export function TakeActionVisual({ isActive, checkedIds, onToggleItem }) {
   const progressPct = Math.round((completedCount / items.length) * 100);
 
   return (
-    <div className="relative h-[176px] w-full rounded-2xl bg-gradient-to-b from-[#0E2436]/90 to-[#071622]/90 border border-white/[0.08] overflow-hidden p-3.5 flex items-center justify-center">
+    <div className="relative h-[176px] w-full rounded-2xl bg-gradient-to-b from-[#E8F7F4] to-[#F4FFFC] dark:from-[#0E2436]/90 dark:to-[#071622]/90 border border-[#16B8A6]/20 dark:border-white/[0.08] overflow-hidden p-3.5 flex items-center justify-center">
       <div
         aria-hidden="true"
         className={`absolute bottom-0 left-1/3 w-32 h-32 rounded-full blur-2xl transition-opacity duration-500 ${
@@ -316,16 +316,16 @@ export function TakeActionVisual({ isActive, checkedIds, onToggleItem }) {
         aria-hidden="true"
         animate={prefersReducedMotion ? undefined : { y: [-3, 2, -3] }}
         transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute top-2.5 right-3 z-20 flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#0F293D]/90 border border-emerald-400/35 text-[9.5px] font-semibold text-[#6EE7B7] shadow-md"
+        className="absolute top-2.5 right-3 z-20 flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/90 dark:bg-[#0F293D]/90 border border-emerald-400/35 text-[9.5px] font-semibold text-[#6EE7B7] shadow-md"
       >
         <Activity className="w-3 h-3" />
         <span>{progressPct}% Planned</span>
       </motion.div>
 
-      <div className="relative z-10 w-[90%] max-w-[248px] rounded-xl bg-[#0B2031]/90 border border-[#16B8A6]/25 p-3 shadow-[0_14px_30px_-10px_rgba(0,0,0,0.75)] backdrop-blur-md">
+      <div className="relative z-10 w-[90%] max-w-[248px] rounded-xl bg-white/92 dark:bg-[#0B2031]/90 border border-[#16B8A6]/25 p-3 shadow-[0_14px_30px_-10px_rgba(0,0,0,0.75)] backdrop-blur-md">
         <div className="flex items-center justify-between mb-2">
-          <span className="text-[11px] font-semibold text-white">Action Checklist</span>
-          <span className="text-[9.5px] font-medium text-slate-300">
+          <span className="text-[11px] font-semibold text-[#0A1C2A] dark:text-white">Action Checklist</span>
+          <span className="text-[9.5px] font-medium text-slate-600 dark:text-slate-300">
             {completedCount}/{items.length} active
           </span>
         </div>
@@ -345,8 +345,8 @@ export function TakeActionVisual({ isActive, checkedIds, onToggleItem }) {
                 aria-pressed={checked}
                 className={`w-full flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg border text-left transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5EEAD4] ${
                   checked
-                    ? 'bg-[#16B8A6]/14 border-[#16B8A6]/45 text-white'
-                    : 'bg-white/[0.03] border-white/[0.07] text-slate-300 hover:border-[#16B8A6]/30'
+                    ? 'bg-[#16B8A6]/14 border-[#16B8A6]/45 text-[#0A1C2A] dark:text-white'
+                    : 'bg-slate-50 dark:bg-white/[0.03] border-slate-200 dark:border-white/[0.07] text-slate-600 dark:text-slate-300 hover:border-[#16B8A6]/30'
                 }`}
               >
                 <span className="flex items-center gap-2 min-w-0">
@@ -371,7 +371,7 @@ export function TakeActionVisual({ isActive, checkedIds, onToggleItem }) {
         </div>
 
         {/* Animated progress bar */}
-        <div className="mt-2.5 h-1.5 w-full rounded-full bg-white/[0.07] overflow-hidden">
+        <div className="mt-2.5 h-1.5 w-full rounded-full bg-slate-200 dark:bg-white/[0.07] overflow-hidden">
           <motion.div
             animate={{ width: `${Math.max(12, progressPct)}%` }}
             transition={{ duration: prefersReducedMotion ? 0 : 0.35, ease: 'easeOut' }}
@@ -397,7 +397,7 @@ export function TrackProgressVisual({ isActive }) {
   ];
 
   return (
-    <div className="relative h-[176px] w-full rounded-2xl bg-gradient-to-b from-[#0E2436]/90 to-[#071622]/90 border border-white/[0.08] overflow-hidden p-3.5 flex items-center justify-center">
+    <div className="relative h-[176px] w-full rounded-2xl bg-gradient-to-b from-[#E8F7F4] to-[#F4FFFC] dark:from-[#0E2436]/90 dark:to-[#071622]/90 border border-[#16B8A6]/20 dark:border-white/[0.08] overflow-hidden p-3.5 flex items-center justify-center">
       <div
         aria-hidden="true"
         className={`absolute top-2 left-6 w-32 h-32 rounded-full blur-2xl transition-opacity duration-500 ${
@@ -410,16 +410,16 @@ export function TrackProgressVisual({ isActive }) {
         aria-hidden="true"
         animate={prefersReducedMotion ? undefined : { y: [-2, 3, -2] }}
         transition={{ duration: 4.6, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute top-2.5 right-3 z-20 flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#0F293D]/90 border border-[#16B8A6]/35 text-[9.5px] font-semibold text-[#5EEAD4] shadow-md"
+        className="absolute top-2.5 right-3 z-20 flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/90 dark:bg-[#0F293D]/90 border border-[#16B8A6]/35 text-[9.5px] font-semibold text-[#5EEAD4] shadow-md"
       >
         <TrendingUp className="w-3 h-3" />
         <span>Trend View</span>
       </motion.div>
 
-      <div className="relative z-10 w-[90%] max-w-[248px] rounded-xl bg-[#0B2031]/90 border border-[#16B8A6]/25 p-3 shadow-[0_14px_30px_-10px_rgba(0,0,0,0.75)] backdrop-blur-md">
+      <div className="relative z-10 w-[90%] max-w-[248px] rounded-xl bg-white/92 dark:bg-[#0B2031]/90 border border-[#16B8A6]/25 p-3 shadow-[0_14px_30px_-10px_rgba(0,0,0,0.75)] backdrop-blur-md">
         <div className="flex items-center justify-between mb-1.5">
-          <span className="text-[11px] font-semibold text-white">Timeline Comparison</span>
-          <span className="text-[9.5px] text-slate-300 flex items-center gap-1">
+          <span className="text-[11px] font-semibold text-[#0A1C2A] dark:text-white">Timeline Comparison</span>
+          <span className="text-[9.5px] text-slate-600 dark:text-slate-300 flex items-center gap-1">
             <Clock className="w-2.5 h-2.5 text-[#16B8A6]" />
             Multi-cycle
           </span>
@@ -439,8 +439,8 @@ export function TrackProgressVisual({ isActive }) {
           </defs>
 
           {/* Subtle horizontal gridlines */}
-          <line x1="8" y1="22" x2="164" y2="22" stroke="rgba(255,255,255,0.06)" strokeDasharray="3 3" />
-          <line x1="8" y1="44" x2="164" y2="44" stroke="rgba(255,255,255,0.06)" strokeDasharray="3 3" />
+          <line x1="8" y1="22" x2="164" y2="22" className="stroke-slate-200 dark:stroke-white/10" strokeDasharray="3 3" />
+          <line x1="8" y1="44" x2="164" y2="44" className="stroke-slate-200 dark:stroke-white/10" strokeDasharray="3 3" />
 
           {/* Soft gradient fill */}
           <motion.path
@@ -491,18 +491,18 @@ export function TrackProgressVisual({ isActive }) {
         </svg>
 
         {/* Timeline previous -> current labels */}
-        <div className="mt-1 pt-2 border-t border-white/[0.07] grid grid-cols-3 gap-1 text-center">
-          <div className="rounded-md bg-white/[0.03] px-1 py-1">
-            <div className="text-[8.5px] uppercase tracking-wider text-slate-400">Previous</div>
-            <div className="text-[9.5px] font-semibold text-slate-200">Baseline</div>
+        <div className="mt-1 pt-2 border-t border-slate-200/80 dark:border-white/[0.07] grid grid-cols-3 gap-1 text-center">
+          <div className="rounded-md bg-slate-50 dark:bg-white/[0.03] px-1 py-1">
+            <div className="text-[8.5px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Previous</div>
+            <div className="text-[9.5px] font-semibold text-slate-700 dark:text-slate-200">Baseline</div>
           </div>
-          <div className="rounded-md bg-white/[0.03] px-1 py-1">
-            <div className="text-[8.5px] uppercase tracking-wider text-slate-400">Mid</div>
-            <div className="text-[9.5px] font-semibold text-slate-200">Check-in</div>
+          <div className="rounded-md bg-slate-50 dark:bg-white/[0.03] px-1 py-1">
+            <div className="text-[8.5px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Mid</div>
+            <div className="text-[9.5px] font-semibold text-slate-700 dark:text-slate-200">Check-in</div>
           </div>
           <div className="rounded-md bg-[#16B8A6]/15 border border-[#16B8A6]/35 px-1 py-1">
-            <div className="text-[8.5px] uppercase tracking-wider text-[#6EE7B7]">Latest</div>
-            <div className="text-[9.5px] font-semibold text-white">Current</div>
+            <div className="text-[8.5px] uppercase tracking-wider text-[#0D9488] dark:text-[#6EE7B7]">Latest</div>
+            <div className="text-[9.5px] font-semibold text-[#0A1C2A] dark:text-white">Current</div>
           </div>
         </div>
       </div>
