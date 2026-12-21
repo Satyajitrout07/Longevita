@@ -98,13 +98,13 @@ export default function TestBookingModal({
             exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 8 }}
             transition={{ duration: 0.22, ease: 'easeOut' }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-xl rounded-[28px] bg-[#FCFBF7] border border-[#0A1720]/12 shadow-2xl p-6 sm:p-8 text-[#0A1720] max-h-[90vh] overflow-y-auto"
+            className="relative w-full max-w-xl rounded-[28px] bg-[#FCFBF7] dark:bg-[#0B1E2E] border border-[#0A1720]/12 dark:border-slate-700 shadow-2xl p-6 sm:p-8 text-[#0A1720] dark:text-slate-100 max-h-[90vh] overflow-y-auto"
           >
             <button
               type="button"
               onClick={onClose}
               aria-label="Close booking summary"
-              className="absolute top-5 right-5 w-9 h-9 rounded-full flex items-center justify-center text-slate-500 hover:text-[#0A1720] hover:bg-[#F7F3EB] transition-colors cursor-pointer"
+              className="absolute top-5 right-5 w-9 h-9 rounded-full flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-[#0A1720] dark:hover:text-white hover:bg-[#F7F3EB] dark:hover:bg-slate-800 transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -116,11 +116,11 @@ export default function TestBookingModal({
                 </div>
                 <h3
                   id="booking-modal-title"
-                  className="text-2xl font-extrabold tracking-tight text-[#0A1720]"
+                  className="text-2xl font-extrabold tracking-tight text-[#0A1720] dark:text-white"
                 >
                   {user ? 'Test Panel Request Added' : 'Your Test Selection Is Ready'}
                 </h3>
-                <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
+                <p className="text-sm text-slate-600 dark:text-slate-300 max-w-md mx-auto leading-relaxed">
                   {user
                     ? 'Your selected panels and preferred collection details have been added to your Member Dashboard appointments.'
                     : 'We saved your selected panels. Create your Longevita account or sign in to finalize lab scheduling and clinician review.'}
@@ -130,7 +130,7 @@ export default function TestBookingModal({
                   <button
                     type="button"
                     onClick={handleProceedToAccount}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#0A1720] text-white text-sm font-bold hover:bg-[#142C3E] transition-colors cursor-pointer"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#0A1720] dark:bg-teal-500 dark:text-[#06131D] text-white text-sm font-bold hover:bg-[#142C3E] dark:hover:bg-teal-400 transition-colors cursor-pointer"
                   >
                     <span>{user ? 'Open Member Dashboard' : 'Continue to Sign Up'}</span>
                     <ArrowRight className="w-4 h-4" />
@@ -141,7 +141,7 @@ export default function TestBookingModal({
                       setSubmitted(false);
                       onClose();
                     }}
-                    className="w-full sm:w-auto px-5 py-3 rounded-full border border-[#0A1720]/15 text-sm font-semibold text-[#0A1720] hover:bg-[#F7F3EB] transition-colors cursor-pointer"
+                    className="w-full sm:w-auto px-5 py-3 rounded-full border border-[#0A1720]/15 dark:border-slate-600 text-sm font-semibold text-[#0A1720] dark:text-slate-100 hover:bg-[#F7F3EB] dark:hover:bg-slate-800 transition-colors cursor-pointer"
                   >
                     Keep Exploring
                   </button>
@@ -155,37 +155,37 @@ export default function TestBookingModal({
                   </span>
                   <h3
                     id="booking-modal-title"
-                    className="text-2xl font-extrabold tracking-tight text-[#0A1720]"
+                    className="text-2xl font-extrabold tracking-tight text-[#0A1720] dark:text-white"
                   >
                     Review Your Selected Tests
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
                     Confirm your panel selection and preferred collection option.
                   </p>
                 </div>
 
                 {/* Selected Tests List */}
-                <div className="rounded-2xl bg-white border border-[#0A1720]/10 p-4 space-y-2.5 max-h-48 overflow-y-auto">
+                <div className="rounded-2xl bg-white dark:bg-slate-800/80 border border-[#0A1720]/10 dark:border-slate-700 p-4 space-y-2.5 max-h-48 overflow-y-auto">
                   {selectedTests.map((test) => (
                     <div
                       key={test.id}
-                      className="flex items-center justify-between gap-3 py-1.5 border-b last:border-b-0 border-slate-100"
+                      className="flex items-center justify-between gap-3 py-1.5 border-b last:border-b-0 border-slate-100 dark:border-slate-700"
                     >
                       <div className="min-w-0">
-                        <div className="text-sm font-bold text-[#0A1720] truncate">
+                        <div className="text-sm font-bold text-[#0A1720] dark:text-white truncate">
                           {test.name}
                         </div>
                         <div className="text-[11px] text-slate-500">{test.sampleType}</div>
                       </div>
                       <div className="flex items-center gap-2.5 shrink-0">
-                        <span className="text-xs font-bold text-[#0A1720]">
+                        <span className="text-xs font-bold text-[#0A1720] dark:text-white">
                           ${test.placeholderPrice}*
                         </span>
                         <button
                           type="button"
                           onClick={() => onRemoveTest(test.id)}
                           aria-label={`Remove ${test.name}`}
-                          className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
+                          className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors cursor-pointer"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -196,7 +196,7 @@ export default function TestBookingModal({
 
                 {/* Collection Option */}
                 <div>
-                  <span className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
+                  <span className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-2">
                     Collection Preference
                   </span>
                   <div className="grid grid-cols-2 gap-2.5">
@@ -207,8 +207,8 @@ export default function TestBookingModal({
                         onClick={() => setCollectionMode(mode)}
                         className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                           collectionMode === mode
-                            ? 'bg-[#0A1720] text-white border-[#0A1720]'
-                            : 'bg-white text-slate-700 border-[#0A1720]/12 hover:border-[#16B8A6]'
+                            ? 'bg-[#0A1720] dark:bg-teal-500 dark:text-[#06131D] text-white border-[#0A1720] dark:border-teal-500'
+                            : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-[#0A1720]/12 dark:border-slate-600 hover:border-[#16B8A6]'
                         }`}
                       >
                         <MapPin className="w-3.5 h-3.5 text-[#16B8A6]" />
@@ -223,7 +223,7 @@ export default function TestBookingModal({
                   <div>
                     <label
                       htmlFor="booking-preferred-date"
-                      className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5"
+                      className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5"
                     >
                       Preferred Date
                     </label>
@@ -234,14 +234,14 @@ export default function TestBookingModal({
                         type="date"
                         value={preferredDate}
                         onChange={(e) => setPreferredDate(e.target.value)}
-                        className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-white border border-[#0A1720]/12 text-xs sm:text-sm text-[#0A1720] focus:outline-none focus:ring-2 focus:ring-[#16B8A6]"
+                        className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-[#0A1720]/12 dark:border-slate-600 text-xs sm:text-sm text-[#0A1720] dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#16B8A6]"
                       />
                     </div>
                   </div>
                   <div>
                     <label
                       htmlFor="booking-notes"
-                      className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5"
+                      className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5"
                     >
                       Goals or Notes (Optional)
                     </label>
@@ -251,18 +251,18 @@ export default function TestBookingModal({
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
                       placeholder="e.g. Morning draw preferred"
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#0A1720]/12 text-xs sm:text-sm text-[#0A1720] focus:outline-none focus:ring-2 focus:ring-[#16B8A6]"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-[#0A1720]/12 dark:border-slate-600 text-xs sm:text-sm text-[#0A1720] dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#16B8A6]"
                     />
                   </div>
                 </div>
 
                 {/* Footer Summary */}
-                <div className="pt-3 border-t border-[#0A1720]/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div className="pt-3 border-t border-[#0A1720]/10 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                   <div>
                     <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                       Estimated Placeholder Total
                     </div>
-                    <div className="text-xl font-extrabold text-[#0A1720]">
+                    <div className="text-xl font-extrabold text-[#0A1720] dark:text-white">
                       ${totalPlaceholderPrice}*{' '}
                       <span className="text-xs font-normal text-slate-500">
                         ({selectedTests.length} {selectedTests.length === 1 ? 'panel' : 'panels'})

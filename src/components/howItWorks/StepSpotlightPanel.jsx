@@ -28,9 +28,9 @@ export default function StepSpotlightPanel({
       role="region"
       aria-live="polite"
       aria-label={`Details for Step ${activeStep.number}: ${activeStep.title}`}
-      className="mt-8 rounded-[24px] p-[1px] bg-gradient-to-r from-[#16B8A6]/40 via-white/10 to-[#6EE7B7]/30 shadow-[0_20px_50px_-18px_rgba(0,0,0,0.65)]"
+      className="mt-8 rounded-[24px] p-[1px] bg-gradient-to-r from-[#16B8A6]/40 via-slate-200/70 to-[#6EE7B7]/30 dark:via-white/10 shadow-[0_20px_50px_-18px_rgba(15,35,60,0.12)] dark:shadow-[0_20px_50px_-18px_rgba(0,0,0,0.65)]"
     >
-      <div className="rounded-[23px] bg-[#081A28]/90 backdrop-blur-xl px-5 py-5 sm:px-7 sm:py-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+      <div className="rounded-[23px] bg-white/90 dark:bg-[#081A28]/90 backdrop-blur-xl px-5 py-5 sm:px-7 sm:py-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeStep.id}
@@ -41,10 +41,10 @@ export default function StepSpotlightPanel({
             className="flex-1 min-w-0"
           >
             <div className="flex flex-wrap items-center gap-2.5 mb-2">
-              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10.5px] font-bold tracking-[0.12em] uppercase bg-[#16B8A6]/15 text-[#5EEAD4] border border-[#16B8A6]/35">
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10.5px] font-bold tracking-[0.12em] uppercase bg-[#16B8A6]/15 text-[#0D9488] dark:text-[#5EEAD4] border border-[#16B8A6]/35">
                 Step {activeStep.number} · {activeStep.category}
               </span>
-              <span className="text-xs font-medium text-slate-400">
+              <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
                 {activeStep.spotlightMetric}
               </span>
             </div>
@@ -53,10 +53,10 @@ export default function StepSpotlightPanel({
               {activeStep.highlights.map((point) => (
                 <div
                   key={point}
-                  className="flex items-start gap-2 rounded-xl bg-white/[0.03] border border-white/[0.06] px-3 py-2.5"
+                  className="flex items-start gap-2 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.06] px-3 py-2.5"
                 >
                   <CheckCircle2 className="w-4 h-4 text-[#16B8A6] shrink-0 mt-0.5" />
-                  <span className="text-xs sm:text-[13px] text-slate-200 leading-snug">
+                  <span className="text-xs sm:text-[13px] text-slate-700 dark:text-slate-200 leading-snug">
                     {point}
                   </span>
                 </div>
@@ -66,7 +66,7 @@ export default function StepSpotlightPanel({
         </AnimatePresence>
 
         {/* Step switcher controls */}
-        <div className="flex items-center justify-between lg:justify-end gap-2.5 shrink-0 pt-2 lg:pt-0 border-t lg:border-t-0 border-white/[0.07]">
+        <div className="flex items-center justify-between lg:justify-end gap-2.5 shrink-0 pt-2 lg:pt-0 border-t lg:border-t-0 border-slate-200/80 dark:border-white/[0.07]">
           <div className="flex items-center gap-1.5" role="group" aria-label="Jump to step">
             {steps.map((s, idx) => {
               const selected = idx === activeIndex;
@@ -80,7 +80,7 @@ export default function StepSpotlightPanel({
                   className={`h-2 rounded-full transition-all duration-250 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5EEAD4] ${
                     selected
                       ? 'w-7 bg-[#16B8A6] shadow-[0_0_10px_rgba(22,184,166,0.7)]'
-                      : 'w-2 bg-slate-600 hover:bg-slate-400'
+                      : 'w-2 bg-slate-300 dark:bg-slate-600 hover:bg-slate-400'
                   }`}
                 />
               );
@@ -92,7 +92,7 @@ export default function StepSpotlightPanel({
               type="button"
               onClick={goPrev}
               aria-label="Previous step"
-              className="w-9 h-9 rounded-full flex items-center justify-center bg-white/[0.05] hover:bg-[#16B8A6]/20 border border-white/10 hover:border-[#16B8A6]/50 text-slate-200 transition-all duration-150 active:scale-95 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5EEAD4]"
+              className="w-9 h-9 rounded-full flex items-center justify-center bg-slate-100 dark:bg-white/[0.05] hover:bg-[#16B8A6]/20 border border-slate-200 dark:border-white/10 hover:border-[#16B8A6]/50 text-slate-700 dark:text-slate-200 transition-all duration-150 active:scale-95 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5EEAD4]"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
@@ -100,7 +100,7 @@ export default function StepSpotlightPanel({
               type="button"
               onClick={goNext}
               aria-label="Next step"
-              className="w-9 h-9 rounded-full flex items-center justify-center bg-white/[0.05] hover:bg-[#16B8A6]/20 border border-white/10 hover:border-[#16B8A6]/50 text-slate-200 transition-all duration-150 active:scale-95 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5EEAD4]"
+              className="w-9 h-9 rounded-full flex items-center justify-center bg-slate-100 dark:bg-white/[0.05] hover:bg-[#16B8A6]/20 border border-slate-200 dark:border-white/10 hover:border-[#16B8A6]/50 text-slate-700 dark:text-slate-200 transition-all duration-150 active:scale-95 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5EEAD4]"
             >
               <ChevronRight className="w-4 h-4" />
             </button>

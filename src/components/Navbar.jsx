@@ -1,183 +1,472 @@
-import React, { useState } from 'react';
-import { Menu, X, Sun, Moon } from 'lucide-react';
+import React, { useEffect, useRef, useState } from "react";
+import {
+  Menu,
+  X,
+  Sun,
+  Moon,
+  ArrowRight,
+  ChevronDown,
+} from "lucide-react";
+import { HEALTH_CATEGORIES } from "../data/healthTestingData";
 
-export default function Navbar({ onNavigate, isDark, toggleDarkMode }) {
+const navLinks = [
+  { name: "Home", href: "#home", page: "landing" },
+  { name: "How it works", href: "#how-it-works" },
+  { name: "About", href: "#about" },
+  { name: "Health Tests", href: "#health-tests", hasDropdown: true },
+  { name: "Plans", href: "#plans" },
+];
+
+export default function Navbar({
+  onNavigate,
+  isDark = true,
+  toggleDarkMode = () => {},
+  activePage = "landing",
+}) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [testsOpen, setTestsOpen] = useState(false);
+  const [mobileTestsOpen, setMobileTestsOpen] = useState(false);
+  const [activeLink, setActiveLink] = useState("Home");
+  const [isScrolled, setIsScrolled] = useState(false);
+  const testsDropdownRef = useRef(null);
 
-  const navLinks = [
-    { name: 'Home', href: '#home', active: true },
-    { name: 'Member Portal', href: '#dashboard', isDashboard: true },
-    { name: 'Admin Dashboard', href: '#admin', isAdmin: true },
-    { name: 'How it works', href: '#how-it-works' },
-    { name: 'About', href: '#about' },
-    { name: 'Health Tests', href: '#health-tests' },
-    { name: 'Plans', href: '#plans' },
-  ];
+  // Sticky navbar scroll effect
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+    };
+
+    handleScroll();
+
+    window.addEventListener("scroll", handleScroll, {
+      passive: true,
+    });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
+  // Sync active navigation with current page
+  useEffect(() => {
+    const currentLink = navLinks.find(
+      (link) => link.page === activePage
+    );
+
+    if (currentLink) {
+      setActiveLink(currentLink.name);
+    }
+  }, [activePage]);
+
+  useEffect(() => {
+    const handlePointerDown = (event) => {
+      if (!testsDropdownRef.current?.contains(event.target)) {
+        setTestsOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event) => {
+      if (event.key !== "Escape") return;
+      setMobileMenuOpen(false);
+      setTestsOpen(false);
+      setMobileTestsOpen(false);
+    };
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
+
+  // Close menu when switching to desktop
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(min-width: 1024px)");
+
+    const handleResize = (event) => {
+      if (event.matches) {
+        setMobileMenuOpen(false);
+        setMobileTestsOpen(false);
+      }
+    };
+
+    mediaQuery.addEventListener("change", handleResize);
+
+    return () => {
+      mediaQuery.removeEventListener("change", handleResize);
+    };
+  }, []);
+
+  // Navigation handler
+  const handleNavigation = (event, link) => {
+    if (link.page) {
+      event.preventDefault();
+      onNavigate?.(link.page);
+    }
+
+    setActiveLink(link.name);
+    setMobileMenuOpen(false);
+    setTestsOpen(false);
+    setMobileTestsOpen(false);
+  };
+
+  // Login and signup
+  const handleAction = (page) => {
+    setMobileMenuOpen(false);
+    setTestsOpen(false);
+    setMobileTestsOpen(false);
+    onNavigate?.(page);
+  };
+
+  const testsDropdownItems = (
+    <>
+      <a
+        href="#health-tests"
+        onClick={(event) =>
+          handleNavigation(event, {
+            name: "Health Tests",
+            href: "#health-tests",
+          })
+        }
+        className={`flex w-full px-4 py-2.5 text-left text-[13px] font-semibold ${
+          isDark
+            ? "text-white hover:bg-white/5"
+            : "text-slate-900 hover:bg-slate-50"
+        }`}
+      >
+        All health tests
+      </a>
+      {HEALTH_CATEGORIES.map((category) => (
+        <a
+          key={category.id}
+          href="#health-tests"
+          onClick={(event) =>
+            handleNavigation(event, {
+              name: "Health Tests",
+              href: "#health-tests",
+            })
+          }
+          className={`flex w-full px-4 py-2 text-left text-[13px] font-medium ${
+            isDark
+              ? "text-white/80 hover:bg-white/5 hover:text-[#10D6B4]"
+              : "text-slate-700 hover:bg-slate-50 hover:text-teal-700"
+          }`}
+        >
+          {category.name}
+        </a>
+      ))}
+    </>
+  );
+
+  // Theme-aware classes
+  const navbarClasses = isScrolled
+    ? isDark
+      ? "bg-[#061923]/85 backdrop-blur-2xl border-white/10 shadow-lg shadow-black/10"
+      : "bg-white/90 backdrop-blur-2xl border-slate-200 shadow-lg shadow-slate-900/5"
+    : "bg-transparent backdrop-blur-sm border-transparent";
+
+  const logoTextClass = isDark
+    ? "text-white"
+    : "text-slate-900";
+
+  const navTextClass = isDark
+    ? "text-white/85 hover:text-[#10D6B4]"
+    : "text-slate-800 hover:text-teal-600";
+
+  const loginButtonClass = isDark
+    ? "border-white/10 bg-white/10 text-white hover:bg-white/20"
+    : "border-slate-300 bg-white/80 text-slate-900 hover:bg-slate-100";
+
+  const themeButtonClass = isDark
+    ? "border-white/10 bg-white/10"
+    : "border-slate-200 bg-slate-100";
+
+  const mobileMenuClass = isDark
+    ? "bg-[#061923]/95 border-white/10"
+    : "bg-white/95 border-slate-200";
 
   return (
-    <header className="relative z-50 w-full bg-white/80 dark:bg-[#07131D]/85 backdrop-blur-md border-b border-transparent dark:border-slate-800/60 transition-colors duration-300">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 h-20 lg:h-24 flex items-center justify-between gap-4 lg:gap-6">
-        {/* Brand Logo */}
-        <a 
-          href="#" 
-          onClick={(e) => { e.preventDefault(); onNavigate && onNavigate('landing'); }}
-          className="flex items-center gap-2.5 shrink-0 whitespace-nowrap group focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 rounded-lg py-1"
+    <header
+      className={`sticky top-0 z-[100] w-full border-b transition-all duration-300 ease-in-out ${navbarClasses}`}
+    >
+      <div className="mx-auto flex h-[76px] max-w-[1600px] items-center justify-between gap-4 px-5 sm:px-8 lg:h-[88px] lg:px-10">
+
+        {/* LOGO */}
+        <a
+          href="#home"
+          onClick={(event) =>
+            handleNavigation(event, navLinks[0])
+          }
+          aria-label="Longevita Home"
+          className="group flex shrink-0 items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400"
         >
-          <div className="w-8 h-8 xl:w-9 xl:h-9 relative flex items-center justify-center shrink-0">
-            {/* Dual Leaf Icon */}
-            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-8 h-8 transform group-hover:scale-105 transition-transform duration-200">
-              {/* Left darker teal leaflet */}
-              <path
-                d="M17 31C16 23 9.5 13 4 8C7.5 7.5 15.5 12 17.5 20C18.5 25 18 29 17 31Z"
-                fill="#0F5B54"
-              />
-              {/* Right vibrant emerald leaflet */}
-              <path
-                d="M18 27C19.5 18 24.5 9 32 5C30.5 12 26 22 20 28C19 29 18 28 18 27Z"
-                fill="#10B981"
-              />
-            </svg>
-          </div>
-          <span className="text-[22px] xl:text-[24px] font-bold tracking-[-0.03em] text-[#0A1C2A] dark:text-white transition-colors duration-200">
+          <svg
+            viewBox="0 0 40 40"
+            fill="none"
+            aria-hidden="true"
+            className="h-9 w-9 transition-transform duration-300 group-hover:scale-110"
+          >
+            <path
+              d="M18 35C16 24 9 13 3 8C12 8 20 16 21 27C21 30 20 33 18 35Z"
+              fill="#0F766E"
+            />
+
+            <path
+              d="M19 30C20 19 27 8 37 3C35 14 29 25 21 31C20 32 19 31 19 30Z"
+              fill="#10D6B4"
+            />
+          </svg>
+
+          <span
+            className={`whitespace-nowrap text-[23px] font-bold tracking-[-1px] transition-colors duration-300 xl:text-[26px] ${logoTextClass}`}
+          >
             Longevita
           </span>
         </a>
 
-        {/* Desktop Navigation Links */}
-        <nav className="hidden lg:flex items-center gap-3 xl:gap-5 2xl:gap-7 min-w-0">
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              onClick={(e) => {
-                if (link.isAdmin) {
-                  e.preventDefault();
-                  onNavigate && onNavigate('admin');
-                } else if (link.isDashboard) {
-                  e.preventDefault();
-                  onNavigate && onNavigate('dashboard');
-                } else if (link.name === 'Home') {
-                  e.preventDefault();
-                  onNavigate && onNavigate('landing');
-                }
-              }}
-              className={`whitespace-nowrap shrink-0 text-[13px] xl:text-[14.5px] font-medium transition-colors duration-150 ${
-                link.isAdmin
-                  ? 'text-purple-700 dark:text-purple-300 font-bold hover:text-purple-800 px-2.5 py-1 rounded-full bg-purple-50 dark:bg-purple-950/80 border border-purple-200 dark:border-purple-800'
-                  : link.isDashboard 
-                  ? 'text-teal-600 dark:text-teal-400 font-bold hover:text-teal-700'
-                  : link.active
-                  ? 'text-[#0A1C2A] dark:text-teal-400 font-semibold'
-                  : 'text-slate-600 dark:text-slate-300 hover:text-[#0A1C2A] dark:hover:text-white'
-              }`}
-            >
-              {link.name}
-            </a>
-          ))}
+        {/* DESKTOP NAVIGATION */}
+        <nav
+          aria-label="Main navigation"
+          className="hidden min-w-0 flex-1 items-center justify-center gap-4 lg:flex xl:gap-6 2xl:gap-8"
+        >
+          {navLinks.map((link) => {
+            const isActive = activeLink === link.name;
+            const linkClass = `group relative inline-flex items-center gap-1 whitespace-nowrap rounded-sm py-3 text-[13px] font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 xl:text-[14px] 2xl:text-[15px] ${
+              isActive ? "text-[#10D6B4]" : navTextClass
+            }`;
+
+            if (link.hasDropdown) {
+              return (
+                <div key={link.name} ref={testsDropdownRef} className="relative">
+                  <button
+                    type="button"
+                    onClick={() => setTestsOpen((open) => !open)}
+                    aria-expanded={testsOpen}
+                    aria-haspopup="menu"
+                    aria-current={isActive ? "page" : undefined}
+                    className={linkClass}
+                  >
+                    {link.name}
+                    <ChevronDown
+                      size={14}
+                      aria-hidden="true"
+                      className={`transition-transform duration-200 ${
+                        testsOpen ? "rotate-180" : ""
+                      }`}
+                    />
+                    <span
+                      className={`absolute -bottom-1 left-0 h-[3px] rounded-full bg-[#10D6B4] transition-all duration-300 ${
+                        isActive ? "w-6" : "w-0 group-hover:w-6"
+                      }`}
+                    />
+                  </button>
+                  {testsOpen && (
+                    <div
+                      role="menu"
+                      className={`absolute left-1/2 top-full z-50 mt-3 w-[260px] -translate-x-1/2 overflow-hidden rounded-2xl border py-2 shadow-xl ${
+                        isDark
+                          ? "border-white/10 bg-[#061923]"
+                          : "border-slate-200 bg-white"
+                      }`}
+                    >
+                      {testsDropdownItems}
+                    </div>
+                  )}
+                </div>
+              );
+            }
+
+            return (
+              <a
+                key={link.name}
+                href={link.href}
+                onClick={(event) => handleNavigation(event, link)}
+                aria-current={isActive ? "page" : undefined}
+                className={linkClass}
+              >
+                {link.name}
+                <span
+                  className={`absolute -bottom-1 left-0 h-[3px] rounded-full bg-[#10D6B4] transition-all duration-300 ${
+                    isActive ? "w-full" : "w-0 group-hover:w-full"
+                  }`}
+                />
+              </a>
+            );
+          })}
         </nav>
 
-        {/* Action Buttons & Dark Mode Toggle */}
-        <div className="hidden lg:flex items-center gap-2.5 xl:gap-3.5 shrink-0">
-          {/* Dark Mode Toggle Button */}
-          <button
-            type="button"
-            onClick={toggleDarkMode}
-            className="w-9 h-9 xl:w-10 xl:h-10 rounded-full shrink-0 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 cursor-pointer"
-            aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-            title={isDark ? "Switch to light mode" : "Switch to dark mode"}
-          >
-            {isDark ? (
-              <Sun className="w-4 h-4 text-amber-400 transform rotate-0 hover:rotate-45 transition-transform duration-300" />
-            ) : (
-              <Moon className="w-4 h-4 text-slate-700 transform rotate-0 hover:-rotate-12 transition-transform duration-300" />
-            )}
-          </button>
+        {/* DESKTOP ACTION BUTTONS */}
+        <div className="hidden shrink-0 items-center gap-2.5 lg:flex xl:gap-3.5">
 
+          {/* LOGIN */}
           <button
             type="button"
-            onClick={() => onNavigate && onNavigate('login')}
-            className="whitespace-nowrap shrink-0 px-4 xl:px-6 py-2 xl:py-2.5 text-[13.5px] xl:text-[14.5px] font-semibold text-[#0A1C2A] dark:text-slate-100 bg-white dark:bg-slate-800/90 border border-slate-300/80 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-600 rounded-full transition-all duration-150 shadow-sm hover:shadow cursor-pointer"
+            onClick={() => handleAction("login")}
+            className={`whitespace-nowrap rounded-full border px-5 py-3 text-sm font-semibold backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 xl:px-6 ${loginButtonClass}`}
           >
             Log in
           </button>
+
+          {/* GET STARTED */}
           <button
             type="button"
-            onClick={() => onNavigate && onNavigate('signup')}
-            className="whitespace-nowrap shrink-0 px-5 xl:px-7 py-2 xl:py-2.5 text-[13.5px] xl:text-[14.5px] font-semibold text-white bg-[#0A1C2A] dark:bg-teal-500 dark:text-[#06131D] dark:hover:bg-teal-400 hover:bg-[#142C3E] rounded-full transition-all duration-150 shadow-sm hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+            onClick={() => handleAction("signup")}
+            className="group flex items-center gap-3 whitespace-nowrap rounded-full bg-[#10D6B4] px-5 py-3 text-sm font-bold text-[#05232D] shadow-lg shadow-teal-500/10 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#26E8C6] hover:shadow-teal-400/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 xl:px-6"
           >
             Get Started
-          </button>
-        </div>
 
-        {/* Mobile/Tablet Hamburger & Dark Mode Toggle */}
-        <div className="flex lg:hidden items-center gap-2 shrink-0">
+            <ArrowRight
+              size={19}
+              className="transition-transform duration-200 group-hover:translate-x-1"
+            />
+          </button>
+
+          {/* THEME TOGGLE */}
           <button
             type="button"
             onClick={toggleDarkMode}
-            className="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none"
-            aria-label="Toggle dark mode"
+            aria-label={
+              isDark ? "Switch to light mode" : "Switch to dark mode"
+            }
+            className={`ml-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border text-yellow-400 backdrop-blur-md transition-all duration-300 hover:rotate-12 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 ${
+              themeButtonClass
+            }`}
           >
-            {isDark ? <Sun className="w-5 h-5 text-amber-400" /> : <Moon className="w-5 h-5 text-slate-700" />}
+            {isDark ? (
+              <Sun size={21} />
+            ) : (
+              <Moon size={21} />
+            )}
           </button>
+        </div>
+
+        {/* MOBILE ACTIONS */}
+        <div className="flex items-center gap-2 lg:hidden">
 
           <button
             type="button"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 rounded-xl text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none"
-            aria-label="Toggle navigation menu"
+            onClick={toggleDarkMode}
+            aria-label="Toggle theme"
+            className={`flex h-10 w-10 items-center justify-center rounded-full transition hover:bg-teal-500/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 ${
+              isDark ? "text-yellow-400" : "text-slate-700"
+            }`}
           >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {isDark ? (
+              <Sun size={21} />
+            ) : (
+              <Moon size={21} />
+            )}
+          </button>
+
+          {/* MOBILE MENU BUTTON */}
+          <button
+            type="button"
+            onClick={() =>
+              setMobileMenuOpen((previous) => !previous)
+            }
+            aria-label={
+              mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"
+            }
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-navigation"
+            className={`flex h-10 w-10 items-center justify-center rounded-xl transition hover:bg-teal-500/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 ${
+              isDark ? "text-white" : "text-slate-900"
+            }`}
+          >
+            {mobileMenuOpen ? (
+              <X size={26} />
+            ) : (
+              <Menu size={26} />
+            )}
           </button>
         </div>
       </div>
 
-      {/* Mobile & Tablet Menu Dropdown */}
+      {/* MOBILE NAVIGATION */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-b border-slate-100 dark:border-slate-800 bg-white/95 dark:bg-[#0A1926]/95 backdrop-blur-xl px-6 py-6 space-y-4 shadow-xl">
-          <div className="flex flex-col space-y-3">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                onClick={(e) => {
-                  setMobileMenuOpen(false);
-                  if (link.isAdmin) {
-                    e.preventDefault();
-                    onNavigate && onNavigate('admin');
-                  } else if (link.isDashboard) {
-                    e.preventDefault();
-                    onNavigate && onNavigate('dashboard');
-                  } else if (link.name === 'Home') {
-                    e.preventDefault();
-                    onNavigate && onNavigate('landing');
-                  }
-                }}
-                className={`text-[16px] font-medium py-1.5 ${
-                  link.isAdmin
-                    ? 'text-purple-700 dark:text-purple-300 font-bold'
-                    : link.isDashboard
-                    ? 'text-teal-600 dark:text-teal-400 font-bold'
-                    : link.active ? 'text-[#0A1C2A] dark:text-teal-400 font-bold' : 'text-slate-600 dark:text-slate-300'
-                }`}
-              >
-                {link.name}
-              </a>
-            ))}
-          </div>
-          <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-col gap-2.5">
+        <div
+          id="mobile-navigation"
+          className={`absolute left-0 top-full w-full border-t px-5 shadow-2xl backdrop-blur-2xl sm:px-8 lg:hidden ${
+            mobileMenuClass
+          }`}
+        >
+          <nav
+            aria-label="Mobile navigation"
+            className="flex flex-col gap-1 py-5"
+          >
+            {navLinks.map((link) => {
+              const isActive = activeLink === link.name;
+              const itemClass = `rounded-xl px-4 py-3 text-[15px] font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 ${
+                isActive
+                  ? "bg-teal-400/10 text-[#10D6B4]"
+                  : isDark
+                    ? "text-white/80 hover:bg-white/5 hover:text-[#10D6B4]"
+                    : "text-slate-800 hover:bg-slate-100 hover:text-teal-600"
+              }`;
+
+              if (link.hasDropdown) {
+                return (
+                  <div key={link.name}>
+                    <button
+                      type="button"
+                      onClick={() => setMobileTestsOpen((open) => !open)}
+                      aria-expanded={mobileTestsOpen}
+                      className={`flex w-full items-center justify-between ${itemClass}`}
+                    >
+                      {link.name}
+                      <ChevronDown
+                        size={16}
+                        className={`transition-transform duration-200 ${
+                          mobileTestsOpen ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+                    {mobileTestsOpen && (
+                      <div className="ml-3 flex flex-col border-l border-white/10 py-1 pl-2">
+                        {testsDropdownItems}
+                      </div>
+                    )}
+                  </div>
+                );
+              }
+
+              return (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  onClick={(event) => handleNavigation(event, link)}
+                  aria-current={isActive ? "page" : undefined}
+                  className={itemClass}
+                >
+                  {link.name}
+                </a>
+              );
+            })}
+          </nav>
+
+          {/* MOBILE ACTION BUTTONS */}
+          <div
+            className={`flex flex-col gap-3 border-t py-5 ${
+              isDark ? "border-white/10" : "border-slate-200"
+            }`}
+          >
             <button
               type="button"
-              onClick={() => { setMobileMenuOpen(false); onNavigate && onNavigate('admin'); }}
-              className="w-full text-center py-2.5 text-[14px] font-semibold text-purple-800 dark:text-purple-200 bg-purple-50 dark:bg-purple-950/80 border border-purple-200 dark:border-purple-800 rounded-full"
+              onClick={() => handleAction("login")}
+              className={`w-full rounded-full border py-3.5 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 ${loginButtonClass}`}
             >
-              Admin Dashboard (Overview)
+              Log in
             </button>
+
             <button
               type="button"
-              onClick={() => { setMobileMenuOpen(false); onNavigate && onNavigate('dashboard'); }}
-              className="w-full text-center py-2.5 text-[14px] font-semibold text-teal-800 dark:text-teal-200 bg-teal-50 dark:bg-teal-950/80 border border-teal-200 dark:border-teal-800 rounded-full"
+              onClick={() => handleAction("signup")}
+              className="flex w-full items-center justify-center gap-2 rounded-full bg-[#10D6B4] py-3.5 text-sm font-bold text-[#05232D] transition hover:bg-[#26E8C6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400"
             >
-              Member Dashboard (Priya Sharma)
+              Get Started
+              <ArrowRight size={18} />
             </button>
           </div>
         </div>

@@ -28,8 +28,8 @@ export default function TestAccordionCard({
       transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
       className={`rounded-[22px] border transition-all duration-200 ${
         isSelected
-          ? 'bg-white border-[#0A1720] ring-1 ring-[#16B8A6]/45 shadow-[0_18px_40px_-20px_rgba(10,23,32,0.22)]'
-          : 'bg-white/95 hover:bg-white border-[#0A1720]/10 hover:border-[#16B8A6]/55 shadow-[0_10px_28px_-18px_rgba(10,23,32,0.1)] hover:shadow-[0_16px_36px_-18px_rgba(10,23,32,0.16)]'
+          ? 'bg-white dark:bg-[#0B1E2E] border-[#0A1720] dark:border-teal-500/50 ring-1 ring-[#16B8A6]/45 shadow-[0_18px_40px_-20px_rgba(10,23,32,0.22)]'
+          : 'bg-white/95 dark:bg-[#0B1E2E]/90 hover:bg-white dark:hover:bg-[#0E2436] border-[#0A1720]/10 dark:border-slate-700/70 hover:border-[#16B8A6]/55 shadow-[0_10px_28px_-18px_rgba(10,23,32,0.1)] hover:shadow-[0_16px_36px_-18px_rgba(10,23,32,0.16)]'
       }`}
     >
       <div className="p-5 sm:p-6">
@@ -37,7 +37,7 @@ export default function TestAccordionCard({
         <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
           <div className="flex flex-wrap items-center gap-2">
             {categoryName && (
-              <span className="px-2.5 py-0.5 rounded-full bg-[#F7F3EB] text-[#0A1720] text-[11px] font-semibold">
+              <span className="px-2.5 py-0.5 rounded-full bg-[#F7F3EB] dark:bg-slate-800 text-[#0A1720] dark:text-slate-100 text-[11px] font-semibold">
                 {categoryName}
               </span>
             )}
@@ -47,14 +47,14 @@ export default function TestAccordionCard({
                 Popular
               </span>
             )}
-            <span className="text-[11px] font-medium text-slate-500">
+            <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
               {test.sampleType}
             </span>
           </div>
 
           <div className="flex items-center gap-2.5 ml-auto">
             <div className="text-right">
-              <span className="text-sm font-bold text-[#0A1720]">
+              <span className="text-sm font-bold text-[#0A1720] dark:text-white">
                 ${test.placeholderPrice}
               </span>
               <span className="block text-[9.5px] font-medium text-slate-400 leading-none">
@@ -68,8 +68,8 @@ export default function TestAccordionCard({
               aria-pressed={isSelected}
               className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#16B8A6] focus-visible:ring-offset-2 ${
                 isSelected
-                  ? 'bg-[#0A1720] text-white shadow-sm ring-1 ring-[#16B8A6]/60'
-                  : 'bg-[#FCFBF7] text-[#0A1720] border border-[#0A1720]/15 hover:border-[#16B8A6] hover:bg-[#E6FAF7]/50'
+                  ? 'bg-[#0A1720] dark:bg-teal-500 dark:text-[#06131D] text-white shadow-sm ring-1 ring-[#16B8A6]/60'
+                  : 'bg-[#FCFBF7] dark:bg-slate-800 text-[#0A1720] dark:text-slate-100 border border-[#0A1720]/15 dark:border-slate-600 hover:border-[#16B8A6] hover:bg-[#E6FAF7]/50 dark:hover:bg-slate-700'
               }`}
             >
               {isSelected ? (
@@ -98,10 +98,10 @@ export default function TestAccordionCard({
           className="w-full text-left group flex items-start justify-between gap-4 rounded-xl cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#16B8A6] focus-visible:ring-offset-4"
         >
           <div className="min-w-0">
-            <h4 className="text-[17px] sm:text-[18px] font-bold text-[#0A1720] tracking-[-0.02em] group-hover:text-[#0D9488] transition-colors">
+            <h4 className="text-[17px] sm:text-[18px] font-bold text-[#0A1720] dark:text-white tracking-[-0.02em] group-hover:text-[#0D9488] dark:group-hover:text-teal-300 transition-colors">
               {test.name}
             </h4>
-            <p className="text-[13.5px] sm:text-[14px] text-slate-600 leading-[1.6] mt-1">
+            <p className="text-[13.5px] sm:text-[14px] text-slate-600 dark:text-slate-300 leading-[1.6] mt-1">
               {test.shortDescription}
             </p>
             <div className="mt-2.5 inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-[#0D9488]">
@@ -117,8 +117,8 @@ export default function TestAccordionCard({
             aria-hidden="true"
             className={`w-8 h-8 rounded-full shrink-0 flex items-center justify-center border transition-all duration-200 mt-0.5 ${
               isExpanded
-                ? 'bg-[#0A1720] text-white border-[#0A1720] rotate-180'
-                : 'bg-[#FCFBF7] text-slate-600 border-[#0A1720]/10 group-hover:border-[#16B8A6] group-hover:text-[#0D9488]'
+                ? 'bg-[#0A1720] dark:bg-teal-500 dark:text-[#06131D] text-white border-[#0A1720] dark:border-teal-500 rotate-180'
+                : 'bg-[#FCFBF7] dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-[#0A1720]/10 dark:border-slate-600 group-hover:border-[#16B8A6] group-hover:text-[#0D9488]'
             }`}
           >
             <ChevronDown className="w-4 h-4" />
@@ -137,11 +137,11 @@ export default function TestAccordionCard({
               transition={{ duration: prefersReducedMotion ? 0.1 : 0.28, ease: [0.22, 1, 0.36, 1] }}
               className="overflow-hidden"
             >
-              <div className="pt-5 mt-5 border-t border-[#0A1720]/8 space-y-4">
+              <div className="pt-5 mt-5 border-t border-[#0A1720]/8 dark:border-slate-700 space-y-4">
                 {/* Biomarker Information */}
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-2.5">
-                    <h5 className="text-xs font-bold uppercase tracking-[0.1em] text-[#0A1720]">
+                    <h5 className="text-xs font-bold uppercase tracking-[0.1em] text-[#0A1720] dark:text-white">
                       Illustrative Biomarkers Included
                     </h5>
                     <span className="text-[11px] text-slate-500">
@@ -153,12 +153,12 @@ export default function TestAccordionCard({
                     {test.biomarkers.map((marker) => (
                       <div
                         key={marker.name}
-                        className="rounded-xl bg-[#FCFBF7] border border-[#0A1720]/8 px-3.5 py-2.5"
+                        className="rounded-xl bg-[#FCFBF7] dark:bg-slate-800/70 border border-[#0A1720]/8 dark:border-slate-700 px-3.5 py-2.5"
                       >
-                        <div className="text-[13px] font-bold text-[#0A1720]">
+                        <div className="text-[13px] font-bold text-[#0A1720] dark:text-white">
                           {marker.name}
                         </div>
-                        <div className="text-[11.5px] text-slate-600 leading-snug mt-0.5">
+                        <div className="text-[11.5px] text-slate-600 dark:text-slate-300 leading-snug mt-0.5">
                           {marker.role}
                         </div>
                       </div>
@@ -168,13 +168,13 @@ export default function TestAccordionCard({
 
                 {/* Test Preparation Info */}
                 {test.preparation && (
-                  <div className="flex items-start gap-2.5 rounded-xl bg-[#F7F3EB] border border-[#0A1720]/8 px-3.5 py-3">
+                  <div className="flex items-start gap-2.5 rounded-xl bg-[#F7F3EB] dark:bg-slate-800/70 border border-[#0A1720]/8 dark:border-slate-700 px-3.5 py-3">
                     <Clock className="w-4 h-4 text-[#0D9488] shrink-0 mt-0.5" />
                     <div>
-                      <span className="text-xs font-bold text-[#0A1720]">
+                      <span className="text-xs font-bold text-[#0A1720] dark:text-white">
                         Preparation guidance:{' '}
                       </span>
-                      <span className="text-xs text-slate-600 leading-relaxed">
+                      <span className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                         {test.preparation}
                       </span>
                     </div>

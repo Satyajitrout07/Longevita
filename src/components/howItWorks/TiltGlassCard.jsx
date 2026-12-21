@@ -83,8 +83,8 @@ export default function TiltGlassCard({
         transition={{ duration: 0.22, ease: 'easeOut' }}
         className={`group relative h-full rounded-[26px] p-[1px] transition-shadow duration-300 ${
           isActive
-            ? 'shadow-[0_24px_60px_-14px_rgba(22,184,166,0.36),0_0_0_1px_rgba(22,184,166,0.38)]'
-            : 'shadow-[0_18px_45px_-16px_rgba(0,0,0,0.65)] hover:shadow-[0_24px_54px_-14px_rgba(22,184,166,0.22)]'
+            ? 'shadow-[0_24px_60px_-14px_rgba(22,184,166,0.28),0_0_0_1px_rgba(22,184,166,0.38)]'
+            : 'shadow-[0_18px_45px_-16px_rgba(15,35,60,0.12)] dark:shadow-[0_18px_45px_-16px_rgba(0,0,0,0.65)] hover:shadow-[0_24px_54px_-14px_rgba(22,184,166,0.18)]'
         }`}
       >
         {/* Subtle teal gradient border ring */}
@@ -93,7 +93,7 @@ export default function TiltGlassCard({
           className={`pointer-events-none absolute inset-0 rounded-[26px] transition-opacity duration-300 ${
             isActive
               ? 'opacity-100 bg-gradient-to-br from-[#16B8A6]/85 via-[#6EE7B7]/40 to-[#16B8A6]/15'
-              : 'opacity-70 group-hover:opacity-100 bg-gradient-to-br from-teal-400/25 via-white/10 to-emerald-400/10 group-hover:from-[#16B8A6]/60 group-hover:via-emerald-300/25 group-hover:to-teal-500/10'
+              : 'opacity-70 group-hover:opacity-100 bg-gradient-to-br from-teal-400/40 via-slate-200/70 to-emerald-400/20 dark:from-teal-400/25 dark:via-white/10 dark:to-emerald-400/10 group-hover:from-[#16B8A6]/60 group-hover:via-emerald-300/25 group-hover:to-teal-500/10'
           }`}
         />
 
@@ -101,8 +101,8 @@ export default function TiltGlassCard({
         <div
           className={`relative h-full rounded-[25px] overflow-hidden backdrop-blur-xl px-5 py-6 flex flex-col justify-between transition-colors duration-300 ${
             isActive
-              ? 'bg-[#0B1F2F]/92'
-              : 'bg-[#091825]/82 group-hover:bg-[#0B1C2B]/90'
+              ? 'bg-white dark:bg-[#0B1F2F]'
+              : 'bg-white/90 dark:bg-[#091825] group-hover:bg-white dark:group-hover:bg-[#0B1C2B]'
           }`}
         >
           {/* Ambient inner top highlight */}
@@ -111,7 +111,7 @@ export default function TiltGlassCard({
             className={`pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b transition-opacity duration-300 ${
               isActive
                 ? 'from-[#16B8A6]/18 via-emerald-400/5 to-transparent opacity-100'
-                : 'from-white/[0.04] to-transparent opacity-70 group-hover:opacity-100'
+                : 'from-slate-900/[0.04] dark:from-white/[0.04] to-transparent opacity-70 group-hover:opacity-100'
             }`}
           />
 
@@ -146,8 +146,8 @@ export default function TiltGlassCard({
               <span
                 className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold tracking-[0.12em] uppercase border transition-colors duration-200 ${
                   isActive
-                    ? 'bg-[#16B8A6]/15 text-[#6EE7B7] border-[#16B8A6]/45'
-                    : 'bg-white/[0.04] text-slate-300 border-white/10 group-hover:border-[#16B8A6]/35 group-hover:text-teal-200'
+                    ? 'bg-[#16B8A6]/15 text-[#0D9488] dark:text-[#5EEAD4] border-[#16B8A6]/45'
+                    : 'bg-slate-100 dark:bg-white/[0.04] text-slate-600 dark:text-slate-300 border-slate-200 dark:border-white/10 group-hover:border-[#16B8A6]/35 group-hover:text-teal-700 dark:group-hover:text-teal-200'
                 }`}
               >
                 <span
@@ -155,7 +155,7 @@ export default function TiltGlassCard({
                   className={`w-1.5 h-1.5 rounded-full transition-colors duration-200 ${
                     isActive
                       ? 'bg-[#16B8A6] shadow-[0_0_8px_#16B8A6]'
-                      : 'bg-slate-400 group-hover:bg-[#16B8A6]'
+                      : 'bg-slate-400 dark:bg-slate-400 group-hover:bg-[#16B8A6]'
                   }`}
                 />
                 {category}
@@ -163,7 +163,7 @@ export default function TiltGlassCard({
 
               <span
                 className={`font-mono text-xs font-semibold tracking-wider transition-colors duration-200 ${
-                  isActive ? 'text-[#5EEAD4]' : 'text-slate-400 group-hover:text-teal-300'
+                  isActive ? 'text-[#0D9488] dark:text-[#5EEAD4]' : 'text-slate-500 dark:text-slate-400 group-hover:text-teal-700 dark:group-hover:text-teal-300'
                 }`}
               >
                 {stepNumber}
@@ -175,16 +175,22 @@ export default function TiltGlassCard({
               onClick={onSelect}
               aria-pressed={isActive}
               aria-controls={controlsId}
-              className="w-full text-left cursor-pointer rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5EEAD4] focus-visible:ring-offset-4 focus-visible:ring-offset-[#091825] after:content-[''] after:absolute after:-inset-5 after:z-0"
+              className="w-full text-left cursor-pointer rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5EEAD4] focus-visible:ring-offset-4 focus-visible:ring-offset-white dark:focus-visible:ring-offset-[#091825] after:content-[''] after:absolute after:-inset-5 after:z-0"
             >
-              <h3 className="text-[19px] sm:text-[20px] font-bold tracking-[-0.02em] text-white group-hover:text-[#CCFBF1] transition-colors duration-200 flex items-center justify-between gap-2">
+              <h3
+                className={`text-[19px] sm:text-[20px] font-bold tracking-[-0.02em] transition-colors duration-200 flex items-center justify-between gap-2 ${
+                  isActive
+                    ? 'text-[#0A1C2A] dark:text-white'
+                    : 'text-[#0A1C2A] dark:text-white group-hover:text-[#0D9488] dark:group-hover:text-[#CCFBF1]'
+                }`}
+              >
                 <span>{title}</span>
                 <span
                   aria-hidden="true"
                   className={`inline-flex items-center justify-center w-6 h-6 rounded-full text-[11px] border transition-all duration-200 ${
                     isActive
                       ? 'bg-[#16B8A6] text-[#06131D] border-[#16B8A6] scale-100'
-                      : 'bg-white/[0.04] text-slate-400 border-white/10 group-hover:border-[#16B8A6]/50 group-hover:text-[#5EEAD4]'
+                      : 'bg-slate-100 dark:bg-white/[0.04] text-slate-500 dark:text-slate-400 border-slate-200 dark:border-white/10 group-hover:border-[#16B8A6]/50 group-hover:text-[#0D9488] dark:group-hover:text-[#5EEAD4]'
                   }`}
                 >
                   {isActive ? '●' : '→'}

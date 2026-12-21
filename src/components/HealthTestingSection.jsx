@@ -184,7 +184,7 @@ export default function HealthTestingSection({ onNavigate }) {
       <section
         id="health-tests"
         aria-labelledby="health-testing-heading"
-        className="relative overflow-x-clip bg-[#F7F3EB] text-[#0A1720] py-20 sm:py-24 lg:py-28 border-t border-[#0A1720]/8 scroll-mt-4"
+        className="relative overflow-x-clip bg-[#F7F3EB] dark:bg-[#07131D] text-[#0A1720] dark:text-slate-100 py-20 sm:py-24 lg:py-28 border-t border-[#0A1720]/8 dark:border-slate-800/80 scroll-mt-4 transition-colors duration-300"
       >
         <span id="plans" className="scroll-mt-4" aria-hidden="true" />
         {/* Subtle editorial warm-ivory & soft-teal background treatment */}
@@ -207,53 +207,53 @@ export default function HealthTestingSection({ onNavigate }) {
             className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end mb-12 lg:mb-14"
           >
             <div className="lg:col-span-8">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-[#0A1720]/10 text-[#0A1720] text-[11px] font-bold tracking-[0.14em] uppercase mb-5 shadow-xs">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 dark:bg-emerald-950/60 border border-[#0A1720]/10 dark:border-emerald-800/70 text-[#0A1720] dark:text-emerald-300 text-[11px] font-bold tracking-[0.14em] uppercase mb-5 shadow-xs">
                 <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[#16B8A6]" />
                 COMPREHENSIVE HEALTH TESTING
               </div>
 
               <h2
                 id="health-testing-heading"
-                className="text-[36px] sm:text-[46px] lg:text-[54px] font-extrabold tracking-[-0.035em] leading-[1.08] text-[#0A1720] text-balance mb-4"
+                className="text-[36px] sm:text-[46px] lg:text-[54px] font-extrabold tracking-[-0.035em] leading-[1.08] text-[#0A1720] dark:text-white text-balance mb-4"
               >
                 Your health, understood in depth.
               </h2>
 
-              <p className="text-[16.5px] sm:text-[18px] text-slate-600 leading-[1.65] max-w-2xl text-pretty">
+              <p className="text-[16.5px] sm:text-[18px] text-slate-600 dark:text-slate-300 leading-[1.65] max-w-2xl text-pretty">
                 Explore comprehensive health testing designed to help you understand your body, identify opportunities, and make informed decisions about your long-term health.
               </p>
             </div>
 
             {/* Editorial Highlights Card */}
             <div className="lg:col-span-4">
-              <div className="rounded-[24px] bg-white/85 backdrop-blur-md border border-[#0A1720]/10 p-5 shadow-[0_16px_38px_-18px_rgba(10,23,32,0.12)]">
+              <div className="rounded-[24px] bg-white/85 dark:bg-[#0B1E2E]/85 backdrop-blur-md border border-[#0A1720]/10 dark:border-slate-700/70 p-5 shadow-[0_16px_38px_-18px_rgba(10,23,32,0.12)]">
                 <div className="grid grid-cols-3 gap-3 text-center">
-                  <div className="rounded-2xl bg-[#FCFBF7] border border-[#0A1720]/6 py-3 px-2">
-                    <div className="text-xl font-extrabold text-[#0A1720]">
+                  <div className="rounded-2xl bg-[#FCFBF7] dark:bg-slate-800/70 border border-[#0A1720]/6 dark:border-slate-700 py-3 px-2">
+                    <div className="text-xl font-extrabold text-[#0A1720] dark:text-white">
                       {categories.length}
                     </div>
-                    <div className="text-[11px] font-semibold text-slate-500 mt-0.5">
+                    <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mt-0.5">
                       Categories
                     </div>
                   </div>
-                  <div className="rounded-2xl bg-[#FCFBF7] border border-[#0A1720]/6 py-3 px-2">
+                  <div className="rounded-2xl bg-[#FCFBF7] dark:bg-slate-800/70 border border-[#0A1720]/6 dark:border-slate-700 py-3 px-2">
                     <div className="text-xl font-extrabold text-[#0D9488]">
                       {tests.length}
                     </div>
-                    <div className="text-[11px] font-semibold text-slate-500 mt-0.5">
+                    <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mt-0.5">
                       Test Panels
                     </div>
                   </div>
-                  <div className="rounded-2xl bg-[#0A1720] text-white py-3 px-2">
+                  <div className="rounded-2xl bg-[#0A1720] dark:bg-teal-500/15 text-white py-3 px-2">
                     <div className="text-xl font-extrabold text-[#16B8A6]">
                       {selectedTestIds.length}
                     </div>
-                    <div className="text-[11px] font-semibold text-slate-300 mt-0.5">
+                    <div className="text-[11px] font-semibold text-slate-300 dark:text-teal-200 mt-0.5">
                       Selected
                     </div>
                   </div>
                 </div>
-                <p className="text-[11.5px] text-slate-500 mt-3 text-center">
+                <p className="text-[11.5px] text-slate-500 dark:text-slate-400 mt-3 text-center">
                   Illustrative panels & biomarkers for exploring preventive options.
                 </p>
               </div>
@@ -280,7 +280,7 @@ export default function HealthTestingSection({ onNavigate }) {
             {/* Right Content: Top Filters/Search + Expandable Test Cards */}
             <div className="md:col-span-8 lg:col-span-8 min-w-0 space-y-6">
               {/* Filters & Search Bar */}
-              <div className="rounded-[24px] bg-white/95 border border-[#0A1720]/8 shadow-[0_14px_34px_-18px_rgba(10,23,32,0.1)] p-4 sm:p-5 space-y-4">
+              <div className="rounded-[24px] bg-white/95 dark:bg-[#0B1E2E]/90 border border-[#0A1720]/8 dark:border-slate-700/70 shadow-[0_14px_34px_-18px_rgba(10,23,32,0.1)] p-4 sm:p-5 space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center gap-3">
                   {/* Search Tests */}
                   <div className="relative flex-1">
@@ -291,14 +291,14 @@ export default function HealthTestingSection({ onNavigate }) {
                       onChange={(e) => setTestSearch(e.target.value)}
                       placeholder="Search tests, panels, or biomarkers..."
                       aria-label="Search health tests"
-                      className="w-full pl-10 pr-9 py-2.5 rounded-full bg-[#FCFBF7] border border-[#0A1720]/10 text-sm text-[#0A1720] placeholder:text-slate-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#16B8A6]/35 focus:border-[#16B8A6] transition-all"
+                      className="w-full pl-10 pr-9 py-2.5 rounded-full bg-[#FCFBF7] dark:bg-slate-800/80 border border-[#0A1720]/10 dark:border-slate-600 text-sm text-[#0A1720] dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:bg-white dark:focus:bg-slate-800 focus:ring-2 focus:ring-[#16B8A6]/35 focus:border-[#16B8A6] transition-all"
                     />
                     {testSearch && (
                       <button
                         type="button"
                         onClick={() => setTestSearch('')}
                         aria-label="Clear test search"
-                        className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-full text-slate-400 hover:text-[#0A1720] cursor-pointer"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-full text-slate-400 hover:text-[#0A1720] dark:hover:text-white cursor-pointer"
                       >
                         <X className="w-3.5 h-3.5" />
                       </button>
@@ -309,7 +309,7 @@ export default function HealthTestingSection({ onNavigate }) {
                   <div
                     role="group"
                     aria-label="Filter displayed tests"
-                    className="flex items-center gap-1.5 p-1 rounded-full bg-[#F7F3EB] shrink-0 overflow-x-auto"
+                    className="flex items-center gap-1.5 p-1 rounded-full bg-[#F7F3EB] dark:bg-slate-800/80 shrink-0 overflow-x-auto"
                   >
                     {TEST_FILTER_MODES.map((mode) => {
                       const active = testFilterMode === mode.id;
@@ -321,8 +321,8 @@ export default function HealthTestingSection({ onNavigate }) {
                           aria-pressed={active}
                           className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#16B8A6] ${
                             active
-                              ? 'bg-[#0A1720] text-white shadow-xs'
-                              : 'text-slate-600 hover:text-[#0A1720]'
+                              ? 'bg-[#0A1720] dark:bg-teal-500 dark:text-[#06131D] text-white shadow-xs'
+                              : 'text-slate-600 dark:text-slate-300 hover:text-[#0A1720] dark:hover:text-white'
                           }`}
                         >
                           {mode.id === 'popular' && (
@@ -342,21 +342,21 @@ export default function HealthTestingSection({ onNavigate }) {
                 </div>
 
                 {/* Active Category Banner & Scope Controls */}
-                <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#0A1720]/8">
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#0A1720]/8 dark:border-slate-700/80">
                   <div className="flex items-center gap-2 min-w-0">
                     <SlidersHorizontal className="w-3.5 h-3.5 text-[#0D9488] shrink-0" />
-                    <span className="text-xs sm:text-[13px] font-bold text-[#0A1720]">
+                    <span className="text-xs sm:text-[13px] font-bold text-[#0A1720] dark:text-white">
                       {activeCategoryObj ? activeCategoryObj.name : 'All 14 Health Categories'}
                     </span>
                     {activeCategoryObj && (
-                      <span className="hidden sm:inline text-xs text-slate-500 truncate">
+                      <span className="hidden sm:inline text-xs text-slate-500 dark:text-slate-400 truncate">
                         — {activeCategoryObj.tagline}
                       </span>
                     )}
                   </div>
 
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-semibold text-slate-500">
+                    <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                       {filteredTests.length}{' '}
                       {filteredTests.length === 1 ? 'panel' : 'panels'} shown
                     </span>
@@ -384,11 +384,11 @@ export default function HealthTestingSection({ onNavigate }) {
                   className="space-y-7"
                 >
                   {groupedTests.length === 0 ? (
-                    <div className="rounded-[24px] bg-white/90 border border-dashed border-[#0A1720]/15 p-10 text-center space-y-3">
-                      <p className="text-base font-bold text-[#0A1720]">
+                    <div className="rounded-[24px] bg-white/90 dark:bg-[#0B1E2E]/90 border border-dashed border-[#0A1720]/15 dark:border-slate-600 p-10 text-center space-y-3">
+                      <p className="text-base font-bold text-[#0A1720] dark:text-white">
                         No tests match your current search or filter.
                       </p>
-                      <p className="text-sm text-slate-500 max-w-md mx-auto">
+                      <p className="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto">
                         Try clearing your search term, switching back to All Tests, or browsing across all 14 health categories.
                       </p>
                       <div className="pt-2 flex flex-wrap items-center justify-center gap-2.5">
@@ -398,7 +398,7 @@ export default function HealthTestingSection({ onNavigate }) {
                             setTestSearch('');
                             setTestFilterMode('all');
                           }}
-                          className="px-4 py-2 rounded-full bg-[#0A1720] text-white text-xs font-bold cursor-pointer hover:bg-[#142C3E]"
+                          className="px-4 py-2 rounded-full bg-[#0A1720] dark:bg-teal-500 dark:text-[#06131D] text-white text-xs font-bold cursor-pointer hover:bg-[#142C3E] dark:hover:bg-teal-400"
                         >
                           Reset Test Filters
                         </button>
@@ -409,7 +409,7 @@ export default function HealthTestingSection({ onNavigate }) {
                               setSelectedCategoryId('all');
                               setTestFilterMode('all');
                             }}
-                            className="px-4 py-2 rounded-full bg-white border border-[#0A1720]/15 text-[#0A1720] text-xs font-bold cursor-pointer hover:border-[#16B8A6]"
+                            className="px-4 py-2 rounded-full bg-white dark:bg-slate-800 border border-[#0A1720]/15 dark:border-slate-600 text-[#0A1720] dark:text-slate-100 text-xs font-bold cursor-pointer hover:border-[#16B8A6]"
                           >
                             Search All 14 Categories
                           </button>
@@ -422,11 +422,11 @@ export default function HealthTestingSection({ onNavigate }) {
                         <div className="flex items-center justify-between px-1">
                           <div className="flex items-center gap-2">
                             <Layers className="w-3.5 h-3.5 text-[#0D9488]" />
-                            <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-slate-600">
+                            <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-slate-600 dark:text-slate-300">
                               {groupName}
                             </h3>
                           </div>
-                          <span className="text-[11px] font-semibold text-slate-400">
+                          <span className="text-[11px] font-semibold text-slate-400 dark:text-slate-500">
                             {items.length} {items.length === 1 ? 'test' : 'tests'}
                           </span>
                         </div>

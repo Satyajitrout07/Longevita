@@ -24,7 +24,7 @@ export default function StickyBookingBar({
         className={`pointer-events-auto mx-auto max-w-6xl rounded-[24px] border backdrop-blur-xl transition-all duration-300 ${
           count > 0
             ? 'bg-[#0A1720]/95 border-[#16B8A6]/45 text-white shadow-[0_24px_60px_-14px_rgba(10,23,32,0.55)]'
-            : 'bg-white/92 border-[#0A1720]/12 text-[#0A1720] shadow-[0_14px_34px_-14px_rgba(10,23,32,0.16)]'
+            : 'bg-white/92 dark:bg-[#0B1E2E]/95 border-[#0A1720]/12 dark:border-slate-700/70 text-[#0A1720] dark:text-slate-100 shadow-[0_14px_34px_-14px_rgba(10,23,32,0.16)]'
         }`}
       >
         <div className="px-4 py-3.5 sm:px-6 sm:py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-5">
@@ -34,7 +34,7 @@ export default function StickyBookingBar({
               className={`w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 font-bold text-sm transition-colors ${
                 count > 0
                   ? 'bg-[#16B8A6] text-[#0A1720]'
-                  : 'bg-[#F7F3EB] text-slate-500 border border-[#0A1720]/10'
+                  : 'bg-[#F7F3EB] dark:bg-slate-800 text-slate-500 dark:text-slate-300 border border-[#0A1720]/10 dark:border-slate-600'
               }`}
             >
               {count > 0 ? count : <ClipboardCheck className="w-4 h-4" />}
@@ -43,10 +43,10 @@ export default function StickyBookingBar({
             <div className="min-w-0 flex-1">
               {count === 0 ? (
                 <div>
-                  <p className="text-sm font-bold text-[#0A1720]">
+                  <p className="text-sm font-bold text-[#0A1720] dark:text-white">
                     Build your preventive test selection
                   </p>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
                     Select any panels above to compare and prepare your booking summary.
                   </p>
                 </div>
@@ -98,7 +98,7 @@ export default function StickyBookingBar({
           </div>
 
           {/* Right: Placeholder Pricing + Clear + Book CTA */}
-          <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-white/10">
+          <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-[#0A1720]/10 dark:border-white/10">
             <div className="text-left sm:text-right">
               <div
                 className={`text-[10.5px] font-medium uppercase tracking-wider ${
@@ -134,7 +134,7 @@ export default function StickyBookingBar({
               className={`group inline-flex items-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 rounded-full text-xs sm:text-sm font-bold transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5EEAD4] ${
                 count > 0
                   ? 'bg-[#16B8A6] hover:bg-[#2DD4BF] text-[#0A1720] shadow-[0_8px_24px_-6px_rgba(22,184,166,0.6)] cursor-pointer active:scale-[0.98]'
-                  : 'bg-slate-200 text-slate-400 cursor-not-allowed'
+                  : 'bg-slate-200 dark:bg-slate-700 text-slate-400 cursor-not-allowed'
               }`}
             >
               <span>Book Tests</span>

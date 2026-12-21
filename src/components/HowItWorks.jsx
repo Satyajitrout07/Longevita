@@ -61,7 +61,7 @@ export default function HowItWorks({ onNavigate }) {
       <section
         id="how-it-works"
         aria-labelledby="how-it-works-heading"
-        className="relative overflow-hidden bg-[#06131D] text-white py-20 sm:py-24 lg:py-28 scroll-mt-4 border-t border-teal-500/15"
+        className="relative overflow-hidden bg-[#F7FBFA] dark:bg-[#06131D] text-[#0A1C2A] dark:text-white py-20 sm:py-24 lg:py-28 scroll-mt-4 border-t border-slate-200/80 dark:border-teal-500/15 transition-colors duration-300"
       >
         {/* Ambient background radial lighting & subtle architectural grid */}
         <div
@@ -90,19 +90,19 @@ export default function HowItWorks({ onNavigate }) {
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
             className="max-w-3xl mx-auto text-center mb-12 lg:mb-14"
           >
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#16B8A6]/12 border border-[#16B8A6]/30 text-[#6EE7B7] text-[11px] font-bold tracking-[0.14em] uppercase mb-5 shadow-[0_0_24px_-6px_rgba(22,184,166,0.45)]">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EDFAF5] dark:bg-[#16B8A6]/12 border border-[#A7F3D0] dark:border-[#16B8A6]/30 text-[#047857] dark:text-[#6EE7B7] text-[11px] font-bold tracking-[0.14em] uppercase mb-5 shadow-[0_0_24px_-6px_rgba(22,184,166,0.25)] dark:shadow-[0_0_24px_-6px_rgba(22,184,166,0.45)]">
               <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#16B8A6]" />
               YOUR HEALTH JOURNEY
             </div>
 
             <h2
               id="how-it-works-heading"
-              className="text-[32px] sm:text-[42px] lg:text-[48px] font-extrabold tracking-[-0.03em] leading-[1.12] text-white text-balance mb-4"
+              className="text-[32px] sm:text-[42px] lg:text-[48px] font-extrabold tracking-[-0.03em] leading-[1.12] text-[#0A1C2A] dark:text-white text-balance mb-4"
             >
               A smarter way to take control of your health.
             </h2>
 
-            <p className="text-[16px] sm:text-[17.5px] text-slate-300/90 leading-[1.65] max-w-2xl mx-auto text-pretty">
+            <p className="text-[16px] sm:text-[17.5px] text-slate-600 dark:text-slate-300/90 leading-[1.65] max-w-2xl mx-auto text-pretty">
               Four connected steps designed to move you smoothly from personalized testing to clear biomarker insights, guided action, and ongoing progress monitoring.
             </p>
           </motion.div>
@@ -111,7 +111,7 @@ export default function HowItWorks({ onNavigate }) {
           <div className="hidden lg:block mb-8 px-12" aria-hidden="true">
             <div className="relative h-10 flex items-center">
               {/* Base track */}
-              <div className="absolute inset-x-0 h-[2px] rounded-full bg-white/[0.08]" />
+              <div className="absolute inset-x-0 h-[2px] rounded-full bg-slate-200 dark:bg-white/[0.08]" />
 
               {/* Animated active progress line */}
               <motion.div
@@ -137,10 +137,10 @@ export default function HowItWorks({ onNavigate }) {
                         onClick={() => setActiveIndex(idx)}
                         className={`relative flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-semibold transition-all duration-300 cursor-pointer ${
                           current
-                            ? 'bg-[#0B2233] border-[#16B8A6] text-[#6EE7B7] shadow-[0_0_20px_rgba(22,184,166,0.45)] scale-105'
+                            ? 'bg-white dark:bg-[#0B2233] border-[#16B8A6] text-[#0D9488] dark:text-[#6EE7B7] shadow-[0_0_20px_rgba(22,184,166,0.28)] dark:shadow-[0_0_20px_rgba(22,184,166,0.45)] scale-105'
                             : reached
-                            ? 'bg-[#091D2C] border-[#16B8A6]/45 text-teal-200'
-                            : 'bg-[#071622] border-white/10 text-slate-400 hover:border-white/25'
+                            ? 'bg-[#E6FAF7] dark:bg-[#091D2C] border-[#16B8A6]/45 text-teal-700 dark:text-teal-200'
+                            : 'bg-white dark:bg-[#071622] border-slate-200 dark:border-white/10 text-slate-500 dark:text-slate-400 hover:border-teal-300 dark:hover:border-white/25'
                         }`}
                       >
                         <span
@@ -149,7 +149,7 @@ export default function HowItWorks({ onNavigate }) {
                               ? 'bg-[#6EE7B7] shadow-[0_0_8px_#6EE7B7]'
                               : reached
                               ? 'bg-[#16B8A6]'
-                              : 'bg-slate-600'
+                              : 'bg-slate-300 dark:bg-slate-600'
                           }`}
                         />
                         <span>{step.number}</span>
@@ -163,10 +163,10 @@ export default function HowItWorks({ onNavigate }) {
 
           {/* Mobile/Tablet compact progress indicator */}
           <div className="lg:hidden mb-6 flex items-center justify-between gap-3 px-1">
-            <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[#5EEAD4]">
+            <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[#0D9488] dark:text-[#5EEAD4]">
               Step {JOURNEY_STEPS[activeIndex].number} of 04
             </span>
-            <div className="flex-1 h-1.5 rounded-full bg-white/[0.08] overflow-hidden max-w-[200px]">
+            <div className="flex-1 h-1.5 rounded-full bg-slate-200 dark:bg-white/[0.08] overflow-hidden max-w-[200px]">
               <motion.div
                 className="h-full rounded-full bg-gradient-to-r from-[#16B8A6] to-[#6EE7B7]"
                 animate={{ width: `${progressFraction * 100}%` }}
@@ -197,7 +197,13 @@ export default function HowItWorks({ onNavigate }) {
                     {renderStepVisual(step.id, isActive)}
                   </div>
 
-                  <p className="text-[13.5px] sm:text-[14px] text-slate-300 leading-[1.6] text-pretty">
+                  <p
+                    className={`text-[13.5px] sm:text-[14px] leading-[1.6] text-pretty ${
+                      isActive
+                        ? 'text-slate-600 dark:text-slate-200'
+                        : 'text-slate-600 dark:text-slate-300'
+                    }`}
+                  >
                     {step.description}
                   </p>
                 </TiltGlassCard>
@@ -223,12 +229,12 @@ export default function HowItWorks({ onNavigate }) {
             <button
               type="button"
               onClick={() => onNavigate && onNavigate('signup')}
-              className="group relative inline-flex items-center gap-3 px-8 py-4 rounded-full text-[15.5px] font-bold text-[#06131D] bg-gradient-to-r from-[#16B8A6] via-[#2DD4BF] to-[#6EE7B7] shadow-[0_14px_38px_-8px_rgba(22,184,166,0.55)] hover:shadow-[0_20px_46px_-6px_rgba(22,184,166,0.75)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5EEAD4] focus-visible:ring-offset-4 focus-visible:ring-offset-[#06131D]"
+              className="group relative inline-flex items-center gap-3 px-8 py-4 rounded-full text-[15.5px] font-bold text-[#06131D] bg-gradient-to-r from-[#16B8A6] via-[#2DD4BF] to-[#6EE7B7] shadow-[0_14px_38px_-8px_rgba(22,184,166,0.55)] hover:shadow-[0_20px_46px_-6px_rgba(22,184,166,0.75)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5EEAD4] focus-visible:ring-offset-4 focus-visible:ring-offset-white dark:focus-visible:ring-offset-[#06131D]"
             >
               <span>Start Your Health Journey</span>
               <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
             </button>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-slate-500 dark:text-slate-400">
               Use arrow keys or select any step above to explore the full process.
             </p>
           </motion.div>

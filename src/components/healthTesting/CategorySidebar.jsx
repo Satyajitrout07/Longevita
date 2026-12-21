@@ -36,14 +36,14 @@ export default function CategorySidebar({
               onChange={(e) => onCategorySearchChange(e.target.value)}
               placeholder="Search health categories..."
               aria-label="Search health categories"
-              className="w-full pl-10 pr-9 py-2.5 rounded-full bg-white border border-[#0A1720]/10 text-sm text-[#0A1720] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#16B8A6]/40 focus:border-[#16B8A6] shadow-xs"
+              className="w-full pl-10 pr-9 py-2.5 rounded-full bg-white dark:bg-slate-800/80 border border-[#0A1720]/10 dark:border-slate-600 text-sm text-[#0A1720] dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#16B8A6]/40 focus:border-[#16B8A6] shadow-xs"
             />
             {categorySearch && (
               <button
                 type="button"
                 onClick={() => onCategorySearchChange('')}
                 aria-label="Clear category search"
-                className="absolute right-3 top-1/2 -translate-y-1/2 p-0.5 rounded-full text-slate-400 hover:text-[#0A1720]"
+                className="absolute right-3 top-1/2 -translate-y-1/2 p-0.5 rounded-full text-slate-400 hover:text-[#0A1720] dark:hover:text-white"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -62,8 +62,8 @@ export default function CategorySidebar({
             aria-pressed={selectedCategoryId === 'all'}
             className={`snap-start shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold border transition-all cursor-pointer ${
               selectedCategoryId === 'all'
-                ? 'bg-[#0A1720] text-white border-[#0A1720] shadow-sm'
-                : 'bg-white text-[#0A1720] border-[#0A1720]/12 hover:border-[#16B8A6]'
+                ? 'bg-[#0A1720] dark:bg-teal-500 dark:text-[#06131D] text-white border-[#0A1720] dark:border-teal-500 shadow-sm'
+                : 'bg-white dark:bg-slate-800 text-[#0A1720] dark:text-slate-100 border-[#0A1720]/12 dark:border-slate-600 hover:border-[#16B8A6]'
             }`}
           >
             <span>All Categories</span>
@@ -71,7 +71,7 @@ export default function CategorySidebar({
               className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold ${
                 selectedCategoryId === 'all'
                   ? 'bg-[#16B8A6] text-[#0A1720]'
-                  : 'bg-[#F7F3EB] text-slate-600'
+                  : 'bg-[#F7F3EB] dark:bg-slate-700 text-slate-600 dark:text-slate-300'
               }`}
             >
               {totalTestCount}
@@ -90,8 +90,8 @@ export default function CategorySidebar({
                 aria-pressed={isSelected}
                 className={`snap-start shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold border transition-all cursor-pointer ${
                   isSelected
-                    ? 'bg-[#0A1720] text-white border-[#0A1720] shadow-sm'
-                    : 'bg-white text-[#0A1720] border-[#0A1720]/12 hover:border-[#16B8A6]'
+                    ? 'bg-[#0A1720] dark:bg-teal-500 dark:text-[#06131D] text-white border-[#0A1720] dark:border-teal-500 shadow-sm'
+                    : 'bg-white dark:bg-slate-800 text-[#0A1720] dark:text-slate-100 border-[#0A1720]/12 dark:border-slate-600 hover:border-[#16B8A6]'
                 }`}
               >
                 <span>{cat.name}</span>
@@ -99,7 +99,7 @@ export default function CategorySidebar({
                   className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold ${
                     isSelected
                       ? 'bg-[#16B8A6] text-[#0A1720]'
-                      : 'bg-[#F7F3EB] text-slate-600'
+                      : 'bg-[#F7F3EB] dark:bg-slate-700 text-slate-600 dark:text-slate-300'
                   }`}
                 >
                   {count}
@@ -121,17 +121,17 @@ export default function CategorySidebar({
         aria-label="Health categories navigation"
         className="hidden md:block md:col-span-4 lg:col-span-4 md:sticky md:top-6 md:self-start"
       >
-        <div className="rounded-[26px] bg-white/95 border border-[#0A1720]/8 shadow-[0_18px_45px_-20px_rgba(10,23,32,0.12)] p-4 lg:p-5">
+        <div className="rounded-[26px] bg-white/95 dark:bg-[#0B1E2E]/90 border border-[#0A1720]/8 dark:border-slate-700/70 shadow-[0_18px_45px_-20px_rgba(10,23,32,0.12)] p-4 lg:p-5">
           <div className="flex items-center justify-between gap-2 mb-3.5">
             <div>
-              <h3 className="text-[15px] font-bold text-[#0A1720] tracking-[-0.01em]">
+              <h3 className="text-[15px] font-bold text-[#0A1720] dark:text-white tracking-[-0.01em]">
                 Health Categories
               </h3>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-500 dark:text-slate-400">
                 Select a focus area to explore panels
               </p>
             </div>
-            <span className="px-2.5 py-1 rounded-full bg-[#F7F3EB] border border-[#0A1720]/8 text-[11px] font-bold text-[#0A1720]">
+            <span className="px-2.5 py-1 rounded-full bg-[#F7F3EB] dark:bg-slate-800 border border-[#0A1720]/8 dark:border-slate-600 text-[11px] font-bold text-[#0A1720] dark:text-slate-100">
               {categories.length}
             </span>
           </div>
@@ -145,14 +145,14 @@ export default function CategorySidebar({
               onChange={(e) => onCategorySearchChange(e.target.value)}
               placeholder="Search categories..."
               aria-label="Search health categories"
-              className="w-full pl-9 pr-8 py-2.5 rounded-xl bg-[#FCFBF7] border border-[#0A1720]/10 text-[13px] text-[#0A1720] placeholder:text-slate-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#16B8A6]/35 focus:border-[#16B8A6] transition-all"
+              className="w-full pl-9 pr-8 py-2.5 rounded-xl bg-[#FCFBF7] dark:bg-slate-800/80 border border-[#0A1720]/10 dark:border-slate-600 text-[13px] text-[#0A1720] dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:bg-white dark:focus:bg-slate-800 focus:ring-2 focus:ring-[#16B8A6]/35 focus:border-[#16B8A6] transition-all"
             />
             {categorySearch && (
               <button
                 type="button"
                 onClick={() => onCategorySearchChange('')}
                 aria-label="Clear category search"
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-full text-slate-400 hover:text-[#0A1720] cursor-pointer"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-full text-slate-400 hover:text-[#0A1720] dark:hover:text-white cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -163,7 +163,7 @@ export default function CategorySidebar({
           <div
             role="group"
             aria-label="Filter categories"
-            className="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-[#F7F3EB] mb-3.5"
+            className="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-[#F7F3EB] dark:bg-slate-800/80 mb-3.5"
           >
             {CATEGORY_FILTERS.map((f) => {
               const active = categoryFilter === f.id;
@@ -175,8 +175,8 @@ export default function CategorySidebar({
                   aria-pressed={active}
                   className={`py-1.5 px-2 rounded-lg text-[11.5px] font-semibold transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#16B8A6] ${
                     active
-                      ? 'bg-[#0A1720] text-white shadow-xs'
-                      : 'text-slate-600 hover:text-[#0A1720]'
+                      ? 'bg-[#0A1720] dark:bg-teal-500 dark:text-[#06131D] text-white shadow-xs'
+                      : 'text-slate-600 dark:text-slate-300 hover:text-[#0A1720] dark:hover:text-white'
                   }`}
                 >
                   {f.label}
@@ -194,8 +194,8 @@ export default function CategorySidebar({
               aria-pressed={selectedCategoryId === 'all'}
               className={`w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl text-left transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#16B8A6] ${
                 selectedCategoryId === 'all'
-                  ? 'bg-[#0A1720] text-white shadow-md'
-                  : 'bg-[#FCFBF7] hover:bg-[#F7F3EB] text-[#0A1720] border border-transparent hover:border-[#0A1720]/10'
+                  ? 'bg-[#0A1720] dark:bg-teal-500 dark:text-[#06131D] text-white shadow-md'
+                  : 'bg-[#FCFBF7] dark:bg-slate-800/70 hover:bg-[#F7F3EB] dark:hover:bg-slate-700/80 text-[#0A1720] dark:text-slate-100 border border-transparent hover:border-[#0A1720]/10 dark:hover:border-slate-600'
               }`}
             >
               <div className="flex items-center gap-2.5 min-w-0">
@@ -212,7 +212,7 @@ export default function CategorySidebar({
                 className={`px-2 py-0.5 rounded-full text-[11px] font-bold shrink-0 ${
                   selectedCategoryId === 'all'
                     ? 'bg-[#16B8A6] text-[#0A1720]'
-                    : 'bg-white text-slate-600 border border-slate-200/70'
+                    : 'bg-white dark:bg-slate-700 text-slate-600 dark:text-slate-300 border border-slate-200/70 dark:border-slate-600'
                 }`}
               >
                 {totalTestCount}
@@ -220,8 +220,8 @@ export default function CategorySidebar({
             </button>
 
             {categories.length === 0 ? (
-              <div className="py-8 px-4 text-center rounded-2xl bg-[#FCFBF7] border border-dashed border-slate-200">
-                <p className="text-xs font-medium text-slate-500">
+              <div className="py-8 px-4 text-center rounded-2xl bg-[#FCFBF7] dark:bg-slate-800/70 border border-dashed border-slate-200 dark:border-slate-600">
+                <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                   No categories match your current filter.
                 </p>
                 <button
@@ -251,8 +251,8 @@ export default function CategorySidebar({
                     whileTap={prefersReducedMotion ? undefined : { scale: 0.99 }}
                     className={`group relative w-full flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-2xl text-left transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#16B8A6] ${
                       isSelected
-                        ? 'bg-[#0A1720] text-white shadow-[0_10px_25px_-10px_rgba(10,23,32,0.5)]'
-                        : 'bg-transparent hover:bg-[#F7F3EB]/90 text-[#0A1720]'
+                        ? 'bg-[#0A1720] dark:bg-teal-500 dark:text-[#06131D] text-white shadow-[0_10px_25px_-10px_rgba(10,23,32,0.5)]'
+                        : 'bg-transparent hover:bg-[#F7F3EB]/90 dark:hover:bg-slate-800/70 text-[#0A1720] dark:text-slate-100'
                     }`}
                   >
                     {isSelected && (
@@ -282,7 +282,7 @@ export default function CategorySidebar({
                       </div>
                       <p
                         className={`text-[11px] truncate mt-0.5 ${
-                          isSelected ? 'text-slate-300' : 'text-slate-500'
+                          isSelected ? 'text-slate-300 dark:text-[#06131D]/70' : 'text-slate-500 dark:text-slate-400'
                         }`}
                       >
                         {cat.tagline}
@@ -293,7 +293,7 @@ export default function CategorySidebar({
                       className={`px-2 py-0.5 rounded-full text-[11px] font-bold shrink-0 transition-colors ${
                         isSelected
                           ? 'bg-[#16B8A6] text-[#0A1720]'
-                          : 'bg-[#F7F3EB] text-slate-600 group-hover:bg-white'
+                          : 'bg-[#F7F3EB] dark:bg-slate-800 text-slate-600 dark:text-slate-300 group-hover:bg-white dark:group-hover:bg-slate-700'
                       }`}
                     >
                       {count}
