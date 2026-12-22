@@ -1,5 +1,4 @@
-.env*
+# Environment files
+.env
 .env.*
 !.env.docker
-
-Dockerfile*
