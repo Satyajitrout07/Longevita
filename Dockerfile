@@ -10,10 +10,7 @@ COPY package*.json ./
 RUN npm install
 
 # Copy the rest of the application code
-COPY app/ ./app/
-COPY public/ ./public/
-COPY components/ ./components/
-COPY next.config.js ./
+COPY . .
 
 # Copy the .env.docker/example file to .env.local
 COPY .env.docker .env.local
