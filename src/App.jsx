@@ -4,6 +4,10 @@ import Hero from './components/Hero';
 import HowItWorks from './components/HowItWorks';
 import About from './components/About';
 import HealthTestingSection from './components/HealthTestingSection';
+import TestimonialsSection from './components/TestimonialsSection';
+import BlogPage from './components/blog/BlogPage';
+import OurTeamPage from './components/OurTeamPage';
+import Footer from './components/Footer';
 import AuthPage from './components/AuthPage';
 import CompleteProfilePage from './components/CompleteProfilePage';
 import MemberDashboard from './components/dashboard/MemberDashboard';
@@ -17,6 +21,8 @@ const getViewFromLocation = () => {
   const pathname = window.location.pathname.toLowerCase();
   if (pathname === '/profile') return 'profile';
   if (pathname === '/complete-profile' || hash === '#complete-profile' || hash === '#complete_profile') return 'complete-profile';
+  if (pathname === '/blog' || pathname.startsWith('/blog/') || hash === '#blog') return 'blog';
+  if (pathname === '/our-team' || hash === '#our-team') return 'team';
   if (hash === '#admin' || hash === '#admin-dashboard') return 'admin';
   if (hash === '#dashboard') return 'dashboard';
   if (hash === '#payment') return 'payment';
@@ -25,8 +31,27 @@ const getViewFromLocation = () => {
   return 'landing';
 };
 
+const getBlogSlugFromLocation = () => {
+  const match = window.location.pathname.toLowerCase().match(/^\/blog\/([^/]+)\/?$/);
+  return match ? decodeURIComponent(match[1]) : '';
+};
+
+const clearAppPath = () => {
+  const pathname = window.location.pathname.toLowerCase();
+  if (
+    pathname === '/profile' ||
+    pathname === '/complete-profile' ||
+    pathname === '/blog' ||
+    pathname.startsWith('/blog/') ||
+    pathname === '/our-team'
+  ) {
+    window.history.pushState(null, '', '/');
+  }
+};
+
 export default function App() {
   const [currentView, setCurrentView] = useState(() => getViewFromLocation());
+  const [blogSlug, setBlogSlug] = useState(() => getBlogSlugFromLocation());
   const { user, loading: authLoading } = useAuth();
 
   // Dark mode state with localStorage persistence and system preference fallback
@@ -54,6 +79,7 @@ export default function App() {
   useEffect(() => {
     const handleLocationChange = () => {
       setCurrentView(getViewFromLocation());
+      setBlogSlug(getBlogSlugFromLocation());
     };
 
     window.addEventListener('hashchange', handleLocationChange);
@@ -64,16 +90,35 @@ export default function App() {
     };
   }, []);
 
-  const navigate = (view) => {
+  const navigate = (view, options = {}) => {
+    if (view === 'blog') {
+      const path = options.slug ? `/blog/${options.slug}` : '/blog';
+      window.history.pushState(null, '', path);
+      setCurrentView('blog');
+      setBlogSlug(options.slug || '');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    if (view === 'team') {
+      window.history.pushState(null, '', '/our-team');
+      setCurrentView('team');
+      setBlogSlug('');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
     setCurrentView(view);
+    setBlogSlug('');
+
     if (view === 'profile') {
       window.history.pushState(null, '', '/profile');
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
-    if (window.location.pathname.toLowerCase() === '/profile') {
-      window.history.pushState(null, '', '/');
-    }
+
+    clearAppPath();
+
     if (view === 'complete-profile') {
       try {
         window.history.pushState(null, '', '/complete-profile');
@@ -92,7 +137,23 @@ export default function App() {
     } else if (view === 'signup') {
       window.location.hash = '#signup';
     } else {
-      window.location.hash = '#home';
+      const section = (options.section || '#home').startsWith('#')
+        ? options.section || '#home'
+        : `#${options.section}`;
+      window.location.hash = section;
+      const scrollToSection = () => {
+        if (section === '#home') {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+        document.querySelector(section)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
+      if (currentView === 'landing') {
+        scrollToSection();
+      } else {
+        window.setTimeout(scrollToSection, 80);
+      }
+      return;
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -144,6 +205,28 @@ export default function App() {
           isDark={isDark}
           toggleDarkMode={toggleDarkMode}
         />
+      ) : currentView === 'blog' ? (
+        <div className="relative min-h-screen bg-white dark:bg-[#07131D] text-slate-800 dark:text-slate-100 flex flex-col justify-between selection:bg-teal-100 selection:text-teal-900 dark:selection:bg-teal-900/60 dark:selection:text-teal-100 transition-colors duration-300">
+          <Navbar
+            onNavigate={navigate}
+            isDark={isDark}
+            toggleDarkMode={toggleDarkMode}
+            activePage="blog"
+          />
+          <BlogPage articleSlug={blogSlug} onNavigate={navigate} />
+          <Footer onNavigate={navigate} />
+        </div>
+      ) : currentView === 'team' ? (
+        <div className="relative min-h-screen bg-white dark:bg-[#07131D] text-slate-800 dark:text-slate-100 flex flex-col justify-between selection:bg-teal-100 selection:text-teal-900 dark:selection:bg-teal-900/60 dark:selection:text-teal-100 transition-colors duration-300">
+          <Navbar
+            onNavigate={navigate}
+            isDark={isDark}
+            toggleDarkMode={toggleDarkMode}
+            activePage="team"
+          />
+          <OurTeamPage />
+          <Footer onNavigate={navigate} />
+        </div>
       ) : (
         <div className="relative min-h-screen bg-white dark:bg-[#07131D] text-slate-800 dark:text-slate-100 flex flex-col justify-between selection:bg-teal-100 selection:text-teal-900 dark:selection:bg-teal-900/60 dark:selection:text-teal-100 transition-colors duration-300">
           {/* Top subtle organic ambient glow */}
@@ -163,52 +246,11 @@ export default function App() {
               <HowItWorks onNavigate={navigate} />
               <About onNavigate={navigate} />
               <HealthTestingSection onNavigate={navigate} />
+              <TestimonialsSection />
             </main>
           </div>
 
-          {/* Subtle minimalistic footer */}
-          <footer className="w-full py-6 border-t border-slate-100/80 dark:border-slate-800/80 text-center text-xs text-slate-400 dark:text-slate-500 transition-colors duration-200">
-            <div className="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-2">
-              <p>© {new Date().getFullYear()} Longevita Health Inc. All rights reserved.</p>
-              <div className="flex items-center gap-6 text-slate-500 dark:text-slate-400 flex-wrap justify-center">
-                <button
-                  type="button"
-                  onClick={() => navigate('dashboard')}
-                  className="font-bold text-teal-600 dark:text-teal-400 hover:underline cursor-pointer"
-                >
-                  Member Dashboard
-                </button>
-                <button
-                  type="button"
-                  onClick={() => navigate('admin')}
-                  className="font-bold text-purple-600 dark:text-purple-400 hover:underline cursor-pointer"
-                >
-                  Admin Dashboard (Overview)
-                </button>
-                <button
-                  type="button"
-                  onClick={() => navigate('complete-profile')}
-                  className="font-medium text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer"
-                >
-                  Complete Profile
-                </button>
-                <button
-                  type="button"
-                  onClick={() => navigate('login')}
-                  className="hover:text-slate-800 dark:hover:text-slate-200 transition-colors cursor-pointer"
-                >
-                  Sign In
-                </button>
-                <button
-                  type="button"
-                  onClick={() => navigate('signup')}
-                  className="hover:text-slate-800 dark:hover:text-slate-200 transition-colors cursor-pointer"
-                >
-                  Create Account
-                </button>
-              </div>
-            </div>
-          </footer>
+          <Footer onNavigate={navigate} />
         </div>
       )}
     </HealthDataProvider>

@@ -13,6 +13,8 @@ const navLinks = [
   { name: "Home", href: "#home", page: "landing" },
   { name: "How it works", href: "#how-it-works" },
   { name: "About", href: "#about" },
+  { name: "Our Team", href: "/our-team", page: "team" },
+  { name: "Blog", href: "/blog", page: "blog" },
   { name: "Health Tests", href: "#health-tests", hasDropdown: true },
   { name: "Plans", href: "#plans" },
 ];
@@ -101,9 +103,12 @@ export default function Navbar({
 
   // Navigation handler
   const handleNavigation = (event, link) => {
+    event.preventDefault();
+
     if (link.page) {
-      event.preventDefault();
       onNavigate?.(link.page);
+    } else if (link.href) {
+      onNavigate?.("landing", { section: link.href });
     }
 
     setActiveLink(link.name);

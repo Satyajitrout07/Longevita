@@ -98,6 +98,26 @@
   animation-delay: 0.12s;
 }
 
+@keyframes testimonialMarquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.testimonials-marquee-track {
+  width: max-content;
+  animation: testimonialMarquee var(--marquee-duration, 28s) linear infinite;
+}
+
+.testimonials-marquee:hover .testimonials-marquee-track,
+.testimonials-marquee:focus-within .testimonials-marquee-track,
+.testimonials-marquee-track.is-paused {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -106,7 +126,8 @@
   .animate-float-gentle,
   .animate-float-subtle,
   .hero-fade-up,
-  .hero-fade-up-delay {
+  .hero-fade-up-delay,
+  .testimonials-marquee-track {
     animation: none !important;
   }
 }
