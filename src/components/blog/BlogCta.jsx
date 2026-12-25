@@ -32,7 +32,7 @@ export default function BlogCta({ onExplore }) {
         <button
           type="button"
           onClick={onExplore}
-          className="group mt-10 inline-flex items-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-sm font-bold text-[#0F766E] shadow-lg shadow-black/10 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#F0FDFA] hover:shadow-xl motion-reduce:transform-none"
+          className="group mt-7 inline-flex items-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-sm font-bold text-[#0F766E] shadow-lg shadow-black/10 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#F0FDFA] hover:shadow-xl motion-reduce:transform-none sm:mt-10"
         >
           Explore Longevita
           <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transform-none" aria-hidden="true" />

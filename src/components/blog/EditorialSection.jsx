@@ -13,7 +13,7 @@ export default function EditorialSection({ section, index = 0, onOpen }) {
   return (
     <section
       aria-labelledby={`editorial-${section.id}`}
-      className={`relative overflow-hidden py-16 transition-colors duration-300 sm:py-20 lg:py-24 ${
+      className={`relative overflow-hidden py-12 transition-colors duration-300 sm:py-16 lg:py-16 ${
         muted
           ? 'bg-[#F7FBFA] dark:bg-[#06131D]'
           : 'bg-white dark:bg-[#07131D]'
@@ -25,7 +25,7 @@ export default function EditorialSection({ section, index = 0, onOpen }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16"
+          className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-16"
         >
           <div className={`group ${imageOnRight ? 'lg:col-span-6 lg:order-2' : 'lg:col-span-6'}`}>
             <div className="overflow-hidden rounded-[32px] bg-slate-100 shadow-[0_24px_60px_-22px_rgba(10,28,42,0.22)] dark:bg-[#091724] dark:shadow-[0_24px_60px_-22px_rgba(0,0,0,0.55)]">

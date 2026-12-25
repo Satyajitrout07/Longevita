@@ -11,7 +11,7 @@ export default function FeaturedArticle({ article, onOpen }) {
   return (
     <section
       aria-labelledby="featured-article-heading"
-      className="relative overflow-hidden bg-white py-16 transition-colors duration-300 dark:bg-[#07131D] sm:py-20 lg:py-24"
+      className="relative overflow-hidden bg-white pt-5 pb-12 transition-colors duration-300 dark:bg-[#07131D] sm:py-16 lg:py-16"
     >
       <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
         <motion.article
@@ -19,9 +19,9 @@ export default function FeaturedArticle({ article, onOpen }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16"
+          className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-16"
         >
-          <div className="lg:col-span-5">
+          <div className="order-2 lg:order-1 lg:col-span-5">
             <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#0D9488] dark:text-[#5EEAD4]">
               Featured
             </p>
@@ -53,7 +53,7 @@ export default function FeaturedArticle({ article, onOpen }) {
             </button>
           </div>
 
-          <div className="group lg:col-span-7">
+          <div className="group order-1 lg:order-2 lg:col-span-7">
             <div className="relative overflow-hidden rounded-[32px] bg-slate-100 shadow-[0_28px_70px_-24px_rgba(10,28,42,0.28)] dark:bg-[#091724] dark:shadow-[0_28px_70px_-24px_rgba(0,0,0,0.65)]">
               <img
                 src={article.image}

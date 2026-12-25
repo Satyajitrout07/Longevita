@@ -32,7 +32,7 @@ export default function BlogPage({ articleSlug = '', onNavigate }) {
   return (
     <MotionConfig reducedMotion="user">
       <main>
-        <section className="relative overflow-hidden bg-[#F7FBFA] py-20 transition-colors duration-300 dark:bg-[#06131D] sm:py-24 lg:py-32">
+        <section className="relative overflow-hidden bg-[#F7FBFA] py-12 transition-colors duration-300 dark:bg-[#06131D] sm:py-16 lg:py-24">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -top-24 left-1/4 h-[420px] w-[560px] rounded-full bg-gradient-to-br from-[#CCFBF1]/55 via-[#D1FAE5]/30 to-transparent blur-3xl dark:from-teal-950/35 dark:via-emerald-950/20"

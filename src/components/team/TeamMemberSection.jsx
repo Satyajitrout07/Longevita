@@ -10,7 +10,7 @@ export default function TeamMemberSection({ member, index = 0 }) {
   return (
     <section
       aria-labelledby={`team-member-${member.id}`}
-      className={`relative overflow-hidden py-8 transition-colors duration-300 sm:py-10 lg:py-12 ${
+      className={`relative overflow-hidden py-8 transition-colors duration-300 sm:py-10 lg:py-5 ${
         muted ? 'bg-[#F7FBFA] dark:bg-[#06131D]' : 'bg-white dark:bg-[#07131D]'
       }`}
     >
@@ -20,21 +20,21 @@ export default function TeamMemberSection({ member, index = 0 }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className={`flex items-start gap-4 sm:items-center sm:gap-8 lg:gap-12 ${
+          className={`flex items-stretch gap-3 sm:items-center sm:gap-8 lg:gap-12 ${
             imageOnRight ? 'flex-row-reverse' : 'flex-row'
           }`}
         >
-          <div className="group shrink-0">
-            <div className="relative aspect-[3/4] w-[132px] overflow-hidden rounded-2xl bg-slate-100 shadow-[0_16px_36px_-18px_rgba(10,28,42,0.22)] dark:bg-[#091724] dark:shadow-[0_16px_36px_-18px_rgba(0,0,0,0.55)] sm:w-[200px] sm:rounded-[22px] lg:w-[268px] lg:rounded-[24px]">
+          <div className="group w-[158px] shrink-0 sm:w-[200px] lg:w-[268px]">
+            <div className="relative h-full min-h-[210px] overflow-hidden rounded-2xl bg-slate-100 shadow-[0_16px_36px_-18px_rgba(10,28,42,0.22)] dark:bg-[#091724] dark:shadow-[0_16px_36px_-18px_rgba(0,0,0,0.55)] sm:aspect-[3/4] sm:h-auto sm:min-h-0 sm:rounded-[22px] lg:rounded-[24px]">
               <img
                 src={member.photo}
                 alt={`${member.name}, ${member.role}`}
-                className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transform-none ${member.imagePosition || 'object-[center_14%]'}`}
+                className={`absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transform-none ${member.imagePosition || 'object-[center_14%]'}`}
               />
             </div>
           </div>
 
-          <article className="min-w-0 flex-1 rounded-2xl border border-slate-100 bg-white p-4 shadow-[0_18px_40px_-20px_rgba(15,35,60,0.14)] transition-all duration-300 hover:-translate-y-0.5 hover:border-teal-200 hover:shadow-[0_24px_48px_-18px_rgba(13,148,136,0.22)] motion-reduce:transform-none dark:border-slate-800 dark:bg-[#0B1F2F] dark:hover:border-teal-800/70 sm:rounded-[28px] sm:p-7 lg:p-9">
+          <article className="min-w-0 flex-1 rounded-2xl border border-slate-100 bg-white p-3.5 shadow-[0_18px_40px_-20px_rgba(15,35,60,0.14)] transition-all duration-300 hover:-translate-y-0.5 hover:border-teal-200 hover:shadow-[0_24px_48px_-18px_rgba(13,148,136,0.22)] motion-reduce:transform-none dark:border-slate-800 dark:bg-[#0B1F2F] dark:hover:border-teal-800/70 sm:rounded-[28px] sm:p-7 lg:p-9">
             <Quote
               aria-hidden="true"
               className="mb-2.5 h-6 w-6 text-teal-500/70 dark:text-teal-400/70 sm:mb-4 sm:h-8 sm:w-8"
