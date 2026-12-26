@@ -224,7 +224,7 @@ export default function HowItWorks({ onNavigate }) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.5 }}
             transition={{ duration: 0.45, ease: 'easeOut' }}
-            className="mt-11 sm:mt-12 flex flex-col items-center text-center gap-3"
+            className="mt-8 flex flex-col items-center gap-3 text-center sm:mt-10"
           >
             <button
               type="button"

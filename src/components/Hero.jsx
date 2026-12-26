@@ -113,7 +113,7 @@ export default function Hero({ onNavigate }) {
       />
 
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-8">
           
           {/* Left Column: Hero Content */}
           <div className="hero-fade-up z-10 flex flex-col items-start pt-2 lg:col-span-6 xl:col-span-6 lg:pt-4">

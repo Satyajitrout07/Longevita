@@ -4,6 +4,10 @@ import Hero from './components/Hero';
 import HowItWorks from './components/HowItWorks';
 import About from './components/About';
 import HealthTestingSection from './components/HealthTestingSection';
+import TestimonialsSection from './components/TestimonialsSection';
+import BlogPage from './components/blog/BlogPage';
+import OurTeamPage from './components/OurTeamPage';
+import Footer from './components/Footer';
 import AuthPage from './components/AuthPage';
 import CompleteProfilePage from './components/CompleteProfilePage';
 import MemberDashboard from './components/dashboard/MemberDashboard';
@@ -11,46 +15,14 @@ import AdminPortal from './components/admin/AdminPortal';
 import PaymentPage from './components/PaymentPage';
 import { HealthDataProvider } from './context/HealthContext';
 import { useAuth } from './context/AuthContext';
-const InstagramIcon = ({ className }) => (
-  <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
-    <defs>
-      <linearGradient id="longevita-instagram-gradient" x1="0%" y1="100%" x2="100%" y2="0%">
-        <stop offset="0%" stopColor="#F58529" />
-        <stop offset="45%" stopColor="#DD2A7B" />
-        <stop offset="100%" stopColor="#8134AF" />
-      </linearGradient>
-    </defs>
-    <rect x="2" y="2" width="20" height="20" rx="5" fill="url(#longevita-instagram-gradient)" />
-    <circle cx="12" cy="12" r="4.2" fill="none" stroke="#ffffff" strokeWidth="1.8" />
-    <circle cx="17.4" cy="6.6" r="1.15" fill="#ffffff" />
-  </svg>
-);
-
-const LinkedinIcon = ({ className }) => (
-  <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
-    <path
-      fill="#0A66C2"
-      d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"
-    />
-  </svg>
-);
-
-const XIcon = ({ className }) => (
-  <svg
-    viewBox="0 0 24 24"
-    fill="currentColor"
-    className={className}
-    aria-hidden="true"
-  >
-    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-  </svg>
-);
 
 const getViewFromLocation = () => {
   const hash = window.location.hash.toLowerCase();
   const pathname = window.location.pathname.toLowerCase();
   if (pathname === '/profile') return 'profile';
   if (pathname === '/complete-profile' || hash === '#complete-profile' || hash === '#complete_profile') return 'complete-profile';
+  if (pathname === '/blog' || pathname.startsWith('/blog/') || hash === '#blog') return 'blog';
+  if (pathname === '/our-team' || hash === '#our-team') return 'team';
   if (hash === '#admin' || hash === '#admin-dashboard') return 'admin';
   if (hash === '#dashboard') return 'dashboard';
   if (hash === '#payment') return 'payment';
@@ -59,8 +31,27 @@ const getViewFromLocation = () => {
   return 'landing';
 };
 
+const getBlogSlugFromLocation = () => {
+  const match = window.location.pathname.toLowerCase().match(/^\/blog\/([^/]+)\/?$/);
+  return match ? decodeURIComponent(match[1]) : '';
+};
+
+const clearAppPath = () => {
+  const pathname = window.location.pathname.toLowerCase();
+  if (
+    pathname === '/profile' ||
+    pathname === '/complete-profile' ||
+    pathname === '/blog' ||
+    pathname.startsWith('/blog/') ||
+    pathname === '/our-team'
+  ) {
+    window.history.pushState(null, '', '/');
+  }
+};
+
 export default function App() {
   const [currentView, setCurrentView] = useState(() => getViewFromLocation());
+  const [blogSlug, setBlogSlug] = useState(() => getBlogSlugFromLocation());
   const { user, loading: authLoading } = useAuth();
 
   // Light mode is the default. Dark mode is used only when the user saved that choice.
@@ -87,6 +78,7 @@ export default function App() {
   useEffect(() => {
     const handleLocationChange = () => {
       setCurrentView(getViewFromLocation());
+      setBlogSlug(getBlogSlugFromLocation());
     };
 
     window.addEventListener('hashchange', handleLocationChange);
@@ -97,16 +89,35 @@ export default function App() {
     };
   }, []);
 
-  const navigate = (view) => {
+  const navigate = (view, options = {}) => {
+    if (view === 'blog') {
+      const path = options.slug ? `/blog/${options.slug}` : '/blog';
+      window.history.pushState(null, '', path);
+      setCurrentView('blog');
+      setBlogSlug(options.slug || '');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    if (view === 'team') {
+      window.history.pushState(null, '', '/our-team');
+      setCurrentView('team');
+      setBlogSlug('');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
     setCurrentView(view);
+    setBlogSlug('');
+
     if (view === 'profile') {
       window.history.pushState(null, '', '/profile');
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
-    if (window.location.pathname.toLowerCase() === '/profile') {
-      window.history.pushState(null, '', '/');
-    }
+
+    clearAppPath();
+
     if (view === 'complete-profile') {
       try {
         window.history.pushState(null, '', '/complete-profile');
@@ -125,7 +136,23 @@ export default function App() {
     } else if (view === 'signup') {
       window.location.hash = '#signup';
     } else {
-      window.location.hash = '#home';
+      const section = (options.section || '#home').startsWith('#')
+        ? options.section || '#home'
+        : `#${options.section}`;
+      window.location.hash = section;
+      const scrollToSection = () => {
+        if (section === '#home') {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+        document.querySelector(section)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
+      if (currentView === 'landing') {
+        scrollToSection();
+      } else {
+        window.setTimeout(scrollToSection, 80);
+      }
+      return;
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -182,6 +209,28 @@ export default function App() {
           isDark={isDark}
           toggleDarkMode={toggleDarkMode}
         />
+      ) : currentView === 'blog' ? (
+        <div className="relative min-h-screen bg-white dark:bg-[#07131D] text-slate-800 dark:text-slate-100 flex flex-col justify-between selection:bg-teal-100 selection:text-teal-900 dark:selection:bg-teal-900/60 dark:selection:text-teal-100 transition-colors duration-300">
+          <Navbar
+            onNavigate={navigate}
+            isDark={isDark}
+            toggleDarkMode={toggleDarkMode}
+            activePage="blog"
+          />
+          <BlogPage articleSlug={blogSlug} onNavigate={navigate} />
+          <Footer onNavigate={navigate} />
+        </div>
+      ) : currentView === 'team' ? (
+        <div className="relative min-h-screen bg-white dark:bg-[#07131D] text-slate-800 dark:text-slate-100 flex flex-col justify-between selection:bg-teal-100 selection:text-teal-900 dark:selection:bg-teal-900/60 dark:selection:text-teal-100 transition-colors duration-300">
+          <Navbar
+            onNavigate={navigate}
+            isDark={isDark}
+            toggleDarkMode={toggleDarkMode}
+            activePage="team"
+          />
+          <OurTeamPage />
+          <Footer onNavigate={navigate} />
+        </div>
       ) : (
         <div className="relative min-h-screen bg-white dark:bg-[#07131D] text-slate-800 dark:text-slate-100 flex flex-col justify-between selection:bg-teal-100 selection:text-teal-900 dark:selection:bg-teal-900/60 dark:selection:text-teal-100 transition-colors duration-300">
           {/* Top subtle organic ambient glow */}
@@ -201,56 +250,11 @@ export default function App() {
               <HowItWorks onNavigate={navigate} />
               <About onNavigate={navigate} />
               <HealthTestingSection onNavigate={navigate} />
+              <TestimonialsSection />
             </main>
           </div>
 
-          {/* Subtle minimalistic footer */}
-          <footer className="w-full py-6 border-t border-slate-100/80 dark:border-slate-800/80 text-center text-xs text-slate-400 dark:text-slate-500 transition-colors duration-200">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-3 sm:gap-4">
-              <p className="text-left min-w-0 text-base font-medium">© {new Date().getFullYear()} Longevita Health Inc. All rights reserved.</p>
-              <div className="flex items-center gap-5 shrink-0">
-                <a
-                  href="https://www.instagram.com/longevitahealth"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Instagram"
-                  title="Instagram"
-                  className="relative group"
-                >
-                  <InstagramIcon className="w-6 h-6" />
-                  <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-slate-800 px-1.5 py-0.5 text-[10px] font-medium text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 dark:bg-slate-100 dark:text-slate-900">
-                    Instagram
-                  </span>
-                </a>
-                <a
-                  href="https://www.linkedin.com/company/longevita-health"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="LinkedIn"
-                  title="LinkedIn"
-                  className="relative group"
-                >
-                  <LinkedinIcon className="w-6 h-6" />
-                  <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-slate-800 px-1.5 py-0.5 text-[10px] font-medium text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 dark:bg-slate-100 dark:text-slate-900">
-                    LinkedIn
-                  </span>
-                </a>
-                <a
-                  href="https://x.com/longevitahealth"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="X (Twitter)"
-                  title="X (Twitter)"
-                  className="relative group text-black dark:text-white"
-                >
-                  <XIcon className="w-6 h-6" />
-                  <span className="pointer-events-none absolute -top-8 right-0 whitespace-nowrap rounded bg-slate-800 px-1.5 py-0.5 text-[10px] font-medium text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 dark:bg-slate-100 dark:text-slate-900">
-                    X (Twitter)
-                  </span>
-                </a>
-              </div>
-            </div>
-          </footer>
+          <Footer onNavigate={navigate} />
         </div>
       )}
     </HealthDataProvider>

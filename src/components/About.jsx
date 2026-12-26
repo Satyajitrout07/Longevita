@@ -92,7 +92,7 @@ export default function About({ onNavigate }) {
         />
 
         <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-14">
             {/* Left Column: Editorial Glassmorphic Visual */}
             <motion.div
               initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 20 }}
@@ -106,7 +106,7 @@ export default function About({ onNavigate }) {
                   <img
                     src={authScenic}
                     alt="Person sitting peacefully overlooking a mountain lake, representing calm preventive wellbeing"
-                    className="w-full h-[420px] sm:h-[490px] object-cover object-center select-none"
+                    className="h-[240px] w-full select-none object-cover object-center sm:h-[380px] lg:h-[490px]"
                     loading="lazy"
                   />
 
