@@ -54,7 +54,7 @@ export default function CategorySidebar({
         <div
           role="listbox"
           aria-label="Health categories"
-          className="flex items-center gap-2 overflow-x-auto pb-2 -mx-1 px-1 snap-x snap-mandatory"
+          className="flex items-center gap-2 overflow-x-auto pb-2 -mx-5 px-5 snap-x snap-mandatory [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
         >
           <button
             type="button"
@@ -119,7 +119,7 @@ export default function CategorySidebar({
       {/* Tablet & Desktop Sticky Category Sidebar */}
       <aside
         aria-label="Health categories navigation"
-        className="hidden md:block md:col-span-4 lg:col-span-4 md:sticky md:top-6 md:self-start"
+        className="hidden md:col-span-4 md:sticky md:top-[84px] md:block md:self-start lg:col-span-4 lg:top-[104px]"
       >
         <div className="rounded-[26px] bg-white/95 dark:bg-[#0B1E2E]/90 border border-[#0A1720]/8 dark:border-slate-700/70 shadow-[0_18px_45px_-20px_rgba(10,23,32,0.12)] p-4 lg:p-5">
           <div className="flex items-center justify-between gap-2 mb-3.5">

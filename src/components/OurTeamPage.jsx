@@ -10,7 +10,7 @@ export default function OurTeamPage() {
   return (
     <MotionConfig reducedMotion="user">
       <main>
-        <section className="relative overflow-hidden bg-[#F7FBFA] py-20 transition-colors duration-300 dark:bg-[#06131D] sm:py-24 lg:py-32">
+        <section className="relative overflow-hidden bg-[#F7FBFA] py-12 transition-colors duration-300 dark:bg-[#06131D] sm:py-16 lg:py-20">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -top-24 left-1/4 h-[420px] w-[560px] rounded-full bg-gradient-to-br from-[#CCFBF1]/55 via-[#D1FAE5]/30 to-transparent blur-3xl dark:from-teal-950/35 dark:via-emerald-950/20"
@@ -29,10 +29,10 @@ export default function OurTeamPage() {
               <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#16B8A6]" />
               Our team
             </div>
-            <h1 className="text-balance text-[36px] font-extrabold leading-[1.1] tracking-[-0.035em] text-[#0A1C2A] dark:text-white sm:text-[48px] lg:text-[56px]">
+            <h1 className="text-balance text-[28px] font-extrabold leading-[1.1] tracking-[-0.035em] text-[#0A1C2A] dark:text-white sm:text-[44px] lg:text-[56px]">
               Meet the People Behind Longevita
             </h1>
-            <p className="mx-auto mt-6 max-w-2xl text-pretty text-[16px] leading-[1.7] text-slate-600 dark:text-slate-300/90 sm:text-[18px]">
+            <p className="mx-auto mt-4 max-w-2xl text-pretty text-[15px] leading-[1.7] text-slate-600 dark:text-slate-300/90 sm:mt-6 sm:text-[18px]">
               Our team brings together passionate founders, engineers, and technology professionals working together to build innovative healthcare experiences.
             </p>
           </motion.div>

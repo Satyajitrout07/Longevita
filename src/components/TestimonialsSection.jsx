@@ -55,7 +55,7 @@ function StarRating({ value }) {
 const TestimonialCard = memo(function TestimonialCard({ testimonial, isClone = false }) {
   return (
     <article
-      className="group flex h-full w-[min(90vw,320px)] shrink-0 flex-col rounded-[28px] border border-slate-100 bg-white p-5 shadow-[0_18px_40px_-18px_rgba(15,35,60,0.16)] transition-all duration-300 hover:-translate-y-1.5 hover:border-teal-200 hover:shadow-[0_26px_52px_-18px_rgba(13,148,136,0.3)] motion-reduce:transform-none dark:border-slate-800 dark:bg-[#0B1F2F] dark:hover:border-teal-700/80 sm:w-[360px] sm:p-6 lg:w-[400px] lg:p-7"
+      className="group flex h-full w-[min(78vw,300px)] shrink-0 flex-col rounded-[28px] border border-slate-100 bg-white p-5 shadow-[0_18px_40px_-18px_rgba(15,35,60,0.16)] transition-all duration-300 hover:-translate-y-1.5 hover:border-teal-200 hover:shadow-[0_26px_52px_-18px_rgba(13,148,136,0.3)] motion-reduce:transform-none dark:border-slate-800 dark:bg-[#0B1F2F] dark:hover:border-teal-700/80 sm:w-[360px] sm:p-6 lg:w-[400px] lg:p-7"
       aria-hidden={isClone ? true : undefined}
     >
       <Quote
@@ -116,7 +116,7 @@ export default function TestimonialsSection() {
       <section
         id="testimonials"
         aria-labelledby="testimonials-heading"
-        className="relative overflow-hidden border-t border-slate-200/80 bg-[#F7FBFA] py-20 scroll-mt-4 transition-colors duration-300 dark:border-slate-800/70 dark:bg-[#06131D] sm:py-24 lg:py-28"
+        className="relative overflow-hidden border-t border-slate-200/80 bg-[#F7FBFA] py-12 scroll-mt-20 transition-colors duration-300 dark:border-slate-800/70 dark:bg-[#06131D] sm:py-16 lg:py-20"
       >
         <div
           aria-hidden="true"
@@ -133,7 +133,7 @@ export default function TestimonialsSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="mx-auto mb-12 max-w-3xl text-center lg:mb-16"
+            className="mx-auto mb-8 max-w-3xl text-center sm:mb-10 lg:mb-16"
           >
             <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#A7F3D0] bg-[#EDFAF5] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#047857] shadow-[0_0_24px_-6px_rgba(22,184,166,0.25)] dark:border-[#16B8A6]/30 dark:bg-[#16B8A6]/12 dark:text-[#6EE7B7]">
               <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#16B8A6]" />
@@ -141,12 +141,12 @@ export default function TestimonialsSection() {
             </div>
             <h2
               id="testimonials-heading"
-              className="mb-4 text-balance text-[32px] font-extrabold leading-[1.12] tracking-[-0.03em] text-[#0A1C2A] dark:text-white sm:text-[42px] lg:text-[48px]"
+              className="mb-3 text-balance text-[26px] font-extrabold leading-[1.12] tracking-[-0.03em] text-[#0A1C2A] dark:text-white sm:mb-4 sm:text-[42px] lg:text-[48px]"
             >
               Trusted by people who want to live well, longer.
             </h2>
-            <p className="mx-auto max-w-2xl text-pretty text-[16px] leading-[1.65] text-slate-600 dark:text-slate-300/90 sm:text-[17.5px]">
-              Real voices from the Longevita community. Hover a card to pause the stories.
+            <p className="mx-auto max-w-2xl text-pretty text-[15px] leading-[1.65] text-slate-600 dark:text-slate-300/90 sm:text-[17.5px]">
+              Real voices from the Longevita community.
             </p>
           </motion.div>
         </div>

@@ -6,7 +6,7 @@ export default function BlogCta({ onExplore }) {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section className="relative overflow-hidden bg-[#0F766E] py-20 text-white sm:py-24 lg:py-28">
+    <section className="relative overflow-hidden bg-[#0F766E] py-12 text-white sm:py-16 lg:py-20">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -left-20 top-0 h-[360px] w-[360px] rounded-full bg-[#14B8A6]/25 blur-3xl"
@@ -23,7 +23,7 @@ export default function BlogCta({ onExplore }) {
         transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
         className="relative z-10 mx-auto max-w-3xl px-6 text-center sm:px-8 lg:px-10"
       >
-        <h2 className="text-balance text-[32px] font-extrabold leading-[1.12] tracking-[-0.03em] sm:text-[42px] lg:text-[46px]">
+        <h2 className="text-balance text-[26px] font-extrabold leading-[1.12] tracking-[-0.03em] sm:text-[42px] lg:text-[46px]">
           Take the First Step Towards Better Health
         </h2>
         <p className="mx-auto mt-5 max-w-xl text-pretty text-[16px] leading-[1.7] text-teal-50/90 sm:text-[18px]">

@@ -79,7 +79,7 @@ export default function About({ onNavigate }) {
       <section
         id="about"
         aria-labelledby="about-heading"
-        className="relative overflow-hidden bg-[#F7FBFA] dark:bg-[#07131D] text-slate-800 dark:text-slate-100 py-20 sm:py-24 lg:py-28 border-t border-slate-200/80 dark:border-slate-800/70 scroll-mt-4 transition-colors duration-300"
+        className="relative overflow-hidden bg-[#F7FBFA] dark:bg-[#07131D] text-slate-800 dark:text-slate-100 py-12 sm:py-16 lg:py-20 border-t border-slate-200/80 dark:border-slate-800/70 scroll-mt-20 transition-colors duration-300"
       >
         {/* Subtle organic ambient background accents */}
         <div
@@ -106,7 +106,7 @@ export default function About({ onNavigate }) {
                   <img
                     src={authScenic}
                     alt="Person sitting peacefully overlooking a mountain lake, representing calm preventive wellbeing"
-                    className="h-[240px] w-full select-none object-cover object-center sm:h-[380px] lg:h-[490px]"
+                    className="h-[220px] w-full select-none object-cover object-center sm:h-[380px] lg:h-[490px]"
                     loading="lazy"
                   />
 
@@ -123,8 +123,9 @@ export default function About({ onNavigate }) {
                         aria-hidden="true"
                         className="w-2 h-2 rounded-full bg-[#16B8A6] shadow-[0_0_8px_rgba(22,184,166,0.8)]"
                       />
-                      <span className="text-[11.5px] font-semibold text-[#0A1C2A] dark:text-teal-100 tracking-tight">
-                        Preventive Care Ecosystem
+                      <span className="text-[11px] font-semibold tracking-tight text-[#0A1C2A] dark:text-teal-100 sm:text-[11.5px]">
+                        <span className="sm:hidden">Preventive Care</span>
+                        <span className="hidden sm:inline">Preventive Care Ecosystem</span>
                       </span>
                     </div>
 
@@ -135,23 +136,23 @@ export default function About({ onNavigate }) {
                   </div>
 
                   {/* Bottom glass ecosystem strip */}
-                  <div className="absolute inset-x-4 bottom-4 sm:inset-x-5 sm:bottom-5 rounded-[22px] bg-white/88 dark:bg-[#081A28]/88 backdrop-blur-xl border border-white/80 dark:border-[#16B8A6]/25 p-4 shadow-xl">
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div className="absolute inset-x-3 bottom-3 sm:inset-x-5 sm:bottom-5 rounded-2xl bg-white/88 dark:bg-[#081A28]/88 backdrop-blur-xl border border-white/80 dark:border-[#16B8A6]/25 p-2 shadow-xl sm:rounded-[22px] sm:p-4">
+                    <div className="grid grid-cols-3 gap-1.5 sm:gap-3">
                       {ECOSYSTEM_NODES.map((node) => {
                         const NodeIcon = node.icon;
                         return (
                           <div
                             key={node.title}
-                            className="flex sm:flex-col items-center sm:items-start gap-3 sm:gap-1.5 rounded-xl bg-slate-50/90 dark:bg-white/[0.04] border border-slate-200/70 dark:border-white/[0.07] px-3 py-2.5"
+                            className="flex flex-col items-center gap-1 rounded-xl bg-slate-50/90 dark:bg-white/[0.04] border border-slate-200/70 dark:border-white/[0.07] px-1.5 py-2 text-center sm:items-start sm:gap-1.5 sm:px-3 sm:py-2.5 sm:text-left"
                           >
-                            <div className="w-7 h-7 rounded-lg bg-[#E6FAF7] dark:bg-[#16B8A6]/15 flex items-center justify-center text-[#0D9488] dark:text-[#5EEAD4] shrink-0">
-                              <NodeIcon className="w-4 h-4" />
+                            <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-[#E6FAF7] dark:bg-[#16B8A6]/15 flex items-center justify-center text-[#0D9488] dark:text-[#5EEAD4] shrink-0">
+                              <NodeIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                             </div>
                             <div className="min-w-0">
-                              <div className="text-[12.5px] font-bold text-[#0A1C2A] dark:text-white leading-tight">
+                              <div className="text-[10px] sm:text-[12.5px] font-bold text-[#0A1C2A] dark:text-white leading-tight">
                                 {node.title}
                               </div>
-                              <div className="text-[11px] text-slate-500 dark:text-slate-300 leading-snug">
+                              <div className="hidden sm:block text-[11px] text-slate-500 dark:text-slate-300 leading-snug">
                                 {node.subtitle}
                               </div>
                             </div>
@@ -184,7 +185,7 @@ export default function About({ onNavigate }) {
               {/* Section Heading */}
               <h2
                 id="about-heading"
-                className="text-[32px] sm:text-[40px] lg:text-[44px] font-extrabold text-[#0A1C2A] dark:text-white tracking-[-0.03em] leading-[1.13] mb-5 text-balance transition-colors duration-200"
+                className="text-[26px] sm:text-[40px] lg:text-[44px] font-extrabold text-[#0A1C2A] dark:text-white tracking-[-0.03em] leading-[1.13] mb-4 sm:mb-5 text-balance transition-colors duration-200"
               >
                 Preventive healthcare built for clarity, continuity, and calmer decisions.
               </h2>

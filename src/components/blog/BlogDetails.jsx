@@ -41,7 +41,7 @@ export default function BlogDetails({ article, onBack, onOpen }) {
             initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="relative mx-auto max-w-4xl px-6 pb-14 pt-16 sm:px-8 sm:pb-16 sm:pt-20"
+            className="relative mx-auto max-w-4xl px-6 pb-12 pt-12 sm:px-8 sm:pb-16 sm:pt-20"
           >
             <button
               type="button"
@@ -54,7 +54,7 @@ export default function BlogDetails({ article, onBack, onOpen }) {
             <span className="mt-6 inline-flex rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[#5EEAD4]">
               {article.category}
             </span>
-            <h1 className="mt-4 text-balance text-[32px] font-extrabold leading-[1.15] tracking-[-0.03em] text-white sm:text-[42px] lg:text-[46px]">
+            <h1 className="mt-4 text-balance text-[26px] font-extrabold leading-[1.15] tracking-[-0.03em] text-white sm:text-[42px] lg:text-[46px]">
               {article.title}
             </h1>
             <p className="mt-5 max-w-2xl text-pretty text-[16px] leading-relaxed text-slate-200/90">

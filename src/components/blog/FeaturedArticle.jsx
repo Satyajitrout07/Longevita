@@ -30,7 +30,7 @@ export default function FeaturedArticle({ article, onOpen }) {
             </span>
             <h2
               id="featured-article-heading"
-              className="mt-5 text-balance text-[28px] font-extrabold leading-[1.15] tracking-[-0.03em] text-[#0A1C2A] dark:text-white sm:text-[36px] lg:text-[40px]"
+              className="mt-4 text-balance text-[24px] font-extrabold leading-[1.15] tracking-[-0.03em] text-[#0A1C2A] dark:text-white sm:mt-5 sm:text-[36px] lg:text-[40px]"
             >
               {article.title}
             </h2>

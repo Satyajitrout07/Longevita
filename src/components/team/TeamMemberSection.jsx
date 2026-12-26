@@ -20,8 +20,8 @@ export default function TeamMemberSection({ member, index = 0 }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className={`flex items-stretch gap-3 sm:items-center sm:gap-8 lg:gap-12 ${
-            imageOnRight ? 'flex-row-reverse' : 'flex-row'
+          className={`flex flex-row items-stretch gap-3 sm:items-center sm:gap-8 lg:gap-12 ${
+            imageOnRight ? 'lg:flex-row-reverse' : ''
           }`}
         >
           <div className="group w-[158px] shrink-0 sm:w-[200px] lg:w-[268px]">

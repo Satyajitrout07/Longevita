@@ -30,7 +30,7 @@ export default function OurJourneySection() {
   return (
     <section
       aria-labelledby="our-journey-heading"
-      className="relative overflow-hidden border-t border-slate-200/80 bg-[#F7FBFA] py-16 transition-colors duration-300 dark:border-slate-800/70 dark:bg-[#06131D] sm:py-20 lg:py-24"
+      className="relative overflow-hidden border-t border-slate-200/80 bg-[#F7FBFA] py-12 transition-colors duration-300 dark:border-slate-800/70 dark:bg-[#06131D] sm:py-16 lg:py-20"
     >
       <div
         aria-hidden="true"
@@ -43,7 +43,7 @@ export default function OurJourneySection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16"
+          className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-12"
         >
           <div className="lg:col-span-6">
             <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#0D9488] dark:text-[#5EEAD4]">
@@ -88,7 +88,7 @@ export default function OurJourneySection() {
               <img
                 src={journeyImage}
                 alt="Clinician and child sharing a calm, trusted healthcare moment"
-                className="aspect-[4/5] w-full object-cover object-[center_18%] transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transform-none sm:aspect-[5/4] lg:aspect-[4/5]"
+                className="aspect-[16/11] w-full object-cover object-[center_18%] transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transform-none sm:aspect-[5/4] lg:aspect-[4/5]"
               />
             </div>
           </div>

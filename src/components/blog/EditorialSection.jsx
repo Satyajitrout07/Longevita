@@ -43,7 +43,7 @@ export default function EditorialSection({ section, index = 0, onOpen }) {
             </span>
             <h2
               id={`editorial-${section.id}`}
-              className="mt-5 max-w-xl text-balance text-[28px] font-extrabold leading-[1.15] tracking-[-0.03em] text-[#0A1C2A] dark:text-white sm:text-[34px] lg:text-[38px]"
+              className="mt-4 max-w-xl text-balance text-[24px] font-extrabold leading-[1.15] tracking-[-0.03em] text-[#0A1C2A] dark:text-white sm:mt-5 sm:text-[34px] lg:text-[38px]"
             >
               {heading}
             </h2>
