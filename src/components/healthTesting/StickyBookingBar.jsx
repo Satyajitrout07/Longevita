@@ -24,7 +24,7 @@ export default function StickyBookingBar({
         className={`pointer-events-auto mx-auto max-w-6xl rounded-[24px] border backdrop-blur-xl transition-all duration-300 ${
           count > 0
             ? 'bg-[#0A1720]/95 border-[#16B8A6]/45 text-white shadow-[0_24px_60px_-14px_rgba(10,23,32,0.55)]'
-            : 'bg-white/92 dark:bg-[#0B1E2E]/95 border-[#0A1720]/12 dark:border-slate-700/70 text-[#0A1720] dark:text-slate-100 shadow-[0_14px_34px_-14px_rgba(10,23,32,0.16)]'
+            : 'bg-white/90 dark:bg-[#0B1E2E]/95 border-[#0A1720]/12 dark:border-slate-700/70 text-[#0A1720] dark:text-slate-100 shadow-[0_14px_34px_-14px_rgba(10,23,32,0.16)]'
         }`}
       >
         <div className="px-4 py-3.5 sm:px-6 sm:py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-5">

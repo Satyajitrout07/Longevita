@@ -73,7 +73,7 @@ export function ScheduleTestVisual({ isActive }) {
       <div
         aria-hidden="true"
         className={`absolute w-36 h-36 rounded-full blur-2xl transition-opacity duration-500 ${
-          isActive ? 'bg-[#16B8A6]/25 opacity-100' : 'bg-[#16B8A6]/12 opacity-70'
+          isActive ? 'bg-[#16B8A6]/25 opacity-100' : 'bg-[#16B8A6]/10 opacity-70'
         }`}
       />
 
@@ -84,7 +84,7 @@ export function ScheduleTestVisual({ isActive }) {
         transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
         className="absolute top-2.5 left-3 z-20 flex items-center gap-1.5 px-2 py-1 rounded-xl bg-white/90 dark:bg-[#0F293D]/90 border border-[#16B8A6]/35 shadow-lg backdrop-blur-md"
       >
-        <TestTube2 className="w-3.5 h-3.5 text-[#5EEAD4]" />
+        <TestTube2 className="w-3.5 h-3.5 text-[#0D9488] dark:text-[#5EEAD4]" />
         <span className="text-[10px] font-medium text-teal-800 dark:text-teal-100">Panel</span>
       </motion.div>
 
@@ -94,7 +94,7 @@ export function ScheduleTestVisual({ isActive }) {
         transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut', delay: 0.4 }}
         className="absolute bottom-2.5 right-3 z-20 flex items-center gap-1.5 px-2 py-1 rounded-xl bg-white/90 dark:bg-[#0F293D]/90 border border-emerald-400/30 shadow-lg backdrop-blur-md"
       >
-        <HeartPulse className="w-3.5 h-3.5 text-[#6EE7B7]" />
+        <HeartPulse className="w-3.5 h-3.5 text-[#0D9488] dark:text-[#6EE7B7]" />
         <span className="text-[10px] font-medium text-emerald-800 dark:text-emerald-100">Home / Lab</span>
       </motion.div>
 
@@ -111,7 +111,7 @@ export function ScheduleTestVisual({ isActive }) {
         }
         transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
         style={{ transformStyle: 'preserve-3d' }}
-        className="relative z-10 w-[84%] max-w-[232px] rounded-xl bg-white/92 dark:bg-[#0C2133]/90 border border-[#16B8A6]/30 p-3 shadow-[0_14px_30px_-10px_rgba(0,0,0,0.75)] backdrop-blur-md"
+        className="relative z-10 w-[84%] max-w-[232px] rounded-xl bg-white/90 dark:bg-[#0C2133]/90 border border-[#16B8A6]/30 p-3 shadow-[0_14px_30px_-10px_rgba(0,0,0,0.75)] backdrop-blur-md"
       >
         <div className="flex items-center justify-between mb-2.5">
           <div className="flex items-center gap-1.5">
@@ -120,7 +120,7 @@ export function ScheduleTestVisual({ isActive }) {
               Select Test Window
             </span>
           </div>
-          <span className="inline-flex items-center gap-1 text-[9.5px] font-semibold text-[#6EE7B7]">
+          <span className="inline-flex items-center gap-1 text-[9.5px] font-semibold text-[#0D9488] dark:text-[#6EE7B7]">
             <span
               className={`w-1.5 h-1.5 rounded-full bg-[#16B8A6] ${
                 isActive && !prefersReducedMotion ? 'animate-ping' : ''
@@ -161,7 +161,7 @@ export function ScheduleTestVisual({ isActive }) {
             <ShieldCheck className="w-3 h-3 text-[#16B8A6]" />
             Profile tailored
           </span>
-          <span className="text-[9.5px] font-semibold text-[#5EEAD4]">Confirmed</span>
+          <span className="text-[9.5px] font-semibold text-[#0D9488] dark:text-[#5EEAD4]">Confirmed</span>
         </div>
       </motion.div>
     </div>
@@ -186,7 +186,7 @@ export function InsightsDashboardVisual({ isActive }) {
       <div
         aria-hidden="true"
         className={`absolute -top-6 right-4 w-32 h-32 rounded-full blur-2xl transition-opacity duration-500 ${
-          isActive ? 'bg-[#16B8A6]/25 opacity-100' : 'bg-[#16B8A6]/12 opacity-70'
+          isActive ? 'bg-[#16B8A6]/25 opacity-100' : 'bg-[#16B8A6]/10 opacity-70'
         }`}
       />
 
@@ -197,7 +197,7 @@ export function InsightsDashboardVisual({ isActive }) {
         transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
         className="absolute top-2.5 right-3 z-20 flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-white/90 dark:bg-[#0F293D]/90 border border-[#16B8A6]/35 shadow-lg backdrop-blur-md"
       >
-        <FileBarChart2 className="w-3.5 h-3.5 text-[#5EEAD4]" />
+        <FileBarChart2 className="w-3.5 h-3.5 text-[#0D9488] dark:text-[#5EEAD4]" />
         <span className="text-[10px] font-medium text-teal-800 dark:text-teal-100">Summary Ready</span>
       </motion.div>
 
@@ -212,7 +212,7 @@ export function InsightsDashboardVisual({ isActive }) {
               }
         }
         transition={{ duration: 0.35 }}
-        className="relative z-10 w-[88%] max-w-[244px] rounded-xl bg-white/92 dark:bg-[#0B2031]/90 border border-[#16B8A6]/25 p-3 shadow-[0_14px_30px_-10px_rgba(0,0,0,0.75)] backdrop-blur-md"
+        className="relative z-10 w-[88%] max-w-[244px] rounded-xl bg-white/90 dark:bg-[#0B2031]/90 border border-[#16B8A6]/25 p-3 shadow-[0_14px_30px_-10px_rgba(0,0,0,0.75)] backdrop-blur-md"
       >
         <div className="flex items-center gap-3 mb-2.5">
           {/* Smoothly animated SVG ring */}
@@ -247,7 +247,7 @@ export function InsightsDashboardVisual({ isActive }) {
                 </linearGradient>
               </defs>
             </svg>
-            <Sparkles className="w-3.5 h-3.5 text-[#6EE7B7] absolute" />
+            <Sparkles className="w-3.5 h-3.5 text-[#0D9488] dark:text-[#6EE7B7] absolute" />
           </div>
 
           <div className="min-w-0">
@@ -265,7 +265,7 @@ export function InsightsDashboardVisual({ isActive }) {
             <div key={item.label} className="space-y-1">
               <div className="flex items-center justify-between text-[9.5px]">
                 <span className="text-slate-600 dark:text-slate-300 font-medium">{item.label}</span>
-                <span className="text-[#5EEAD4] font-medium">Reviewed</span>
+                <span className="text-[#0D9488] dark:text-[#5EEAD4] font-medium">Reviewed</span>
               </div>
               <div className="h-1.5 w-full rounded-full bg-slate-200 dark:bg-white/[0.07] overflow-hidden">
                 <motion.div
@@ -316,13 +316,13 @@ export function TakeActionVisual({ isActive, checkedIds, onToggleItem }) {
         aria-hidden="true"
         animate={prefersReducedMotion ? undefined : { y: [-3, 2, -3] }}
         transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute top-2.5 right-3 z-20 flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/90 dark:bg-[#0F293D]/90 border border-emerald-400/35 text-[9.5px] font-semibold text-[#6EE7B7] shadow-md"
+        className="absolute top-2.5 right-3 z-20 flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/90 dark:bg-[#0F293D]/90 border border-emerald-400/35 text-[9.5px] font-semibold text-[#0D9488] dark:text-[#6EE7B7] shadow-md"
       >
         <Activity className="w-3 h-3" />
         <span>{progressPct}% Planned</span>
       </motion.div>
 
-      <div className="relative z-10 w-[90%] max-w-[248px] rounded-xl bg-white/92 dark:bg-[#0B2031]/90 border border-[#16B8A6]/25 p-3 shadow-[0_14px_30px_-10px_rgba(0,0,0,0.75)] backdrop-blur-md">
+      <div className="relative z-10 w-[90%] max-w-[248px] rounded-xl bg-white/90 dark:bg-[#0B2031]/90 border border-[#16B8A6]/25 p-3 shadow-[0_14px_30px_-10px_rgba(0,0,0,0.75)] backdrop-blur-md">
         <div className="flex items-center justify-between mb-2">
           <span className="text-[11px] font-semibold text-[#0A1C2A] dark:text-white">Action Checklist</span>
           <span className="text-[9.5px] font-medium text-slate-600 dark:text-slate-300">
@@ -362,7 +362,7 @@ export function TakeActionVisual({ isActive, checkedIds, onToggleItem }) {
                   </span>
                   <span className="text-[10px] font-medium truncate">{item.label}</span>
                 </span>
-                <span className="text-[9px] text-[#6EE7B7] font-medium shrink-0">
+                <span className="text-[9px] text-[#0D9488] dark:text-[#6EE7B7] font-medium shrink-0">
                   {item.tag}
                 </span>
               </button>
@@ -401,7 +401,7 @@ export function TrackProgressVisual({ isActive }) {
       <div
         aria-hidden="true"
         className={`absolute top-2 left-6 w-32 h-32 rounded-full blur-2xl transition-opacity duration-500 ${
-          isActive ? 'bg-[#16B8A6]/25 opacity-100' : 'bg-[#16B8A6]/12 opacity-70'
+          isActive ? 'bg-[#16B8A6]/25 opacity-100' : 'bg-[#16B8A6]/10 opacity-70'
         }`}
       />
 
@@ -410,13 +410,13 @@ export function TrackProgressVisual({ isActive }) {
         aria-hidden="true"
         animate={prefersReducedMotion ? undefined : { y: [-2, 3, -2] }}
         transition={{ duration: 4.6, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute top-2.5 right-3 z-20 flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/90 dark:bg-[#0F293D]/90 border border-[#16B8A6]/35 text-[9.5px] font-semibold text-[#5EEAD4] shadow-md"
+        className="absolute top-2.5 right-3 z-20 flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/90 dark:bg-[#0F293D]/90 border border-[#16B8A6]/35 text-[9.5px] font-semibold text-[#0D9488] dark:text-[#5EEAD4] shadow-md"
       >
         <TrendingUp className="w-3 h-3" />
         <span>Trend View</span>
       </motion.div>
 
-      <div className="relative z-10 w-[90%] max-w-[248px] rounded-xl bg-white/92 dark:bg-[#0B2031]/90 border border-[#16B8A6]/25 p-3 shadow-[0_14px_30px_-10px_rgba(0,0,0,0.75)] backdrop-blur-md">
+      <div className="relative z-10 w-[90%] max-w-[248px] rounded-xl bg-white/90 dark:bg-[#0B2031]/90 border border-[#16B8A6]/25 p-3 shadow-[0_14px_30px_-10px_rgba(0,0,0,0.75)] backdrop-blur-md">
         <div className="flex items-center justify-between mb-1.5">
           <span className="text-[11px] font-semibold text-[#0A1C2A] dark:text-white">Timeline Comparison</span>
           <span className="text-[9.5px] text-slate-600 dark:text-slate-300 flex items-center gap-1">

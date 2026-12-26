@@ -90,7 +90,7 @@ export default function HowItWorks({ onNavigate }) {
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
             className="max-w-3xl mx-auto text-center mb-12 lg:mb-14"
           >
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EDFAF5] dark:bg-[#16B8A6]/12 border border-[#A7F3D0] dark:border-[#16B8A6]/30 text-[#047857] dark:text-[#6EE7B7] text-[11px] font-bold tracking-[0.14em] uppercase mb-5 shadow-[0_0_24px_-6px_rgba(22,184,166,0.25)] dark:shadow-[0_0_24px_-6px_rgba(22,184,166,0.45)]">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EDFAF5] dark:bg-[#16B8A6]/10 border border-[#A7F3D0] dark:border-[#16B8A6]/30 text-[#047857] dark:text-[#6EE7B7] text-[11px] font-bold tracking-[0.14em] uppercase mb-5 shadow-[0_0_24px_-6px_rgba(22,184,166,0.25)] dark:shadow-[0_0_24px_-6px_rgba(22,184,166,0.45)]">
               <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#16B8A6]" />
               YOUR HEALTH JOURNEY
             </div>

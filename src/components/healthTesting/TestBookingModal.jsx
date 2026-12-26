@@ -150,7 +150,7 @@ export default function TestBookingModal({
             ) : (
               <form onSubmit={handleConfirm} className="space-y-5">
                 <div>
-                  <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#16B8A6]/12 text-[#0D9488] text-[11px] font-bold uppercase tracking-[0.1em] mb-2">
+                  <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#16B8A6]/10 text-[#0D9488] text-[11px] font-bold uppercase tracking-[0.1em] mb-2">
                     Booking Summary
                   </span>
                   <h3

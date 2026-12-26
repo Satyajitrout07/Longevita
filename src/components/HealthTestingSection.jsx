@@ -190,7 +190,7 @@ export default function HealthTestingSection({ onNavigate }) {
         {/* Subtle editorial warm-ivory & soft-teal background treatment */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-0 right-0 w-[620px] h-[480px] rounded-full bg-gradient-to-bl from-[#16B8A6]/12 via-[#D1FAE5]/25 to-transparent blur-3xl"
+          className="pointer-events-none absolute top-0 right-0 w-[620px] h-[480px] rounded-full bg-gradient-to-bl from-[#16B8A6]/10 via-[#D1FAE5]/25 to-transparent blur-3xl"
         />
         <div
           aria-hidden="true"

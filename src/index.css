@@ -15,6 +15,16 @@
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
     scroll-behavior: smooth;
     transition: background-color 0.3s ease, color 0.3s ease;
+    background-color: #ffffff;
+  }
+
+  html.dark {
+    background-color: #07131D;
+  }
+
+  body {
+    background-color: inherit;
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
 }
 

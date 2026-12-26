@@ -29,11 +29,10 @@ export default function App() {
   const [currentView, setCurrentView] = useState(() => getViewFromLocation());
   const { user, loading: authLoading } = useAuth();
 
-  // Dark mode state with localStorage persistence and system preference fallback
+  // Light mode is the default. Dark mode is used only when the user saved that choice.
   const [isDark, setIsDark] = useState(() => {
     const saved = localStorage.getItem('longevita_theme');
-    if (saved) return saved === 'dark';
-    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    return saved === 'dark';
   });
 
   useEffect(() => {
@@ -102,7 +101,12 @@ export default function App() {
       {currentView === 'profile' && authLoading ? (
         <div className="min-h-screen flex items-center justify-center bg-[#F8FAFC] dark:bg-[#07131D] text-slate-500 dark:text-slate-400">Loading your account...</div>
 ) : currentView === 'payment' ? (
-        <PaymentPage onNavigateDashboard={() => navigate('dashboard')} onNavigateHome={() => navigate('landing')} />
+        <PaymentPage
+          isDark={isDark}
+          toggleDarkMode={toggleDarkMode}
+          onNavigateDashboard={() => navigate('dashboard')}
+          onNavigateHome={() => navigate('landing')}
+        />
       ) : currentView === 'admin' ? (
         <AdminPortal
           isDark={isDark}

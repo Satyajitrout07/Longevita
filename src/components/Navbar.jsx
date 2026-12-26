@@ -19,7 +19,7 @@ const navLinks = [
 
 export default function Navbar({
   onNavigate,
-  isDark = true,
+  isDark = false,
   toggleDarkMode = () => {},
   activePage = "landing",
 }) {

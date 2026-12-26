@@ -135,7 +135,7 @@ export default function About({ onNavigate }) {
                   </div>
 
                   {/* Bottom glass ecosystem strip */}
-                  <div className="absolute inset-x-4 bottom-4 sm:inset-x-5 sm:bottom-5 rounded-[22px] bg-white/88 dark:bg-[#081A28]/88 backdrop-blur-xl border border-white/80 dark:border-[#16B8A6]/25 p-4 shadow-xl">
+                  <div className="absolute inset-x-4 bottom-4 sm:inset-x-5 sm:bottom-5 rounded-[22px] bg-white/90 dark:bg-[#081A28]/90 backdrop-blur-xl border border-white/80 dark:border-[#16B8A6]/25 p-4 shadow-xl">
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       {ECOSYSTEM_NODES.map((node) => {
                         const NodeIcon = node.icon;
