@@ -9,7 +9,7 @@ import {
   Sparkles,
   Stethoscope,
 } from 'lucide-react';
-import authScenic from '../assets/auth-scenic.jpg';
+import authScenic from '../assets/auth-scenic.webp';
 
 const ABOUT_PILLARS = [
   {

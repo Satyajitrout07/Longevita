@@ -1,11 +1,11 @@
-import doctorCheckupImage from '../assets/blog-doctor-checkup.jpg';
-import collectReportsImage from '../assets/blog-collect-reports.jpg';
-import bloodSampleImage from '../assets/blog-blood-sample.jpg';
-import reviewReportsImage from '../assets/blog-review-reports.jpg';
-import healthyAgeingImage from '../assets/blog-healthy-ageing.jpg';
-import sleepRecoveryImage from '../assets/blog-sleep-recovery.jpg';
-import heartHealthImage from '../assets/blog-heart-health.jpg';
-import longevityRoutineImage from '../assets/blog-longevity-routine.jpg';
+import doctorCheckupImage from '../assets/blog-doctor-checkup.webp';
+import collectReportsImage from '../assets/blog-collect-reports.webp';
+import bloodSampleImage from '../assets/blog-blood-sample.webp';
+import reviewReportsImage from '../assets/blog-review-reports.webp';
+import healthyAgeingImage from '../assets/blog-healthy-ageing.webp';
+import sleepRecoveryImage from '../assets/blog-sleep-recovery.webp';
+import heartHealthImage from '../assets/blog-heart-health.webp';
+import longevityRoutineImage from '../assets/blog-longevity-routine.webp';
 
 export const BLOG_CATEGORIES = [
   'All',

@@ -16,7 +16,6 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     const token = sessionStorage.getItem("accessToken");
-
     if (!token) {
       setLoading(false);
       return;

@@ -1,7 +1,9 @@
 import React, { memo } from 'react';
 import { motion, MotionConfig, useReducedMotion } from 'framer-motion';
 import { Quote, Star } from 'lucide-react';
-import somyaPhoto from '../assets/somya-sahoo.jpg';
+import somyaPhoto from '../assets/somya-sahoo.webp';
+import jituPhoto from '../assets/jitu-black-bamba.webp';
+import amiyaPhoto from '../assets/amiya-ranjan.webp';
 
 const TESTIMONIALS = [
   {
@@ -19,7 +21,7 @@ const TESTIMONIALS = [
     name: 'Black Bamba (Jitu)',
     role: 'Longevita member',
     rating: 5,
-    photo: null,
+    photo: jituPhoto,
     initials: 'JB',
     message:
       'Booking was simple and the dashboard is easy to live with. I finally have a health timeline I actually check — Longevita feels like care, not paperwork.',
@@ -29,7 +31,7 @@ const TESTIMONIALS = [
     name: 'Amiya Ranjan',
     role: 'Longevita member',
     rating: 4,
-    photo: null,
+    photo: amiyaPhoto,
     initials: 'AR',
     message:
       'I used to skip annual tests. The reminders and plain-language insights helped me stay consistent without feeling overwhelmed.',
