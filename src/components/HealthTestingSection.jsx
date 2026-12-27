@@ -184,7 +184,7 @@ export default function HealthTestingSection({ onNavigate }) {
       <section
         id="health-tests"
         aria-labelledby="health-testing-heading"
-        className="relative overflow-x-clip bg-[#F7F3EB] dark:bg-[#07131D] text-[#0A1720] dark:text-slate-100 py-20 sm:py-24 lg:py-28 border-t border-[#0A1720]/8 dark:border-slate-800/80 scroll-mt-4 transition-colors duration-300"
+        className="relative overflow-x-clip bg-[#F7F3EB] dark:bg-[#07131D] text-[#0A1720] dark:text-slate-100 py-12 sm:py-16 lg:py-20 border-t border-[#0A1720]/8 dark:border-slate-800/80 scroll-mt-20 transition-colors duration-300"
       >
         <span id="plans" className="scroll-mt-4" aria-hidden="true" />
         {/* Subtle editorial warm-ivory & soft-teal background treatment */}
@@ -204,17 +204,17 @@ export default function HealthTestingSection({ onNavigate }) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.08 }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end mb-12 lg:mb-14"
+            className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-8 lg:mb-12"
           >
             <div className="lg:col-span-8">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 dark:bg-emerald-950/60 border border-[#0A1720]/10 dark:border-emerald-800/70 text-[#0A1720] dark:text-emerald-300 text-[11px] font-bold tracking-[0.14em] uppercase mb-5 shadow-xs">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EDFAF5] dark:bg-emerald-950/60 border border-[#A7F3D0] dark:border-emerald-800/70 text-[#047857] dark:text-emerald-300 text-[11px] font-bold tracking-[0.14em] uppercase mb-5 shadow-xs">
                 <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[#16B8A6]" />
                 COMPREHENSIVE HEALTH TESTING
               </div>
 
               <h2
                 id="health-testing-heading"
-                className="text-[36px] sm:text-[46px] lg:text-[54px] font-extrabold tracking-[-0.035em] leading-[1.08] text-[#0A1720] dark:text-white text-balance mb-4"
+                className="text-[26px] sm:text-[42px] lg:text-[54px] font-extrabold tracking-[-0.035em] leading-[1.08] text-[#0A1720] dark:text-white text-balance mb-3 sm:mb-4"
               >
                 Your health, understood in depth.
               </h2>
@@ -226,29 +226,29 @@ export default function HealthTestingSection({ onNavigate }) {
 
             {/* Editorial Highlights Card */}
             <div className="lg:col-span-4">
-              <div className="rounded-[24px] bg-white/85 dark:bg-[#0B1E2E]/85 backdrop-blur-md border border-[#0A1720]/10 dark:border-slate-700/70 p-5 shadow-[0_16px_38px_-18px_rgba(10,23,32,0.12)]">
+              <div className="rounded-[24px] bg-white/90 dark:bg-[#0B1E2E]/90 backdrop-blur-md border border-[#16B8A6]/20 dark:border-teal-700/40 p-5 shadow-[0_16px_38px_-18px_rgba(13,148,136,0.18)]">
                 <div className="grid grid-cols-3 gap-3 text-center">
-                  <div className="rounded-2xl bg-[#FCFBF7] dark:bg-slate-800/70 border border-[#0A1720]/6 dark:border-slate-700 py-3 px-2">
-                    <div className="text-xl font-extrabold text-[#0A1720] dark:text-white">
+                  <div className="rounded-2xl bg-[#E0F2FE] dark:bg-sky-950/55 border border-[#7DD3FC]/80 dark:border-sky-700/45 py-3 px-2">
+                    <div className="text-xl font-extrabold text-[#0284C7] dark:text-[#7DD3FC]">
                       {categories.length}
                     </div>
-                    <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mt-0.5">
+                    <div className="text-[11px] font-semibold text-[#0369A1] dark:text-sky-300/85 mt-0.5">
                       Categories
                     </div>
                   </div>
-                  <div className="rounded-2xl bg-[#FCFBF7] dark:bg-slate-800/70 border border-[#0A1720]/6 dark:border-slate-700 py-3 px-2">
-                    <div className="text-xl font-extrabold text-[#0D9488]">
+                  <div className="rounded-2xl bg-[#D1FAE5] dark:bg-emerald-950/55 border border-[#6EE7B7]/70 dark:border-emerald-700/45 py-3 px-2">
+                    <div className="text-xl font-extrabold text-[#059669] dark:text-[#6EE7B7]">
                       {tests.length}
                     </div>
-                    <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mt-0.5">
+                    <div className="text-[11px] font-semibold text-[#047857] dark:text-emerald-300/85 mt-0.5">
                       Test Panels
                     </div>
                   </div>
-                  <div className="rounded-2xl bg-[#0A1720] dark:bg-teal-500/15 text-white py-3 px-2">
-                    <div className="text-xl font-extrabold text-[#16B8A6]">
+                  <div className="rounded-2xl bg-[#0D9488] dark:bg-[#14B8A6] py-3 px-2 text-white shadow-[0_10px_22px_-12px_rgba(13,148,136,0.7)]">
+                    <div className="text-xl font-extrabold text-white dark:text-[#06241F]">
                       {selectedTestIds.length}
                     </div>
-                    <div className="text-[11px] font-semibold text-slate-300 dark:text-teal-200 mt-0.5">
+                    <div className="text-[11px] font-semibold text-white/90 dark:text-[#06241F]/80 mt-0.5">
                       Selected
                     </div>
                   </div>
@@ -309,7 +309,7 @@ export default function HealthTestingSection({ onNavigate }) {
                   <div
                     role="group"
                     aria-label="Filter displayed tests"
-                    className="flex items-center gap-1.5 p-1 rounded-full bg-[#F7F3EB] dark:bg-slate-800/80 shrink-0 overflow-x-auto"
+                    className="flex shrink-0 items-center gap-1.5 overflow-x-auto rounded-full bg-[#F7F3EB] p-1 [scrollbar-width:none] [-ms-overflow-style:none] dark:bg-slate-800/80 [&::-webkit-scrollbar]:hidden"
                   >
                     {TEST_FILTER_MODES.map((mode) => {
                       const active = testFilterMode === mode.id;

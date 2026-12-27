@@ -2,6 +2,7 @@ export const JOURNEY_STEPS = [
   {
     id: 'schedule',
     number: '01',
+    icon: 'calendar',
     category: 'PERSONALIZED TESTING',
     title: 'Schedule Your Test',
     shortLabel: 'Schedule',
@@ -17,6 +18,7 @@ export const JOURNEY_STEPS = [
   {
     id: 'insights',
     number: '02',
+    icon: 'refresh',
     category: 'REVIEW YOUR RESULTS',
     title: 'Get Your Insights',
     shortLabel: 'Insights',
@@ -32,6 +34,7 @@ export const JOURNEY_STEPS = [
   {
     id: 'action',
     number: '03',
+    icon: 'clipboard',
     category: 'PERSONALIZED ACTION PLAN',
     title: 'Take Action',
     shortLabel: 'Action',
@@ -47,6 +50,7 @@ export const JOURNEY_STEPS = [
   {
     id: 'track',
     number: '04',
+    icon: 'trend',
     category: 'MONITORING CHANGES',
     title: 'Track Your Progress',
     shortLabel: 'Progress',

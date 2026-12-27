@@ -14,7 +14,7 @@ export default function StickyBookingBar({
 
   return (
     <div
-      className="sticky bottom-3 sm:bottom-5 z-30 mt-10 pointer-events-none"
+      className="sticky bottom-3 sm:bottom-5 z-30 mt-6 sm:mt-8 pointer-events-none"
       role="region"
       aria-label="Selected health tests booking summary"
       aria-live="polite"

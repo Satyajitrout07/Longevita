@@ -20,7 +20,7 @@ function HeroPortrait({ gradientId = 'organic-gradient' }) {
       />
       
       <svg 
-        className="absolute -top-10 -right-6 w-[420px] h-[420px] pointer-events-none -z-10 opacity-70 dark:opacity-40"
+        className="pointer-events-none absolute -right-4 -top-8 -z-10 h-[240px] w-[240px] opacity-70 dark:opacity-40 sm:-right-6 sm:-top-10 sm:h-[420px] sm:w-[420px]"
         viewBox="0 0 400 400" 
         fill="none" 
         xmlns="http://www.w3.org/2000/svg"
@@ -100,7 +100,7 @@ export default function Hero({ onNavigate }) {
   return (
     <section
       id="home"
-      className="relative overflow-x-clip pt-6 pb-20 lg:pt-10 lg:pb-24 transition-colors duration-300"
+      className="relative overflow-x-clip scroll-mt-20 pt-4 pb-12 sm:pt-6 sm:pb-16 lg:pt-8 lg:pb-20 transition-colors duration-300"
     >
       {/* Background ambient teal & mint watercolor gradients */}
       <div 
@@ -113,20 +113,19 @@ export default function Hero({ onNavigate }) {
       />
 
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-8">
           
           {/* Left Column: Hero Content */}
           <div className="hero-fade-up z-10 flex flex-col items-start pt-2 lg:col-span-6 xl:col-span-6 lg:pt-4">
             
             {/* Pill Tag / Category Badge */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EDFAF5] dark:bg-emerald-950/60 border border-[#A7F3D0] dark:border-emerald-800/70 text-[#047857] dark:text-emerald-300 text-[11px] sm:text-[11.5px] font-bold tracking-[0.06em] uppercase mb-6 sm:mb-7 shadow-xs">
-              PREVENTIVE HEALTH FOR A HEALTHIER TOMORROW
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EDFAF5] dark:bg-emerald-950/60 border border-[#A7F3D0] dark:border-emerald-800/70 text-[#047857] dark:text-emerald-300 text-[11px] sm:text-[11.5px] font-bold tracking-[0.06em] uppercase mb-5 sm:mb-7 shadow-xs">
+              <span className="sm:hidden">Preventive health</span>
+              <span className="hidden sm:inline">Preventive health for a healthier tomorrow</span>
             </div>
 
-            {/* Main Headline — 30px on tablet/mobile, unchanged on desktop */}
-            <h1 className="text-[30px] lg:text-[60px] xl:text-[64px] font-extrabold text-[#0A1C2A] dark:text-white tracking-[-0.03em] leading-[1.12] mb-5 sm:mb-6 text-balance transition-colors duration-200">
-              Live healthier <br />
-              for a longer tomorrow
+            <h1 className="text-[28px] sm:text-[36px] lg:text-[56px] xl:text-[64px] font-extrabold text-[#0A1C2A] dark:text-white tracking-[-0.03em] leading-[1.12] mb-4 sm:mb-6 text-balance transition-colors duration-200">
+              Live healthier for a longer tomorrow
             </h1>
 
             {/* Subtitle */}
@@ -135,7 +134,7 @@ export default function Hero({ onNavigate }) {
             </p>
 
             {/* Tablet / mobile portrait — sits above Explore Plans */}
-            <div className="mb-8 w-full lg:hidden">
+            <div className="mb-6 w-full lg:hidden">
               <HeroPortrait gradientId="organic-gradient-mobile" />
               <div className="mx-auto mt-4 grid w-full max-w-[420px] grid-cols-1 gap-3">
                 <div className="glass-card rounded-[22px] px-5 py-4">
@@ -165,7 +164,7 @@ export default function Hero({ onNavigate }) {
             </div>
 
             {/* Explore Plans CTA Button */}
-            <div className="mb-14 sm:mb-16">
+            <div className="mb-8 sm:mb-12">
               <button
                 type="button"
                 onClick={() => onNavigate && onNavigate('signup')}
@@ -177,18 +176,18 @@ export default function Hero({ onNavigate }) {
             </div>
 
             {/* Bottom 3 Feature Pillars */}
-            <div className="grid grid-cols-3 gap-4 sm:gap-8 pt-4 w-full max-w-[500px]">
+            <div className="grid grid-cols-3 gap-2 sm:gap-8 pt-2 w-full max-w-[500px]">
               {features.map((feat) => {
                 const IconComponent = feat.icon;
                 return (
                   <div key={feat.title} className="flex flex-col items-start group cursor-pointer">
-                    <div className={`w-12 h-12 rounded-full ${feat.bg} flex items-center justify-center ${feat.iconColor} mb-3.5 shadow-xs transition-all duration-300 ease-out group-hover:-translate-y-1 group-hover:scale-110 group-hover:rotate-6 group-hover:shadow-lg motion-reduce:transform-none motion-reduce:group-hover:translate-y-0 motion-reduce:group-hover:scale-100 motion-reduce:group-hover:rotate-0`}>
+                    <div className={`w-10 h-10 sm:w-12 sm:h-12 rounded-full ${feat.bg} flex items-center justify-center ${feat.iconColor} mb-2 sm:mb-3.5 shadow-xs transition-all duration-300 ease-out group-hover:-translate-y-1 group-hover:scale-110 group-hover:rotate-6 group-hover:shadow-lg motion-reduce:transform-none motion-reduce:group-hover:translate-y-0 motion-reduce:group-hover:scale-100 motion-reduce:group-hover:rotate-0`}>
                       <IconComponent className="w-5 h-5 stroke-[2.2] transition-transform duration-300 ease-out group-hover:scale-110 motion-reduce:group-hover:scale-100" />
                     </div>
-                    <span className="text-[15px] font-bold text-[#0A1C2A] dark:text-white tracking-[-0.01em] leading-tight transition-colors duration-200 group-hover:text-teal-700 dark:group-hover:text-teal-300">
+                    <span className="text-[13px] sm:text-[15px] font-bold text-[#0A1C2A] dark:text-white tracking-[-0.01em] leading-tight transition-colors duration-200 group-hover:text-teal-700 dark:group-hover:text-teal-300">
                       {feat.title}
                     </span>
-                    <span className="text-[13.5px] font-medium text-slate-500 dark:text-slate-400 leading-tight mt-1 transition-colors duration-200">
+                    <span className="text-[12px] sm:text-[13.5px] font-medium text-slate-500 dark:text-slate-400 leading-tight mt-1 transition-colors duration-200">
                       {feat.subtitle}
                     </span>
                   </div>

@@ -13,6 +13,8 @@ const navLinks = [
   { name: "Home", href: "#home", page: "landing" },
   { name: "How it works", href: "#how-it-works" },
   { name: "About", href: "#about" },
+  { name: "Our Team", href: "/our-team", page: "team" },
+  { name: "Blog", href: "/blog", page: "blog" },
   { name: "Health Tests", href: "#health-tests", hasDropdown: true },
   { name: "Plans", href: "#plans" },
 ];
@@ -101,9 +103,12 @@ export default function Navbar({
 
   // Navigation handler
   const handleNavigation = (event, link) => {
+    event.preventDefault();
+
     if (link.page) {
-      event.preventDefault();
       onNavigate?.(link.page);
+    } else if (link.href) {
+      onNavigate?.("landing", { section: link.href });
     }
 
     setActiveLink(link.name);
@@ -191,7 +196,7 @@ export default function Navbar({
     <header
       className={`sticky top-0 z-[100] w-full border-b transition-all duration-300 ease-in-out ${navbarClasses}`}
     >
-      <div className="mx-auto flex h-[76px] max-w-[1600px] items-center justify-between gap-4 px-5 sm:px-8 lg:h-[88px] lg:px-10">
+      <div className="mx-auto flex h-[64px] max-w-[1600px] items-center justify-between gap-4 px-4 sm:h-[76px] sm:px-8 lg:h-[88px] lg:px-10">
 
         {/* LOGO */}
         <a
@@ -229,7 +234,7 @@ export default function Navbar({
         {/* DESKTOP NAVIGATION */}
         <nav
           aria-label="Main navigation"
-          className="hidden min-w-0 flex-1 items-center justify-center gap-4 lg:flex xl:gap-6 2xl:gap-8"
+          className="hidden min-w-0 flex-1 items-center justify-center gap-2.5 lg:flex xl:gap-6 2xl:gap-8"
         >
           {navLinks.map((link) => {
             const isActive = activeLink === link.name;
@@ -298,13 +303,13 @@ export default function Navbar({
         </nav>
 
         {/* DESKTOP ACTION BUTTONS */}
-        <div className="hidden shrink-0 items-center gap-2.5 lg:flex xl:gap-3.5">
+        <div className="hidden shrink-0 items-center gap-2 lg:flex xl:gap-3.5">
 
           {/* LOGIN */}
           <button
             type="button"
             onClick={() => handleAction("login")}
-            className={`whitespace-nowrap rounded-full border px-5 py-3 text-sm font-semibold backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 xl:px-6 ${loginButtonClass}`}
+            className={`whitespace-nowrap rounded-full border px-4 py-2.5 text-sm font-semibold backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 xl:px-6 xl:py-3 ${loginButtonClass}`}
           >
             Log in
           </button>
@@ -313,13 +318,13 @@ export default function Navbar({
           <button
             type="button"
             onClick={() => handleAction("signup")}
-            className="group flex items-center gap-3 whitespace-nowrap rounded-full bg-[#10D6B4] px-5 py-3 text-sm font-bold text-[#05232D] shadow-lg shadow-teal-500/10 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#26E8C6] hover:shadow-teal-400/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 xl:px-6"
+            className="group flex items-center gap-2 whitespace-nowrap rounded-full bg-[#10D6B4] px-4 py-2.5 text-sm font-bold text-[#05232D] shadow-lg shadow-teal-500/10 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#26E8C6] hover:shadow-teal-400/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 xl:gap-3 xl:px-6 xl:py-3"
           >
             Get Started
 
             <ArrowRight
               size={19}
-              className="transition-transform duration-200 group-hover:translate-x-1"
+              className="hidden transition-transform duration-200 group-hover:translate-x-1 xl:block"
             />
           </button>
 

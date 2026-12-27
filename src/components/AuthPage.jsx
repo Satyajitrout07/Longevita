@@ -8,7 +8,7 @@ import {
   Sun,
   Moon,
 } from 'lucide-react';
-import authScenic from '../assets/auth-scenic.jpg';
+import authScenic from '../assets/auth-scenic.webp';
 
 export default function AuthPage({
   initialMode = 'signup',
