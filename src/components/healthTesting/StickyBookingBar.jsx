@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { ArrowRight, Trash2, X, ClipboardCheck } from 'lucide-react';
+import { formatInr } from '../../data/healthTestingData';
 
 export default function StickyBookingBar({
   selectedTests,
@@ -112,7 +113,7 @@ export default function StickyBookingBar({
                   count > 0 ? 'text-white' : 'text-slate-400'
                 }`}
               >
-                {count > 0 ? `$${totalPlaceholderPrice}*` : '—'}
+                {count > 0 ? `${formatInr(totalPlaceholderPrice)}*` : '—'}
               </div>
             </div>
 

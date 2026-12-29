@@ -51,7 +51,7 @@ export default function HowItWorks({ onNavigate }) {
               >
                 A smarter way to take control of your health.
               </h2>
-              <p className="max-w-md text-pretty text-[15px] leading-[1.65] text-slate-600 dark:text-slate-300/90 sm:text-[17px] lg:col-span-5 lg:justify-self-end lg:text-right">
+              <p className="max-w-md text-pretty text-[15px] leading-[1.65] text-slate-700 dark:text-slate-200 sm:text-[17px] lg:col-span-5 lg:justify-self-end lg:text-right">
                 Four connected steps, from personalized testing to clear insights, guided action and ongoing progress monitoring.
               </p>
             </div>

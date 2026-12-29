@@ -32,20 +32,26 @@ export default function Navbar({
   const [isScrolled, setIsScrolled] = useState(false);
   const testsDropdownRef = useRef(null);
 
-  // Sticky navbar scroll effect
+  // Sticky navbar scroll effect — rAF avoids forced reflow from layout reads after paint
   useEffect(() => {
-    const handleScroll = () => {
+    let frame = 0;
+
+    const updateScrolled = () => {
+      frame = 0;
       setIsScrolled(window.scrollY > 20);
     };
 
-    handleScroll();
+    const handleScroll = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(updateScrolled);
+    };
 
-    window.addEventListener("scroll", handleScroll, {
-      passive: true,
-    });
+    updateScrolled();
+    window.addEventListener("scroll", handleScroll, { passive: true });
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
+      if (frame) window.cancelAnimationFrame(frame);
     };
   }, []);
 
@@ -129,6 +135,7 @@ export default function Navbar({
     <>
       <a
         href="#health-tests"
+        role="menuitem"
         onClick={(event) =>
           handleNavigation(event, {
             name: "Health Tests",
@@ -147,6 +154,7 @@ export default function Navbar({
         <a
           key={category.id}
           href="#health-tests"
+          role="menuitem"
           onClick={(event) =>
             handleNavigation(event, {
               name: "Health Tests",
@@ -155,7 +163,7 @@ export default function Navbar({
           }
           className={`flex w-full px-4 py-2 text-left text-[13px] font-medium ${
             isDark
-              ? "text-white/80 hover:bg-white/5 hover:text-[#10D6B4]"
+              ? "text-slate-200 hover:bg-white/5 hover:text-[#10D6B4]"
               : "text-slate-700 hover:bg-slate-50 hover:text-teal-700"
           }`}
         >

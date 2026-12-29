@@ -9,9 +9,14 @@ import {
   ShieldCheck, 
   Sprout 
 } from 'lucide-react';
-import doctorAndChild from '../assets/Doctor and Child.png';
+import hero480Webp from '../assets/optimized/doctor-and-child-480.webp';
+import hero960Webp from '../assets/optimized/doctor-and-child-960.webp';
+import hero480Avif from '../assets/optimized/doctor-and-child-480.avif';
+import hero960Avif from '../assets/optimized/doctor-and-child-960.avif';
 
-function HeroPortrait({ gradientId = 'organic-gradient' }) {
+const HERO_SIZES = '(min-width: 1024px) 480px, (min-width: 640px) 420px, 360px';
+
+function HeroPortrait({ gradientId = 'organic-gradient', priority = false }) {
   return (
     <div className="relative w-full max-w-[540px] flex justify-center">
       <div 
@@ -53,13 +58,29 @@ function HeroPortrait({ gradientId = 'organic-gradient' }) {
       </svg>
 
       <div className="relative z-10 mx-auto w-full max-w-[360px] overflow-hidden rounded-3xl sm:max-w-[420px] lg:max-w-[480px]">
-        <img
-          src={doctorAndChild}
-          alt="Doctor smiling with a young child holding a teddy bear"
-          width={1201}
-          height={1309}
-          className="h-auto w-full select-none object-cover object-[center_18%] transition-transform duration-500 ease-out hover:scale-[1.02] motion-reduce:transform-none motion-reduce:hover:scale-100"
-        />
+        <picture>
+          <source
+            type="image/avif"
+            srcSet={`${hero480Avif} 480w, ${hero960Avif} 960w`}
+            sizes={HERO_SIZES}
+          />
+          <source
+            type="image/webp"
+            srcSet={`${hero480Webp} 480w, ${hero960Webp} 960w`}
+            sizes={HERO_SIZES}
+          />
+          <img
+            src={hero960Webp}
+            srcSet={`${hero480Webp} 480w, ${hero960Webp} 960w`}
+            sizes={HERO_SIZES}
+            alt="Doctor smiling with a young child holding a teddy bear"
+            width={480}
+            height={523}
+            decoding="async"
+            fetchPriority={priority ? 'high' : 'low'}
+            className="h-auto w-full select-none object-cover object-[center_18%] transition-transform duration-500 ease-out hover:scale-[1.02] motion-reduce:transform-none motion-reduce:hover:scale-100"
+          />
+        </picture>
       </div>
     </div>
   );
@@ -135,7 +156,7 @@ export default function Hero({ onNavigate }) {
 
             {/* Tablet / mobile portrait — sits above Explore Plans */}
             <div className="mb-6 w-full lg:hidden">
-              <HeroPortrait gradientId="organic-gradient-mobile" />
+              <HeroPortrait gradientId="organic-gradient-mobile" priority />
               <div className="mx-auto mt-4 grid w-full max-w-[420px] grid-cols-1 gap-3">
                 <div className="glass-card rounded-[22px] px-5 py-4">
                   <p className="text-[14px] font-medium leading-[1.4] tracking-[-0.01em] text-[#1E3A56] dark:text-teal-100">
@@ -198,7 +219,7 @@ export default function Hero({ onNavigate }) {
 
           {/* Right Column: desktop visual & floating cards */}
           <div className="hero-fade-up hero-fade-up-delay relative hidden lg:mt-0 lg:flex lg:col-span-6 lg:flex-col lg:items-center lg:justify-center xl:col-span-6">
-            <HeroPortrait gradientId="organic-gradient-desktop" />
+            <HeroPortrait gradientId="organic-gradient-desktop" priority />
 
               {/* Floating Card 1 — desktop only, sits on wall, not faces */}
               <div className="absolute top-4 right-1 z-20 hidden animate-float-gentle lg:block lg:-right-3 xl:right-0">

@@ -179,6 +179,51 @@ export default function HealthTestingSection({ onNavigate }) {
     }
   };
 
+  const statsFocus =
+    testFilterMode === 'selected'
+      ? 'selected'
+      : selectedCategoryId === 'all'
+        ? 'panels'
+        : 'categories';
+
+  const handleStatsFocus = (id) => {
+    if (id === 'categories') {
+      setTestFilterMode('all');
+      if (selectedCategoryId === 'all') {
+        setSelectedCategoryId(categories[0]?.id ?? HEALTH_CATEGORIES[0].id);
+      }
+      return;
+    }
+    if (id === 'panels') {
+      setSelectedCategoryId('all');
+      setTestFilterMode('all');
+      return;
+    }
+    setSelectedCategoryId('all');
+    setTestFilterMode('selected');
+  };
+
+  const statCardClass = (id) =>
+    `rounded-2xl py-3 px-2 border text-center transition-colors duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#16B8A6] focus-visible:ring-offset-2 ${
+      statsFocus === id
+        ? 'bg-[#14B8A6] border-[#0D9488] shadow-[0_10px_22px_-12px_rgba(20,184,166,0.7)]'
+        : 'bg-[#F0FDFA] border-[#16B8A6]/35 hover:border-[#14B8A6]/70 dark:bg-[#0B1E2E] dark:border-[#16B8A6]/30 dark:hover:border-[#14B8A6]/55'
+    }`;
+
+  const statValueClass = (id) =>
+    `text-xl font-extrabold ${
+      statsFocus === id
+        ? 'text-white dark:text-[#06241F]'
+        : 'text-[#0A1720] dark:text-[#99F6E4]'
+    }`;
+
+  const statLabelClass = (id) =>
+    `text-[11px] font-semibold mt-0.5 ${
+      statsFocus === id
+        ? 'text-white/90 dark:text-[#06241F]/80'
+        : 'text-slate-600 dark:text-slate-300'
+    }`;
+
   return (
     <MotionConfig reducedMotion="user">
       <section
@@ -227,31 +272,38 @@ export default function HealthTestingSection({ onNavigate }) {
             {/* Editorial Highlights Card */}
             <div className="lg:col-span-4">
               <div className="rounded-[24px] bg-white/90 dark:bg-[#0B1E2E]/90 backdrop-blur-md border border-[#16B8A6]/20 dark:border-teal-700/40 p-5 shadow-[0_16px_38px_-18px_rgba(13,148,136,0.18)]">
-                <div className="grid grid-cols-3 gap-3 text-center">
-                  <div className="rounded-2xl bg-[#E0F2FE] dark:bg-sky-950/55 border border-[#7DD3FC]/80 dark:border-sky-700/45 py-3 px-2">
-                    <div className="text-xl font-extrabold text-[#0284C7] dark:text-[#7DD3FC]">
-                      {categories.length}
-                    </div>
-                    <div className="text-[11px] font-semibold text-[#0369A1] dark:text-sky-300/85 mt-0.5">
-                      Categories
-                    </div>
-                  </div>
-                  <div className="rounded-2xl bg-[#D1FAE5] dark:bg-emerald-950/55 border border-[#6EE7B7]/70 dark:border-emerald-700/45 py-3 px-2">
-                    <div className="text-xl font-extrabold text-[#059669] dark:text-[#6EE7B7]">
-                      {tests.length}
-                    </div>
-                    <div className="text-[11px] font-semibold text-[#047857] dark:text-emerald-300/85 mt-0.5">
-                      Test Panels
-                    </div>
-                  </div>
-                  <div className="rounded-2xl bg-[#0D9488] dark:bg-[#14B8A6] py-3 px-2 text-white shadow-[0_10px_22px_-12px_rgba(13,148,136,0.7)]">
-                    <div className="text-xl font-extrabold text-white dark:text-[#06241F]">
-                      {selectedTestIds.length}
-                    </div>
-                    <div className="text-[11px] font-semibold text-white/90 dark:text-[#06241F]/80 mt-0.5">
-                      Selected
-                    </div>
-                  </div>
+                <div
+                  role="group"
+                  aria-label="Health testing overview filters"
+                  className="grid grid-cols-3 gap-3 text-center"
+                >
+                  <button
+                    type="button"
+                    aria-pressed={statsFocus === 'categories'}
+                    onClick={() => handleStatsFocus('categories')}
+                    className={statCardClass('categories')}
+                  >
+                    <div className={statValueClass('categories')}>{categories.length}</div>
+                    <div className={statLabelClass('categories')}>Categories</div>
+                  </button>
+                  <button
+                    type="button"
+                    aria-pressed={statsFocus === 'panels'}
+                    onClick={() => handleStatsFocus('panels')}
+                    className={statCardClass('panels')}
+                  >
+                    <div className={statValueClass('panels')}>{tests.length}</div>
+                    <div className={statLabelClass('panels')}>Test Panels</div>
+                  </button>
+                  <button
+                    type="button"
+                    aria-pressed={statsFocus === 'selected'}
+                    onClick={() => handleStatsFocus('selected')}
+                    className={statCardClass('selected')}
+                  >
+                    <div className={statValueClass('selected')}>{selectedTestIds.length}</div>
+                    <div className={statLabelClass('selected')}>Selected</div>
+                  </button>
                 </div>
                 <p className="text-[11.5px] text-slate-500 dark:text-slate-400 mt-3 text-center">
                   Illustrative panels & biomarkers for exploring preventive options.
@@ -319,10 +371,10 @@ export default function HealthTestingSection({ onNavigate }) {
                           type="button"
                           onClick={() => setTestFilterMode(mode.id)}
                           aria-pressed={active}
-                          className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#16B8A6] ${
+                          className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#16B8A6] ${
                             active
-                              ? 'bg-[#0A1720] dark:bg-teal-500 dark:text-[#06131D] text-white shadow-xs'
-                              : 'text-slate-600 dark:text-slate-300 hover:text-[#0A1720] dark:hover:text-white'
+                              ? 'bg-[#0D9488] text-white shadow-xs dark:bg-[#14B8A6] dark:text-[#06241F]'
+                              : 'text-[#0A1720] hover:bg-[#D1FAE5] dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-700/80'
                           }`}
                         >
                           {mode.id === 'popular' && (
