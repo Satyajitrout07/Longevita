@@ -192,7 +192,7 @@ export default function Footer({ onNavigate }) {
           </p>
           <div className="flex shrink-0 items-center gap-5">
             <a
-              href="https://www.instagram.com/longevitahealth"
+              href="https://www.instagram.com/longevita.technology/"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"
@@ -205,7 +205,7 @@ export default function Footer({ onNavigate }) {
               </span>
             </a>
             <a
-              href="https://www.linkedin.com/company/longevita-health"
+              href="https://www.linkedin.com/in/longe-vita-048262459/"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
@@ -218,7 +218,7 @@ export default function Footer({ onNavigate }) {
               </span>
             </a>
             <a
-              href="https://x.com/longevitahealth"
+              href="https://x.com/longevitatechno"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="X (Twitter)"
