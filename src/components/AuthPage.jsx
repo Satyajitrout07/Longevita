@@ -5,16 +5,27 @@ import {
   EyeOff,
   ArrowLeft,
   Check,
-  Sun,
-  Moon,
 } from 'lucide-react';
-import authScenic from '../assets/auth-scenic.webp';
+import authLoginPhoto from '../assets/auth-login.webp';
+import authSignupPhoto from '../assets/auth-signup.webp';
+import {
+  AUTH_LIMITS,
+  digitsOnly,
+  getPasswordStrength,
+  validateAuthForm,
+  validateField,
+} from '../utils/authValidation';
+
+const inputClass = (hasError) =>
+  `w-full px-4 py-3 rounded-xl border text-[14.5px] text-slate-900 dark:text-white bg-white dark:bg-slate-800/90 focus:outline-none focus:ring-2 transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500 ${
+    hasError
+      ? 'border-red-400 dark:border-red-500/80 focus:border-red-500 focus:ring-red-500/15'
+      : 'border-slate-200 dark:border-slate-700 focus:border-teal-600 dark:focus:border-teal-400 focus:ring-teal-500/10'
+  }`;
 
 export default function AuthPage({
   initialMode = 'signup',
   onNavigate,
-  isDark,
-  toggleDarkMode,
 }) {
   const [mode, setMode] = useState(initialMode);
   const [showPassword, setShowPassword] = useState(false);
@@ -33,29 +44,88 @@ export default function AuthPage({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
+  const [fieldErrors, setFieldErrors] = useState({});
+  const [touched, setTouched] = useState({});
+
+  const passwordStrength = mode === 'signup' ? getPasswordStrength(formData.password) : { label: '', level: 0 };
+
+  const showFieldError = (name) => Boolean(touched[name] && fieldErrors[name]);
 
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
+    const { name } = e.target;
+    let { value } = e.target;
+
+    if (name === 'mobile') {
+      value = digitsOnly(value);
+    } else if (name === 'email') {
+      value = value.slice(0, AUTH_LIMITS.email);
+    } else if (name === 'fullName') {
+      value = value.slice(0, AUTH_LIMITS.fullNameMax);
+    } else if (name === 'password') {
+      value = value.slice(0, AUTH_LIMITS.passwordMax);
+    }
+
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
 
     if (error) setError('');
+
+    if (touched[name]) {
+      setFieldErrors((prev) => ({
+        ...prev,
+        [name]: validateField(mode, name, value),
+      }));
+    }
+  };
+
+  const handleBlur = (e) => {
+    const { name } = e.target;
+    let { value } = e.target;
+
+    if (name === 'email' || name === 'fullName') {
+      value = value.trim();
+      setFormData((prev) => ({ ...prev, [name]: value }));
+    }
+
+    setTouched((prev) => ({ ...prev, [name]: true }));
+    setFieldErrors((prev) => ({
+      ...prev,
+      [name]: validateField(mode, name, value),
+    }));
+  };
+
+  const resetFieldValidation = () => {
+    setFieldErrors({});
+    setTouched({});
+    setError('');
+    setSuccess('');
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    if (loading) return;
+
     setError('');
     setSuccess('');
 
-    if (mode === 'signup' && !agreedToTerms) {
-      setError('Please accept the Terms of Service and Privacy Policy.');
+    const nextTouched =
+      mode === 'signup'
+        ? { fullName: true, email: true, mobile: true, password: true }
+        : { email: true, password: true };
+    setTouched((prev) => ({ ...prev, ...nextTouched }));
+
+    const nextErrors = validateAuthForm(mode, formData);
+    setFieldErrors(nextErrors);
+
+    if (Object.keys(nextErrors).length > 0) {
       return;
     }
 
-    if (mode === 'signup' && formData.password.length < 12) {
-      setError('Password must contain at least 12 characters.');
+    if (mode === 'signup' && !agreedToTerms) {
+      setError('Please accept the Terms of Service and Privacy Policy.');
       return;
     }
 
@@ -115,19 +185,27 @@ export default function AuthPage({
         <div className="lg:col-span-6 p-7 sm:p-10 lg:p-12 flex flex-col justify-between">
 
           <div>
+            <button
+              type="button"
+              onClick={() => onNavigate('landing')}
+              aria-label="Back to home"
+              title="Back to home"
+              className="mb-6 inline-flex items-center gap-2 rounded-lg px-2 py-2 -ml-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-[#0A1C2A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
+            >
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              <span>Back to home</span>
+            </button>
+
             {/* Top Bar */}
-            <div className="flex items-center justify-between mb-8">
-              <button
-                type="button"
-                onClick={() => onNavigate('landing')}
-                className="flex items-center gap-2.5 group focus:outline-none"
-              >
-                <div className="w-9 h-9 relative flex items-center justify-center">
+            <div className="mb-8 flex items-center">
+              <div className="flex items-center gap-2.5">
+                <div className="relative flex h-9 w-9 items-center justify-center">
                   <svg
                     viewBox="0 0 36 36"
                     fill="none"
                     xmlns="http://www.w3.org/2000/svg"
-                    className="w-8 h-8 transform group-hover:scale-105 transition-transform duration-200"
+                    className="h-8 w-8"
+                    aria-hidden="true"
                   >
                     <path
                       d="M17 31C16 23 9.5 13 4 8C7.5 7.5 15.5 12 17.5 20C18.5 25 18 29 17 31Z"
@@ -140,36 +218,9 @@ export default function AuthPage({
                   </svg>
                 </div>
 
-                <span className="text-[23px] font-bold tracking-[-0.03em] text-[#0A1C2A] dark:text-white transition-colors duration-200">
+                <span className="text-[23px] font-bold tracking-[-0.03em] text-[#0A1C2A] transition-colors duration-200 dark:text-white">
                   Longevita
                 </span>
-              </button>
-
-              <div className="flex items-center gap-2">
-                {toggleDarkMode && (
-                  <button
-                    type="button"
-                    onClick={toggleDarkMode}
-                    className="w-9 h-9 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-                    aria-label="Toggle dark mode"
-                    title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-                  >
-                    {isDark ? (
-                      <Sun className="w-4 h-4 text-amber-400" />
-                    ) : (
-                      <Moon className="w-4 h-4 text-slate-700" />
-                    )}
-                  </button>
-                )}
-
-                <button
-                  type="button"
-                  onClick={() => onNavigate('landing')}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white transition-colors py-1.5 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"
-                >
-                  <ArrowLeft className="w-3.5 h-3.5" />
-                  <span>Home</span>
-                </button>
               </div>
             </div>
 
@@ -187,7 +238,7 @@ export default function AuthPage({
             </div>
 
             {/* Form */}
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form onSubmit={handleSubmit} className="space-y-4" noValidate>
 
               {/* Error Message */}
               {error && (
@@ -212,24 +263,43 @@ export default function AuthPage({
               {/* Full Name */}
               {mode === 'signup' && (
                 <div>
-                  <label
-                    htmlFor="fullName"
-                    className="block text-[13.5px] font-medium text-slate-700 dark:text-slate-300 mb-1.5"
-                  >
-                    Full name
-                  </label>
+                  <div className="mb-1.5 flex items-center justify-between">
+                    <label
+                      htmlFor="fullName"
+                      className="block text-[13.5px] font-medium text-slate-700 dark:text-slate-300"
+                    >
+                      Full name
+                    </label>
+                    <span
+                      className={`text-[11.5px] tabular-nums ${
+                        formData.fullName.length >= AUTH_LIMITS.fullNameMax
+                          ? 'font-medium text-red-500'
+                          : 'text-slate-400'
+                      }`}
+                    >
+                      {formData.fullName.length}/{AUTH_LIMITS.fullNameMax}
+                    </span>
+                  </div>
 
                   <input
                     type="text"
                     id="fullName"
                     name="fullName"
                     autoComplete="name"
-                    required
+                    maxLength={AUTH_LIMITS.fullNameMax}
                     value={formData.fullName}
                     onChange={handleChange}
-                    placeholder="Priya Sharma"
-                    className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/90 text-slate-900 dark:text-white text-[14.5px] focus:outline-none focus:border-teal-600 dark:focus:border-teal-400 focus:ring-2 focus:ring-teal-500/10 transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500"
+                    onBlur={handleBlur}
+                    placeholder="Enter your full name"
+                    aria-invalid={showFieldError('fullName')}
+                    aria-describedby={showFieldError('fullName') ? 'fullName-error' : undefined}
+                    className={inputClass(showFieldError('fullName'))}
                   />
+                  {showFieldError('fullName') && (
+                    <p id="fullName-error" role="alert" className="mt-1.5 text-[12.5px] leading-snug text-red-600 dark:text-red-400">
+                      {fieldErrors.fullName}
+                    </p>
+                  )}
                 </div>
               )}
 
@@ -239,7 +309,7 @@ export default function AuthPage({
                   htmlFor="email"
                   className="block text-[13.5px] font-medium text-slate-700 dark:text-slate-300 mb-1.5"
                 >
-                  Email
+                  {mode === 'signup' ? 'Email address' : 'Email'}
                 </label>
 
                 <input
@@ -247,12 +317,25 @@ export default function AuthPage({
                   id="email"
                   name="email"
                   autoComplete="username"
-                  required
+                  inputMode="email"
+                  maxLength={AUTH_LIMITS.email}
                   value={formData.email}
                   onChange={handleChange}
-                  placeholder="priya@gmail.com"
-                  className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/90 text-slate-900 dark:text-white text-[14.5px] focus:outline-none focus:border-teal-600 dark:focus:border-teal-400 focus:ring-2 focus:ring-teal-500/10 transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500"
+                  onBlur={handleBlur}
+                  placeholder={
+                    mode === 'signup'
+                      ? 'Enter your email address'
+                      : 'Enter your registered email address'
+                  }
+                  aria-invalid={showFieldError('email')}
+                  aria-describedby={showFieldError('email') ? 'email-error' : undefined}
+                  className={inputClass(showFieldError('email'))}
                 />
+                {showFieldError('email') && (
+                  <p id="email-error" role="alert" className="mt-1.5 text-[12.5px] leading-snug text-red-600 dark:text-red-400">
+                    {fieldErrors.email}
+                  </p>
+                )}
               </div>
 
               {/* Mobile Number */}
@@ -265,7 +348,13 @@ export default function AuthPage({
                     Mobile number
                   </label>
 
-                  <div className="flex items-center px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 focus-within:border-teal-600 dark:focus-within:border-teal-400 focus-within:ring-2 focus-within:ring-teal-500/10 transition-all bg-white dark:bg-slate-800/90">
+                  <div
+                    className={`flex items-center px-3.5 py-2.5 rounded-xl border transition-all bg-white dark:bg-slate-800/90 ${
+                      showFieldError('mobile')
+                        ? 'border-red-400 dark:border-red-500/80 focus-within:border-red-500 focus-within:ring-2 focus-within:ring-red-500/15'
+                        : 'border-slate-200 dark:border-slate-700 focus-within:border-teal-600 dark:focus-within:border-teal-400 focus-within:ring-2 focus-within:ring-teal-500/10'
+                    }`}
+                  >
 
                     {/* India Flag */}
                     <div className="flex items-center gap-2 pr-3 border-r border-slate-200 dark:border-slate-700 shrink-0">
@@ -297,15 +386,24 @@ export default function AuthPage({
                       type="tel"
                       id="mobile"
                       name="mobile"
-                      inputMode="tel"
+                      inputMode="numeric"
                       autoComplete="tel-national"
-                      required
+                      maxLength={AUTH_LIMITS.mobileDigits}
+                      pattern="[6-9][0-9]{9}"
                       value={formData.mobile}
                       onChange={handleChange}
-                      placeholder="98765 43210"
+                      onBlur={handleBlur}
+                      placeholder="Enter your mobile number"
+                      aria-invalid={showFieldError('mobile')}
+                      aria-describedby={showFieldError('mobile') ? 'mobile-error' : undefined}
                       className="w-full pl-3.5 py-0.5 bg-transparent text-slate-900 dark:text-white text-[14.5px] focus:outline-none placeholder:text-slate-400 dark:placeholder:text-slate-500"
                     />
                   </div>
+                  {showFieldError('mobile') && (
+                    <p id="mobile-error" role="alert" className="mt-1.5 text-[12.5px] leading-snug text-red-600 dark:text-red-400">
+                      {fieldErrors.mobile}
+                    </p>
+                  )}
                 </div>
               )}
 
@@ -341,11 +439,25 @@ export default function AuthPage({
                     autoComplete={
                       mode === 'signup' ? 'new-password' : 'current-password'
                     }
-                    required
+                    maxLength={AUTH_LIMITS.passwordMax}
                     value={formData.password}
                     onChange={handleChange}
-                    placeholder="••••••••"
-                    className="w-full px-4 py-3 pr-11 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/90 text-slate-900 dark:text-white text-[14.5px] focus:outline-none focus:border-teal-600 dark:focus:border-teal-400 focus:ring-2 focus:ring-teal-500/10 transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500"
+                    onBlur={handleBlur}
+                    placeholder={
+                      mode === 'signup'
+                        ? 'Create a password'
+                        : 'Enter your password'
+                    }
+                    aria-invalid={showFieldError('password')}
+                    aria-describedby={
+                      [
+                        showFieldError('password') ? 'password-error' : null,
+                        mode === 'signup' && formData.password ? 'password-strength' : null,
+                      ]
+                        .filter(Boolean)
+                        .join(' ') || undefined
+                    }
+                    className={`${inputClass(showFieldError('password'))} pr-11`}
                   />
 
                   <button
@@ -361,6 +473,42 @@ export default function AuthPage({
                     )}
                   </button>
                 </div>
+                {showFieldError('password') && (
+                  <p id="password-error" role="alert" className="mt-1.5 text-[12.5px] leading-snug text-red-600 dark:text-red-400">
+                    {fieldErrors.password}
+                  </p>
+                )}
+                {mode === 'signup' && formData.password ? (
+                  <div id="password-strength" className="mt-2">
+                    <div className="flex gap-1" aria-hidden="true">
+                      {[1, 2, 3].map((bar) => (
+                        <span
+                          key={bar}
+                          className={`h-1 flex-1 rounded-full transition-colors ${
+                            passwordStrength.level >= bar
+                              ? passwordStrength.level === 1
+                                ? 'bg-red-400'
+                                : passwordStrength.level === 2
+                                  ? 'bg-amber-400'
+                                  : 'bg-teal-500'
+                              : 'bg-slate-200 dark:bg-slate-700'
+                          }`}
+                        />
+                      ))}
+                    </div>
+                    <p
+                      className={`mt-1.5 text-[12px] font-medium ${
+                        passwordStrength.level === 1
+                          ? 'text-red-600 dark:text-red-400'
+                          : passwordStrength.level === 2
+                            ? 'text-amber-600 dark:text-amber-400'
+                            : 'text-teal-700 dark:text-teal-400'
+                      }`}
+                    >
+                      Password strength: {passwordStrength.label}
+                    </p>
+                  </div>
+                ) : null}
               </div>
 
               {/* Terms and Remember Me */}
@@ -456,8 +604,7 @@ export default function AuthPage({
                 <button
                   type="button"
                   onClick={() => {
-                    setError('');
-                    setSuccess('');
+                    resetFieldValidation();
                     setMode('login');
                   }}
                   className="text-blue-600 dark:text-blue-400 font-semibold hover:underline ml-1 focus:outline-none cursor-pointer"
@@ -471,8 +618,7 @@ export default function AuthPage({
                 <button
                   type="button"
                   onClick={() => {
-                    setError('');
-                    setSuccess('');
+                    resetFieldValidation();
                     setMode('signup');
                   }}
                   className="text-blue-600 dark:text-blue-400 font-semibold hover:underline ml-1 focus:outline-none cursor-pointer"
@@ -484,33 +630,34 @@ export default function AuthPage({
           </div>
         </div>
 
-        {/* Right Side: Scenic Hero Image */}
-        <div className="lg:col-span-6 relative hidden lg:block overflow-hidden bg-slate-900">
-
+        {/* Right Side: Healthcare photograph */}
+        <div className="relative hidden overflow-hidden bg-[#E8F4F2] lg:col-span-6 lg:block">
           <img
-            src={authScenic}
-            alt="Woman sitting on rock overlooking lake and mountains"
-            className="absolute inset-0 w-full h-full object-cover object-center select-none"
+            src={mode === 'signup' ? authSignupPhoto : authLoginPhoto}
+            alt={
+              mode === 'signup'
+                ? 'Doctor discussing preventive health guidance with a patient in a modern clinic'
+                : 'Doctor reviewing medical information with a patient during a consultation'
+            }
+            className="absolute inset-0 h-full w-full object-cover object-[center_28%] select-none"
           />
 
-          <div className="absolute inset-0 bg-gradient-to-b from-white/30 via-transparent to-black/40 pointer-events-none" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A1C2A]/55 via-transparent to-[#0A1C2A]/10" />
 
-          <div className="relative z-10 h-full p-10 xl:p-12 flex flex-col justify-between">
-
+          <div className="relative z-10 flex h-full flex-col justify-between p-10 xl:p-12">
             <div>
-              <h2 className="text-[34px] xl:text-[38px] font-extrabold text-[#0A1C2A] leading-[1.18] tracking-[-0.03em] max-w-sm">
+              <h2 className="max-w-sm text-[34px] font-extrabold leading-[1.18] tracking-[-0.03em] text-white xl:text-[38px]">
                 Proactive care <br />
                 today for a <br />
                 healthier tomorrow.
               </h2>
             </div>
 
-            <div className="flex items-start gap-3 bg-black/30 backdrop-blur-md rounded-2xl px-5 py-4 border border-white/20 max-w-[320px]">
-              <div className="text-white/90 text-2xl font-serif leading-none mt-0.5">
+            <div className="flex max-w-[320px] items-start gap-3 rounded-2xl border border-white/20 bg-black/30 px-5 py-4 backdrop-blur-md">
+              <div className="mt-0.5 font-serif text-2xl leading-none text-white/90">
                 “
               </div>
-
-              <p className="text-[15px] font-medium text-white/95 leading-snug">
+              <p className="text-[15px] font-medium leading-snug text-white/95">
                 Health is a journey <br />
                 not a destination.
               </p>

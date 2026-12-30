@@ -225,8 +225,6 @@ export default function App() {
                   navigate(targetView);
                 }
               }}
-              isDark={isDark}
-              toggleDarkMode={toggleDarkMode}
             />
           ) : currentView === 'blog' ? (
             <div className="relative min-h-screen bg-white dark:bg-[#07131D] text-slate-800 dark:text-slate-100 selection:bg-teal-100 selection:text-teal-900 dark:selection:bg-teal-900/60 dark:selection:text-teal-100 transition-colors duration-300">
