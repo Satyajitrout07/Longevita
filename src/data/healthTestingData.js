@@ -6,6 +6,10 @@
  * for frontend discovery and do not represent validated diagnostic claims or final clinical pricing.
  */
 
+export function formatInr(amount) {
+  return `₹${Number(amount || 0).toLocaleString('en-IN')}`;
+}
+
 export const HEALTH_CATEGORIES = [
   {
     id: 'heart-health',

@@ -8,6 +8,7 @@ import {
   FlaskConical,
   Sparkles,
 } from 'lucide-react';
+import { formatInr } from '../../data/healthTestingData';
 
 export default function TestAccordionCard({
   test,
@@ -55,7 +56,7 @@ export default function TestAccordionCard({
           <div className="flex items-center gap-2.5 ml-auto">
             <div className="text-right">
               <span className="text-sm font-bold text-[#0A1720] dark:text-white">
-                ${test.placeholderPrice}
+                {formatInr(test.placeholderPrice)}
               </span>
               <span className="block text-[9.5px] font-medium text-slate-400 leading-none">
                 Est. placeholder
@@ -66,10 +67,10 @@ export default function TestAccordionCard({
               type="button"
               onClick={() => onToggleSelect(test.id)}
               aria-pressed={isSelected}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#16B8A6] focus-visible:ring-offset-2 ${
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold transition-colors duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#16B8A6] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 ${
                 isSelected
-                  ? 'bg-[#0A1720] dark:bg-teal-500 dark:text-[#06131D] text-white shadow-sm ring-1 ring-[#16B8A6]/60'
-                  : 'bg-[#FCFBF7] dark:bg-slate-800 text-[#0A1720] dark:text-slate-100 border border-[#0A1720]/15 dark:border-slate-600 hover:border-[#16B8A6] hover:bg-[#E6FAF7]/50 dark:hover:bg-slate-700'
+                  ? 'bg-[#0D9488] text-white shadow-sm ring-1 ring-[#0D9488]/40 hover:bg-[#0F766E] dark:bg-[#14B8A6] dark:text-[#06241F] dark:hover:bg-[#2DD4BF]'
+                  : 'bg-[#EDFAF5] text-[#0A1720] border border-[#0A1720]/12 hover:border-[#16B8A6] hover:bg-[#D1FAE5] dark:bg-slate-800 dark:text-slate-100 dark:border-slate-600 dark:hover:bg-slate-700'
               }`}
             >
               {isSelected ? (

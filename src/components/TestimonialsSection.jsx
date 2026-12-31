@@ -1,9 +1,12 @@
 import React, { memo } from 'react';
 import { motion, MotionConfig, useReducedMotion } from 'framer-motion';
 import { Quote, Star } from 'lucide-react';
-import somyaPhoto from '../assets/somya-sahoo.webp';
-import jituPhoto from '../assets/jitu-black-bamba.webp';
-import amiyaPhoto from '../assets/amiya-ranjan.webp';
+import somyaPhoto80 from '../assets/optimized/somya-sahoo-80.webp';
+import somyaPhoto160 from '../assets/optimized/somya-sahoo-160.webp';
+import jituPhoto80 from '../assets/optimized/jitu-black-bamba-80.webp';
+import jituPhoto160 from '../assets/optimized/jitu-black-bamba-160.webp';
+import amiyaPhoto80 from '../assets/optimized/amiya-ranjan-80.webp';
+import amiyaPhoto160 from '../assets/optimized/amiya-ranjan-160.webp';
 
 const TESTIMONIALS = [
   {
@@ -11,7 +14,8 @@ const TESTIMONIALS = [
     name: 'Somya Sahoo',
     role: 'Longevita member',
     rating: 5,
-    photo: somyaPhoto,
+    photo: somyaPhoto160,
+    photoSrcSet: `${somyaPhoto80} 80w, ${somyaPhoto160} 160w`,
     initials: 'SS',
     message:
       'The preventive panels finally made my lab reports make sense. I can see trends, not just numbers, and the clinician walkthrough felt calm and clear.',
@@ -21,7 +25,8 @@ const TESTIMONIALS = [
     name: 'Black Bamba (Jitu)',
     role: 'Longevita member',
     rating: 5,
-    photo: jituPhoto,
+    photo: jituPhoto160,
+    photoSrcSet: `${jituPhoto80} 80w, ${jituPhoto160} 160w`,
     initials: 'JB',
     message:
       'Booking was simple and the dashboard is easy to live with. I finally have a health timeline I actually check — Longevita feels like care, not paperwork.',
@@ -31,7 +36,8 @@ const TESTIMONIALS = [
     name: 'Amiya Ranjan',
     role: 'Longevita member',
     rating: 4,
-    photo: amiyaPhoto,
+    photo: amiyaPhoto160,
+    photoSrcSet: `${amiyaPhoto80} 80w, ${amiyaPhoto160} 160w`,
     initials: 'AR',
     message:
       'I used to skip annual tests. The reminders and plain-language insights helped me stay consistent without feeling overwhelmed.',
@@ -71,9 +77,13 @@ const TestimonialCard = memo(function TestimonialCard({ testimonial, isClone = f
         {testimonial.photo ? (
           <img
             src={testimonial.photo}
+            srcSet={testimonial.photoSrcSet}
+            sizes="64px"
             alt=""
             width={64}
             height={64}
+            loading="lazy"
+            decoding="async"
             className="h-14 w-14 shrink-0 rounded-full object-cover shadow-md ring-2 ring-white transition-transform duration-300 group-hover:scale-105 motion-reduce:transform-none dark:ring-[#0B1F2F] sm:h-16 sm:w-16"
           />
         ) : (
@@ -86,7 +96,7 @@ const TestimonialCard = memo(function TestimonialCard({ testimonial, isClone = f
         )}
         <div className="min-w-0 flex-1">
           <p className="text-[15px] font-bold leading-snug text-[#0A1C2A] dark:text-white">{testimonial.name}</p>
-          <p className="mt-0.5 text-xs font-medium text-slate-400 dark:text-slate-500">{testimonial.role}</p>
+          <p className="mt-0.5 text-xs font-medium text-slate-600 dark:text-slate-300">{testimonial.role}</p>
           <div className="mt-2">
             <StarRating value={testimonial.rating} />
           </div>

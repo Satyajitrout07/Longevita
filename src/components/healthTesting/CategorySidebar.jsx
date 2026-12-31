@@ -52,18 +52,19 @@ export default function CategorySidebar({
         </div>
 
         <div
-          role="listbox"
+          role="list"
           aria-label="Health categories"
           className="flex items-center gap-2 overflow-x-auto pb-2 -mx-5 px-5 snap-x snap-mandatory [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
         >
+          <div role="listitem" className="snap-start shrink-0">
           <button
             type="button"
             onClick={() => onSelectCategory('all')}
             aria-pressed={selectedCategoryId === 'all'}
-            className={`snap-start shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold border transition-all cursor-pointer ${
+            className={`snap-start shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold border transition-colors duration-200 cursor-pointer ${
               selectedCategoryId === 'all'
-                ? 'bg-[#0A1720] dark:bg-teal-500 dark:text-[#06131D] text-white border-[#0A1720] dark:border-teal-500 shadow-sm'
-                : 'bg-white dark:bg-slate-800 text-[#0A1720] dark:text-slate-100 border-[#0A1720]/12 dark:border-slate-600 hover:border-[#16B8A6]'
+                ? 'bg-[#0D9488] text-white border-[#0D9488] shadow-sm dark:bg-[#14B8A6] dark:text-[#06241F] dark:border-[#14B8A6]'
+                : 'bg-[#EDFAF5] text-[#0A1720] border-[#0A1720]/12 hover:border-[#16B8A6] hover:bg-[#D1FAE5] dark:bg-slate-800 dark:text-slate-100 dark:border-slate-600'
             }`}
           >
             <span>All Categories</span>
@@ -77,21 +78,22 @@ export default function CategorySidebar({
               {totalTestCount}
             </span>
           </button>
+          </div>
 
           {categories.map((cat) => {
             const isSelected = selectedCategoryId === cat.id;
             const count = testCountsByCategory[cat.id] || 0;
             const selectedInCat = selectedCountsByCategory[cat.id] || 0;
             return (
+              <div role="listitem" key={cat.id} className="snap-start shrink-0">
               <button
-                key={cat.id}
                 type="button"
                 onClick={() => onSelectCategory(cat.id)}
                 aria-pressed={isSelected}
-                className={`snap-start shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold border transition-all cursor-pointer ${
+                className={`snap-start shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold border transition-colors duration-200 cursor-pointer ${
                   isSelected
-                    ? 'bg-[#0A1720] dark:bg-teal-500 dark:text-[#06131D] text-white border-[#0A1720] dark:border-teal-500 shadow-sm'
-                    : 'bg-white dark:bg-slate-800 text-[#0A1720] dark:text-slate-100 border-[#0A1720]/12 dark:border-slate-600 hover:border-[#16B8A6]'
+                    ? 'bg-[#0D9488] text-white border-[#0D9488] shadow-sm dark:bg-[#14B8A6] dark:text-[#06241F] dark:border-[#14B8A6]'
+                    : 'bg-[#EDFAF5] text-[#0A1720] border-[#0A1720]/12 hover:border-[#16B8A6] hover:bg-[#D1FAE5] dark:bg-slate-800 dark:text-slate-100 dark:border-slate-600'
                 }`}
               >
                 <span>{cat.name}</span>
@@ -111,6 +113,7 @@ export default function CategorySidebar({
                   />
                 )}
               </button>
+              </div>
             );
           })}
         </div>
@@ -173,10 +176,10 @@ export default function CategorySidebar({
                   type="button"
                   onClick={() => onCategoryFilterChange(f.id)}
                   aria-pressed={active}
-                  className={`py-1.5 px-2 rounded-lg text-[11.5px] font-semibold transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#16B8A6] ${
+                  className={`py-1.5 px-2 rounded-lg text-[11.5px] font-semibold transition-colors duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#16B8A6] ${
                     active
-                      ? 'bg-[#0A1720] dark:bg-teal-500 dark:text-[#06131D] text-white shadow-xs'
-                      : 'text-slate-600 dark:text-slate-300 hover:text-[#0A1720] dark:hover:text-white'
+                      ? 'bg-[#0D9488] text-white shadow-xs dark:bg-[#14B8A6] dark:text-[#06241F]'
+                      : 'text-[#0A1720] hover:bg-[#D1FAE5] dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-700/80'
                   }`}
                 >
                   {f.label}
@@ -192,16 +195,16 @@ export default function CategorySidebar({
               type="button"
               onClick={() => onSelectCategory('all')}
               aria-pressed={selectedCategoryId === 'all'}
-              className={`w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl text-left transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#16B8A6] ${
+              className={`w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl text-left transition-colors duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#16B8A6] ${
                 selectedCategoryId === 'all'
-                  ? 'bg-[#0A1720] dark:bg-teal-500 dark:text-[#06131D] text-white shadow-md'
-                  : 'bg-[#FCFBF7] dark:bg-slate-800/70 hover:bg-[#F7F3EB] dark:hover:bg-slate-700/80 text-[#0A1720] dark:text-slate-100 border border-transparent hover:border-[#0A1720]/10 dark:hover:border-slate-600'
+                  ? 'bg-[#0D9488] text-white shadow-md dark:bg-[#14B8A6] dark:text-[#06241F]'
+                  : 'bg-[#EDFAF5] text-[#0A1720] border border-transparent hover:border-[#16B8A6]/40 hover:bg-[#D1FAE5] dark:bg-slate-800/70 dark:text-slate-100 dark:hover:bg-slate-700/80 dark:hover:border-slate-600'
               }`}
             >
               <div className="flex items-center gap-2.5 min-w-0">
                 <Sparkles
                   className={`w-4 h-4 shrink-0 ${
-                    selectedCategoryId === 'all' ? 'text-[#16B8A6]' : 'text-slate-400'
+                    selectedCategoryId === 'all' ? 'text-white dark:text-[#06241F]' : 'text-[#0D9488]'
                   }`}
                 />
                 <span className="text-[13.5px] font-semibold truncate">
@@ -249,10 +252,10 @@ export default function CategorySidebar({
                     onClick={() => onSelectCategory(cat.id)}
                     aria-pressed={isSelected}
                     whileTap={prefersReducedMotion ? undefined : { scale: 0.99 }}
-                    className={`group relative w-full flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-2xl text-left transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#16B8A6] ${
+                    className={`group relative w-full flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-2xl text-left transition-colors duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#16B8A6] ${
                       isSelected
-                        ? 'bg-[#0A1720] dark:bg-teal-500 dark:text-[#06131D] text-white shadow-[0_10px_25px_-10px_rgba(10,23,32,0.5)]'
-                        : 'bg-transparent hover:bg-[#F7F3EB]/90 dark:hover:bg-slate-800/70 text-[#0A1720] dark:text-slate-100'
+                        ? 'bg-[#0D9488] text-white shadow-[0_10px_25px_-10px_rgba(13,148,136,0.45)] dark:bg-[#14B8A6] dark:text-[#06241F]'
+                        : 'bg-transparent text-[#0A1720] hover:bg-[#EDFAF5] dark:text-slate-100 dark:hover:bg-slate-800/70'
                     }`}
                   >
                     {isSelected && (
@@ -271,7 +274,7 @@ export default function CategorySidebar({
                           <span
                             className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[10px] font-bold ${
                               isSelected
-                                ? 'bg-[#16B8A6]/20 text-[#5EEAD4]'
+                                ? 'bg-white/20 text-white dark:bg-[#06241F]/15 dark:text-[#06241F]'
                                 : 'bg-[#16B8A6]/15 text-[#0D9488]'
                             }`}
                           >
@@ -282,7 +285,7 @@ export default function CategorySidebar({
                       </div>
                       <p
                         className={`text-[11px] truncate mt-0.5 ${
-                          isSelected ? 'text-slate-300 dark:text-[#06131D]/70' : 'text-slate-500 dark:text-slate-400'
+                          isSelected ? 'text-white/80 dark:text-[#06241F]/70' : 'text-slate-500 dark:text-slate-400'
                         }`}
                       >
                         {cat.tagline}

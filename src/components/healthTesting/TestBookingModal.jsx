@@ -4,6 +4,7 @@ import { X, Calendar, MapPin, CheckCircle2, ArrowRight, Trash2 } from 'lucide-re
 import { useAuth } from '../../context/AuthContext';
 import { useHealthData } from '../../context/HealthContext';
 import { healthTestingService } from '../../services/healthTestingService';
+import { formatInr } from '../../data/healthTestingData';
 
 export default function TestBookingModal({
   isOpen,
@@ -179,7 +180,7 @@ export default function TestBookingModal({
                       </div>
                       <div className="flex items-center gap-2.5 shrink-0">
                         <span className="text-xs font-bold text-[#0A1720] dark:text-white">
-                          ${test.placeholderPrice}*
+                          {formatInr(test.placeholderPrice)}*
                         </span>
                         <button
                           type="button"
@@ -205,10 +206,10 @@ export default function TestBookingModal({
                         key={mode}
                         type="button"
                         onClick={() => setCollectionMode(mode)}
-                        className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
+                        className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border text-xs font-bold transition-colors duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#16B8A6] ${
                           collectionMode === mode
-                            ? 'bg-[#0A1720] dark:bg-teal-500 dark:text-[#06131D] text-white border-[#0A1720] dark:border-teal-500'
-                            : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-[#0A1720]/12 dark:border-slate-600 hover:border-[#16B8A6]'
+                            ? 'bg-[#0D9488] text-white border-[#0D9488] dark:bg-[#14B8A6] dark:text-[#06241F] dark:border-[#14B8A6]'
+                            : 'bg-[#EDFAF5] text-[#0A1720] border-[#0A1720]/12 hover:border-[#16B8A6] hover:bg-[#D1FAE5] dark:bg-slate-800 dark:text-slate-200 dark:border-slate-600'
                         }`}
                       >
                         <MapPin className="w-3.5 h-3.5 text-[#16B8A6]" />
@@ -263,7 +264,7 @@ export default function TestBookingModal({
                       Estimated Placeholder Total
                     </div>
                     <div className="text-xl font-extrabold text-[#0A1720] dark:text-white">
-                      ${totalPlaceholderPrice}*{' '}
+                      {formatInr(totalPlaceholderPrice)}*{' '}
                       <span className="text-xs font-normal text-slate-500">
                         ({selectedTests.length} {selectedTests.length === 1 ? 'panel' : 'panels'})
                       </span>

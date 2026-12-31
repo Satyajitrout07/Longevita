@@ -1,7 +1,8 @@
 import React from 'react';
 import { Compass, Eye, HeartHandshake } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
-import journeyImage from '../../assets/Doctor and Child.png';
+import journeyImage from '../../assets/optimized/doctor-and-child-960.webp';
+import journeyImage480 from '../../assets/optimized/doctor-and-child-480.webp';
 
 const JOURNEY_POINTS = [
   {
@@ -87,7 +88,13 @@ export default function OurJourneySection() {
             <div className="overflow-hidden rounded-[32px] bg-slate-100 shadow-[0_28px_70px_-24px_rgba(10,28,42,0.28)] dark:bg-[#091724] dark:shadow-[0_28px_70px_-24px_rgba(0,0,0,0.65)]">
               <img
                 src={journeyImage}
+                srcSet={`${journeyImage480} 480w, ${journeyImage} 960w`}
+                sizes="(min-width: 1024px) 540px, 100vw"
                 alt="Clinician and child sharing a calm, trusted healthcare moment"
+                width={960}
+                height={1046}
+                loading="lazy"
+                decoding="async"
                 className="aspect-[16/11] w-full object-cover object-[center_18%] transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transform-none sm:aspect-[5/4] lg:aspect-[4/5]"
               />
             </div>
